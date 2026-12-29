@@ -60,6 +60,7 @@ LongShot.rounds = function ({ s, log, move, moveGroup, applyRaceEvents }) {
     } else if (s.finish.length === 3) {
       delete s.nextHorse;
       s.phase = "score";
+      log("Round complete · final scoring");
     } else {
       s.round++;
       s.t = 0;

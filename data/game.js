@@ -1,7 +1,7 @@
 "use strict";
 // Classic scripts also work when index.html is opened directly from disk.
 const LongShot = {
-  version: "0.9.3",
+  version: "0.9.4",
   abilities: Object.create(null),
   scoring: {},
   alternatives: {},
@@ -76,7 +76,7 @@ const events = [
   rules = [
     "For each helmet and jersey pair, take $5 now or circle the set. Only circled sets earn money at scoring, at $7 each.",
     "Cross off both backwards movement bonuses on every player sheet for the whole race. Shared bonuses remain available.",
-    "Choose a number from 1 to 8 for each hand. Everyone who matches the rolled horse die gains $1, even if the horse has finished.",
+    "Choose a number from 1 to 8 for each hand. Everyone who matches the rolled horse die gains $1, even if the horse has finished. Roland’s extra die counts too.",
     "When you earn a concession bonus, you can mark a space on this card instead. Each space can be used once across all hands.",
     "Spend your action to collect the value showing on the movement die in dollars.",
     "Land with at least two other horses to move one extra space. This can take you across the finish line.",

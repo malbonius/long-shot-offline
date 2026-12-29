@@ -46,6 +46,13 @@ LongShot.movement = function ({ s, live, ev, log, onMovement }) {
     if (!live(k)) {
       s.finish.push(k);
       log("#" + k + " finished " + ["", "1st", "2nd", "3rd"][s.finish.length]);
+      if (s.finish.length === 3) {
+        // Narrow Track can fill the podium during an action after Numbers Game.
+        delete s.nextHorse;
+        log(
+          "Final round · resolve remaining actions, then score. No more race rolls.",
+        );
+      }
     }
   }
 

@@ -1,22 +1,24 @@
-# Long Shot – The Dice Game · 0.9.3
+# Long Shot – The Dice Game · 0.9.4
 
 Play offline against Roland Wright in Solo mode or control two to four hands yourself. The original component scans belong to their respective rights holders. Keep the artwork private unless you have permission to publish it. A private repository does not by itself guarantee a private Pages site.
 
-## Updating from 0.9.2
+## Updating from 0.9.3
 
-Export your current race as a backup. Extract the update ZIP into your v0.9.2 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
+Export your current race as a backup. Extract the update ZIP into your v0.9.3 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
 
-### Changes in 0.9.3
+### Changes in 0.9.4
 
-- Choose **Solo** to race against Roland Wright using the original solo sheet and the rules on pages 13–15. Preview the scan in setup and choose starting cards or deal at random.
-- You go first every round. Finish your choices, review your sheet and select **Roland’s turn**. The existing **After each turn** setting also lets you advance automatically.
-- Roland resolves one of 24 actions or the appropriate column default. His report shows the dice, extra roll, result and any reason for a default. Tap **View sheet** to see the highlighted action and live bets, money, ownership and final scores. Use **Zoom in** to inspect the scan.
-- Solo supports offline play, practice positions, manual dice, undo, autosave, export, load and replay. See [Solo rules and rulings](SOLO.md) for all 24 actions, the booklet example and edge cases.
+- The third horse across the line fixes the podium. Complete the remaining movement and outstanding turns using the current dice, then score. The track, turn panel, review and log make the final round explicit. The engine rejects attempts to start a new round from a full podium, including inconsistent imported saves.
+- Movement from the very last action now plays before the view returns to the scores. The existing speed, mobile pause and manual track options still apply. If Narrow Track fills the podium during an action, any scheduled Numbers Game die is cleared.
+- Mint Condition now offers a paid $1 or $2 bet limited by available cash. Product Placement still awards its free $2 bet. Already resolved actions in older saves keep their results.
+- Roland’s extra die selects a target. It can pay Lucky Number, including in the final round. It never starts another race roll. See [Solo rulings](SOLO.md) and [the final-round checks](RULES.md).
+- Added targeted endgame tests and a reproducible 3,000-race release check.
 
 ### Previous releases
 
 | Version | Main changes |
 | --- | --- |
+| 0.9.3 | Added Solo against Roland Wright, the scanned solo sheet, all chart actions, target dice, turn reports and automatic scoring. |
 | 0.9.2 | Added turn reviews with highlighted sheet changes, manual or timed handover, pause and undo on every screen size. |
 | 0.9.1 | Added Slow horse movement, a configurable mobile track pause, dark mode and both offline player aids. Grouped the horse sets into Base and Expansions. |
 | 0.9.0 | Responsive setup and race layouts, phone shortcuts, side-by-side tablet play, Actions menu, board and sheet zoom controls and itemised phone scores. |
@@ -51,15 +53,15 @@ The browser loads ordinary scripts in index.html order so that file URLs work. K
 
 ## Roadmap
 
-The next milestone is the stable release (1.0.0), following playtesting and final checks of offline updates, saves and device layouts.
+Version 0.9.5 will cover interface, device layout and offline reliability checks. Version 1.0.0 follows playtesting and final release checks.
 
 ## GitHub Desktop
 
-1. Open the existing v0.9.2 repository and choose Show in Explorer.
+1. Open the existing v0.9.3 repository and choose Show in Explorer.
 2. Copy the contents of the update directly into the folder containing index.html. Merge directories and replace matching files. Leave your .git folder intact.
 3. Review the files in GitHub Desktop, commit and push. No build process or runtime dependencies are needed.
 4. To play locally, open index.html in a browser. For an installable version on your devices, serve the repository root over HTTPS on a host you control. If using GitHub Pages with appropriate visibility and permissions, select the deployment branch and /(root). The site uses relative paths.
-5. On each device, open the hosted address online once and reload when prompted. Check for v0.9.3 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
+5. On each device, open the hosted address online once and reload when prompted. Check for v0.9.4 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
 
 ## Updates and saves
 
@@ -73,7 +75,7 @@ Export before replacing files. For releases, change the versions in sw.js, data/
 - Roll, or set both dice manually. Automatic dice use the race seed and round number. The movement die has one 1, three 2s and two 3s. Manual overrides leave later rolls unchanged. Replay after scoring repeats the deal, events, practice positions and seed. Repeat manual overrides separately.
 - Space 0 (start) and 15 (last space) share the printed sector behind the blue line. The strip distinguishes them. Space 12 is past the red line and 16 finishes. Tap a horse for live secondary marks. The original scan stays intact underneath any live marks.
 - Tap a player to check their public sheet. Concession rows run A–D and columns 1–4. Actions apply immediately. Undo reverses decisions and rolls. The log shows the most recent decision first.
-- Everyone takes an action in the final round. The highest total wins, with best owned finishing position resolving ties. A remaining tie is shared.
+- After third place, finish the current round without rolling the race dice again. Each hand still to act takes its turn. Further horses stop at space 15. The highest total wins, with best owned finishing position resolving ties. A remaining tie is shared.
 
 ## Rulings and limits
 
@@ -90,3 +92,6 @@ The second-horse toll is compulsory when the buyer goes from owning one horse to
 ## Checks
 
 Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks all 64 card views, purchases, ownership, artwork, player sheet targets, Actions menu, track layout and movement order, runs 64 individual power checks, mixed markets, 20 core rules scenarios, 12 Barn scenarios, 20 Track Event scenarios and earlier regression checks, then simulates 450 multi-hand races and 84 solo races. The solo checks cover all 24 cells, all three defaults, ties, powers, the No Bet line, scoring, saves, wilds and all 28 Track Event pairs. They check termination, save validity, score totals and the allocation of each card effect to the purse or Cards column. Tests verify the implemented rulings. Some combinations require interpretation.
+
+
+Run `node tests/races.cjs` for the separate release check. It plays 2,000 multi-hand races and 1,000 solo races using the same engine as the browser. Each mode covers all 28 event pairs, no events, every full set and mixed markets. It checks the number of turns, save validity, final dice and finishing order, and recalculates purse, bet and set totals. It also checks that itemised card values add up. Run `node tests/races.cjs 123` to reproduce race 123. Race numbers range from 0 to 2999. Both commands use only built-in Node.js modules.

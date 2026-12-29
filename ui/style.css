@@ -335,6 +335,10 @@ header {
 .moving .raceStrip {
   pointer-events: none;
 }
+/* Let the third horse reach the podium before revealing the result. */
+.moving .finalRound {
+  visibility: hidden;
+}
 .moving .decisions {
   opacity: 0.52;
 }

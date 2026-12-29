@@ -143,9 +143,9 @@ module.exports = ({ assert, LS, start, choose, roll }) => {
   });
   test("F4", (s) => {
     s.pos[1] = 13;
-    s = picks(s, "Helmet #1", "Free $2 on #1");
+    s = picks(s, "Helmet #1", "Bet $2 on #1");
     eq(player(s).b[1], 2);
-    eq(player(s).cash, 12);
+    eq(player(s).cash, 10);
   });
   test("F5", (s) => {
     player(s).b.fill(3);

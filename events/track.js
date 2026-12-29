@@ -56,18 +56,27 @@ LongShot.trackEvents = function ({
         break;
     }
   }
+  function luckyNumber(horse, extra = false) {
+    if (!ev(2)) return;
+    s.players.forEach((y, j) => {
+      if (s.luck[j] === horse) {
+        y.cash++;
+        log(
+          y.name +
+            " · Lucky Number #" +
+            horse +
+            (extra ? " (Roland’s extra die)" : "") +
+            " · +$1",
+        );
+      }
+    });
+  }
   function applyRaceEvents() {
     // Numbers Game sets the horse die without rolling it. The movement
     // die and secondary marks still resolve normally.
     if (s.fixedHorse) return false;
-    if (ev(2))
-      s.players.forEach((y, j) => {
-        if (s.luck[j] === s.die) {
-          y.cash++;
-          log(y.name + " · Lucky Number #" + s.die + " · +$1");
-        }
-      });
+    luckyNumber(s.die);
     return ev(7) && last(s.die);
   }
-  return { special, blockedBonus, applyRaceEvents };
+  return { special, blockedBonus, luckyNumber, applyRaceEvents };
 };

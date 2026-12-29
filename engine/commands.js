@@ -25,6 +25,10 @@ LongShot.view = function (state) {
   };
 };
 LongShot.transition = function (previous, command, onMovement) {
+  // Once third place is taken, only outstanding decisions may be resolved.
+  // This guard also applies to direct or restored commands with a stale phase.
+  if (previous.phase === "roll" && previous.finish.length >= 3)
+    throw Error("No more race rolls after third place");
   const s = JSON.parse(JSON.stringify(previous));
   const ctx = LongShot.context(s, onMovement);
   const { type } = command;

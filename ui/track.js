@@ -202,13 +202,17 @@ const Track = (() => {
       '<div class="raceInfo">' +
       dice(state) +
       '<div><div class="label">' +
-      (state.phase === "roll" && state.nextHorse
-        ? "Numbers Game · horse fixed"
-        : state.die
-          ? state.phase === "roll"
-            ? "Last roll"
-            : "Dice roll"
-          : "Ready to race") +
+      (state.finish.length === 3
+        ? state.phase === "score"
+          ? "Race complete"
+          : '<span class="finalRound">Final round · no more race rolls</span>'
+        : state.phase === "roll" && state.nextHorse
+          ? "Numbers Game · horse fixed"
+          : state.die
+            ? state.phase === "roll"
+              ? "Last roll"
+              : "Dice roll"
+            : "Ready to race") +
       '</div><div class="moveCaption" aria-live="polite">' +
       esc(
         state.phase === "roll" && state.nextHorse
@@ -470,6 +474,7 @@ const Track = (() => {
     play,
     stop,
     panel,
+    animated: () => !!speeds[speed] && !document.hidden,
     speedChange,
     layout,
     timeline,

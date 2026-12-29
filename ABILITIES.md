@@ -1,4 +1,4 @@
-# Horse powers · 0.7.0
+# Horse powers · 0.9.4
 
 This is a guide to how the app resolves the 64 cards. The sources are the supplied card scans, the Barn photograph and the printed rulebook, particularly pp. 7–12. The two-character references match the engine and the individual cases in [tests/abilities.cjs](tests/abilities.cjs). Run `node test.cjs` from the repository root.
 
@@ -28,7 +28,7 @@ Only owned cards are active. A wild changes the action number and cannot create 
 | F1 Row Your Boat | Complete a row | Gain $2. |
 | F2 Make It Rain | Purchase | Choose odd or even. Each eligible horse in that group receives a free $1 bet. |
 | F3 Cook the Books | Alternative bet | Place a free $1 bet on any eligible horse. |
-| F4 Mint Condition | Helmet | Place a free $1 or $2 bet on that horse. |
+| F4 Mint Condition | Helmet | Pay $1 or $2 for a bet of that amount on the matching unfinished horse. The new helmet allows betting past the line. |
 | F5 Bottom Dollar | Scoring | Add the stake again for each unfinished horse past the line. |
 | F6 Dirty Laundry | Alternative jersey | Choose a horse you have a stake on and mark its secondary bar. |
 | F7 Cheer Up Buttercup | Bet on a horse in last place | Advance it three spaces. Ties count. |
@@ -122,4 +122,4 @@ The following are app rulings where the components leave room for interpretation
 - **Timing** follows a fixed prompt order. Child effects resolve before the next pending effect. Completing a row and column gives two bonuses. A bet’s position tests use the moment of the bet. For example, advancing a last-placed horse with Cheer Up Buttercup cannot make it a new target for The Sting.
 - **Ownership and scoring** use automatic printed penalties, global awards and the second-horse toll. A free acquisition waives the bank’s price. The buyer must still be able to pay the toll before any refund. Cash and stakes cannot fall below zero. Scoring is calculated from the current sheet, so opening a completed older save can show corrected totals. Completed actions are never replayed.
 
-The 64 individual checks and selected combinations cover representative cases. See [the v0.8.0 event guide](EVENTS.md) for the eight Track Events and how they interact with horse powers.
+The 64 individual checks and selected combinations cover representative cases. See [the event guide](EVENTS.md) for the eight Track Events and how they interact with horse powers.

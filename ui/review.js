@@ -144,7 +144,9 @@ const TurnReview = (() => {
     const eventRow = root.querySelector(".raceEvents");
     if (eventRow) eventRow.outerHTML = eventInfo(y);
     area.innerHTML =
-      '<section class="turnPanel reviewLead" role="status"><div class="label">Turn complete</div>' +
+      '<section class="turnPanel reviewLead" role="status"><div class="label">' +
+      (s.finish.length === 3 ? "Final round · " : "") +
+      "Turn complete</div>" +
       "<h2>" +
       Market.seat(y) +
       " " +

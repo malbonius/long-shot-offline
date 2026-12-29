@@ -78,6 +78,9 @@ LongShot.storage = (() => {
     )
       return false;
     if (
+      (z.phase === "roll" && (z.finish.length === 3 || z.t !== 0)) ||
+      (z.phase === "score" &&
+        (z.finish.length !== 3 || z.t !== size || z.pending)) ||
       !integer(z.round, 1) ||
       !Number.isFinite(z.seed) ||
       !["roll", "act", "score", "roland"].includes(z.phase) ||
@@ -99,6 +102,7 @@ LongShot.storage = (() => {
       return false;
     if (
       !Array.isArray(z.q) ||
+      (z.phase !== "act" && z.q.length !== 0) ||
       !z.q.every(
         (a) =>
           Array.isArray(a) &&

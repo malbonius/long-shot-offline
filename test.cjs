@@ -127,6 +127,7 @@ assert(storage.valid(s));
 assert.equal(choose(s, "Decline").t, 1);
 console.log("Rules, decisions, save migration and offline asset checks passed");
 require("./tests/core.cjs")({ assert, LS, start, choose, roll });
+require("./tests/finish.cjs")({ assert, LS, start, choose, roll });
 require("./tests/sheet.cjs")({
   assert,
   LS,

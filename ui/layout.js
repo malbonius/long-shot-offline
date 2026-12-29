@@ -80,7 +80,7 @@ const Layout = (() => {
   }
   function follow(which) {
     if (setup) return;
-    if (s.phase === "score") {
+    if (s.phase === "score" && which !== "track") {
       scrollTo(0, 0);
       return;
     }

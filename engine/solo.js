@@ -83,6 +83,9 @@ LongShot.solo = (() => {
       result: "",
       cash: p.cash,
     };
+    // Lucky Number counts every horse die roll. No race movement, new
+    // action, or start-of-turn power follows this target selection.
+    if (extra) ctx.luckyNumber(extra, true);
     function blocked(reason) {
       state.reason = reason;
       return false;

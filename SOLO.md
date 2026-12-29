@@ -31,7 +31,7 @@ The booklet specifies the lowest horse number for tied targets, payment except w
 - Select leaders and last place among horses still racing. Choose the target before checking affordability. Roland does not shop for a cheaper alternative. A highest bet means the largest positive stake. If that horse has finished, it cannot move.
 - Ordinary betting limits apply to free bets too, except for the star in column 3. Bets on each owned horse include all eligible horses. The two-leader bet requires both leaders to be eligible. Roland must afford the entire paid action.
 - A group mark adds every missing box. If none can be marked, use the star. The $1 in row 2 is earned only with a new mark. Blocked movement also uses the star. If the star itself is impossible, Roland takes no further action.
-- Optional Track Events retain their normal table effects. You set both Lucky Numbers. Roland takes only chart actions. Abilities on your cards can still affect him, including the Barn toll and shared Trophy bonuses. His own cards never supply these effects.
+- Optional Track Events retain their normal table effects. You set both Lucky Numbers. The app applies Lucky Number to Roland’s extra target die because the event covers each horse die roll. The Comeback Kid only applies when rolling for movement. Roland takes only chart actions. Abilities on your cards can still affect him, including the Barn toll and shared Trophy bonuses. His own cards never supply these effects.
 - Roland takes his last turn before scoring. He receives his purse, bet returns and remaining cash. Any shared scoring effect from your cards is itemised in the standings. Equal totals use the normal finishing-position tiebreak, then a shared win if still level.
 
 ## Saving and replay

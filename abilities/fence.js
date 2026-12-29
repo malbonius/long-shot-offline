@@ -12,9 +12,19 @@ LongShot.abilities.F2 = function ({ gain, can, each, add }) {
         ),
       );
 };
-LongShot.abilities.F4 = function ({ free, k }) {
-  free(k, 1);
-  free(k, 2);
+// Mint Condition shows a normal stake. The helmet has already been marked.
+// Like Purple Rein this is an extra bet, not a second Bet action.
+LongShot.abilities.F4 = function ({ p, can, gain, add, k }) {
+  if (!can(k)) return;
+  for (let stake = 1; stake <= Math.min(p.cash, 2); stake++)
+    add(
+      "Bet $" + stake + " on #" + k,
+      () => {
+        p.cash -= stake;
+        gain(k, stake);
+      },
+      { kind: "bet", horse: k, stake, cost: stake },
+    );
 };
 LongShot.abilities.F7 = function ({ push, k }) {
   push(k, 3);

@@ -40,7 +40,9 @@ function controls() {
   let t =
     '<section class="turnPanel"><div class="turnTitle"><div><div class=label>Round ' +
     s.round +
-    (s.finish.length == 3 ? " · Final round" : "") +
+    (s.finish.length === 3
+      ? '<span class="finalRound"> · Final round</span>'
+      : "") +
     " · " +
     (s.solo
       ? "Solo · Your turn"
@@ -60,8 +62,19 @@ function controls() {
           "gold rollNow",
         )) +
     "</div>";
+  if (s.finish.length === 3)
+    t +=
+      '<p class="ruleNote finalRound finalNotice" role="status">#' +
+      s.finish[2] +
+      " took third. No more race rolls. " +
+      (s.solo
+        ? "Roland plays after you, then scoring begins."
+        : s.t + 1 === s.players.length
+          ? "Scoring follows this turn."
+          : "Finish this round, then score.") +
+      "</p>";
   if (s.phase === "act") t += Market.shortcut();
-  if (s.nextHorse)
+  if (s.nextHorse && s.finish.length < 3)
     t +=
       '<p class="ruleNote">Numbers Game · Horse die fixed at #1 ' +
       (s.phase === "roll" ? "this" : "next") +

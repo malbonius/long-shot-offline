@@ -9,7 +9,7 @@ const SoloUI = (() => {
       '<div class="soloAction">' +
       Track.dice({ die: r.horse, v: r.distance }) +
       (r.extra
-        ? '<div class="extraRoll"><small>Extra</small><img class="horseDie" src="' +
+        ? '<div class="extraRoll"><small>Target</small><img class="horseDie" src="' +
           raceArt["d8-" + r.extra] +
           '" alt="Extra horse ' +
           r.extra +

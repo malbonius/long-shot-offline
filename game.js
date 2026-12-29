@@ -65,7 +65,10 @@ function step(command) {
 function resolveOpponent(moves) {
   if (s?.phase !== "roland") return;
   s = LongShot.transition(s, { type: "roland" }, (event) =>
-    moves?.push({ ...event, event: "Roland" }),
+    moves?.push({
+      ...event,
+      event: event.event ? "Roland · " + event.event : "Roland",
+    }),
   );
 }
 function present(previous, command, moves) {
@@ -76,7 +79,12 @@ function present(previous, command, moves) {
     previous.t === s.t &&
     command.type !== "cancel";
   render(continuing ? previous : null);
-  if (s.phase === "score") {
+  // A last action can still affect stakes at the red line or take
+  // third place through Narrow Track. Show that movement before scoring.
+  if (
+    s.phase === "score" &&
+    (!Track.animated() || !moves.some((m) => m.from !== m.to))
+  ) {
     scrollTo(0, 0);
     return;
   }

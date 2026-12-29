@@ -1,4 +1,4 @@
-# Track Events · 0.8.0
+# Track Events · 0.9.4
 
 The mini-expansion has eight cards. Its rules card specifies two face-up events for the race. Choose **Draw two**, pick a pair yourself, or leave events off. Selecting a third card replaces the earlier selection. Set the mud space and lucky numbers before starting. Replay keeps those choices and clears used bonuses.
 
@@ -10,7 +10,7 @@ The app uses the original [event sheet](assets/track-events.jpg). Tap either car
 | --- | --- | --- |
 | Jockey Convention | Each time a hand completes a helmet and jersey pair | Take $5 immediately or circle the pair. Only circled pairs score, at $7 each. Both choices still count as completing a set for horse powers. |
 | Off the Menu | Setup | Both personal backwards movement bonuses are crossed out for all hands. These spaces stay closed even if Favorite Snack restores another bonus. Shared bonuses are unaffected. |
-| Lucky Number | Setup and horse die rolls | Choose 1–8 for each hand. Several hands may choose the same number. Each match earns $1 even if the matching horse has finished. |
+| Lucky Number | Setup and horse die rolls | Choose 1–8 for each hand. Several hands may choose the same number. Each match earns $1 even if the matching horse has finished. Roland’s extra target die also counts. |
 | New Concession | Earn a row or column bonus | Use an unclaimed space on the shared card in place of a personal bonus. The mark stays on the card for everyone. |
 | Bank Grand Opening | A hand’s action | Take the amount on the movement die in cash, from the card or the action buttons. The amount is independent of the distance actually travelled. |
 | Narrow Track | A horse lands with two or more other horses | Advance one additional space. The event can carry a horse across the finish, including after player movement. Only the first three horses can finish. |
@@ -36,6 +36,7 @@ Complete a row and a column with one mark to earn two choices. Resolve one fully
 
 These are the app’s interpretations of the supplied event sheet, mini-expansion instructions, horse cards and main rulebook pp. 7–12. The components do not give an explicit priority for every combination.
 
+- **Solo target die** pays Lucky Number on a match because that card refers to each roll of the horse die. The Comeback Kid requires a roll for movement. A target die cannot trigger that event, another move, secondary movement or another turn. This is the app’s interpretation of the combined rules.
 - **Numbers Game** sets the horse die to 1 without a roll. Lucky Number and The Comeback Kid sit out that round. The movement die still rolls. Horse #1 and its secondary marks resolve as usual. A manual roll counts as a roll, and a wild only changes one hand’s action number.
 - **Muddy Track with Narrow Track** gives priority to the compulsory stop at the pit. A horse landing there stays there even if two horses are already present. A separate move, including a self-mark, can move it again.
 - **Narrow Track** grants at most one extra step per move. The horse must actually change space. A backwards move can trigger a forward step. The numbered positions at the start and end of the lap are distinct even though the printed board uses the same sector.
