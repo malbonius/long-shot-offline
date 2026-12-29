@@ -11,11 +11,14 @@
   <link rel="stylesheet" href="ui/barn.css" />
   <link rel="stylesheet" href="ui/market.css" />
   <link rel="stylesheet" href="ui/events.css" />
+  <link rel="stylesheet" href="ui/layout.css" />
   <header>
-    <div>
-      <h1>Long Shot</h1>
-      <div class="label">The Dice Game · v0.8.0</div>
+    <div class="brand">
+      <img src="assets/horse1.webp" alt="">
+      <div><h1>Long Shot</h1>
+      <div class="label"><span>The Dice Game · </span>v0.9.0</div></div>
     </div>
+    <nav id="jump" aria-label="Race navigation"></nav>
     <div id="nav" class="row"></div>
   </header>
   <main id="root"></main>
@@ -62,6 +65,7 @@
   <script src="ui/controls.js"></script>
   <script src="ui/setup.js"></script>
   <script src="ui/files.js"></script>
+  <script src="ui/layout.js"></script>
   <script src="game.js"></script>
   <footer style="text-align: center; padding: 12px" id="offline">
     Local files

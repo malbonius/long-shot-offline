@@ -1,25 +1,25 @@
-# Long Shot – The Dice Game · 0.8.0
+# Long Shot – The Dice Game · 0.9.0
 
 A private, offline race table for one person playing two to four hands. All hands are human controlled. The original component scans belong to their respective rights holders. Keep the artwork private unless you have permission to publish it. A private repository does not by itself guarantee a private Pages site.
 
-## Updating from 0.7.0
+## Updating from 0.8.0
 
-Export your current race as a backup. Extract the update ZIP into your v0.7.0 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
+Export your current race as a backup. Extract the update ZIP into your v0.8.0 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
 
-### Changes in 0.8.0
+### Changes in 0.9.0
 
-- Reviewed all eight Track Events using the supplied mini-expansion instructions and scanned cards. [The event guide](EVENTS.md) covers each card and the rulings used when effects overlap.
-- Choose events on the scanned artwork, or draw two. During play, tap a card below the board for the full text and current details. The event scan is cached locally.
-- Pick a New Concession bonus directly on the card. Enlarge the bonus grid or use the labelled buttons for easier selection. Crosses show spaces already used by any hand. Unavailable spaces have explanations.
-- Lucky numbers appear on the full player sheets. Jockey Convention shows the $7 rate, circled pairs and their scoring value. Bank Grand Opening can be taken from its card or the action buttons.
-- A fixed horse die from Numbers Game no longer triggers Lucky Number or The Comeback Kid. The movement die and secondary marks still work normally.
-- Muddy Track stops horses at the pit even on a crowded landing. Narrow Track shows the landing and extra step separately, including when a backwards move is followed by a forward step. The log names both events.
-- Added 20 focused scenarios. The simulation suite now includes all 28 pairs with each of the eight sets and a mixed market.
+- Set up hands, starting cards, dice seed, events and horse sets on a responsive screen. The player names and seed have dark text on white fields. On phones the start button stays in reach and shows when another event is required.
+- Phones have a bottom bar for Track, Turn, Market, Log and Undo. After the horses move, the view returns to the active hand unless you have scrolled away. The rolled dice appear beside Actions when space is limited. Turn becomes Scores at the end.
+- Tablets from 730 CSS pixels wide and desktops show the course and active sheet side by side. The sheet adapts to the available height. Use Auto for automatic sizing, Focus for a larger play area or Full for the entire scan.
+- Tap Actions to see the current legal choices, including wild numbers and cancellation when available. You can still play directly on the scanned sheet and inspect any hand below it.
+- In the enlarged player sheet, switch between Fit sheet and Zoom in. The enlarged track has the same controls on small screens. At the finish, narrow phones show an itemised score for each hand.
+- Race rules, die sequences, artwork and save format are unchanged.
 
 ### Previous releases
 
 | Version | Main changes |
 | --- | --- |
+| 0.8.0 | [All eight Track Events](EVENTS.md) reviewed. Added interactive event scans, shared bonuses, lucky numbers and circled pairs. Corrected fixed-die triggers, mud and narrow-track movement. Added tests for all 28 pairs. |
 | 0.7.0 | [All 64 horse powers](ABILITIES.md) reviewed. Corrected payouts, free acquisitions, movement and mixed-market timing. Added named prompts and itemised scoring. |
 | 0.6.1 | Renamed Blank to Ticket and Horse to Jockey. Added the printed Ticket and Barn symbols without duplicating scans. |
 | 0.6.0 | Interactive horse market, ownership filters, purchase and sale previews, player holdings and live secondary movement marks. |
@@ -50,15 +50,15 @@ The browser loads ordinary scripts in index.html order so that file URLs work. K
 
 ## Roadmap
 
-Next is responsive layout refinement for mobile, tablet and desktop (0.10.0), followed by the stable release (1.0.0).
+The next milestone is the stable release (1.0.0), following playtesting and final checks of offline updates, saves and device layouts.
 
 ## GitHub Desktop
 
-1. Open the existing v0.7.0 repository and choose Show in Explorer.
+1. Open the existing v0.8.0 repository and choose Show in Explorer.
 2. Copy the contents of the update directly into the folder containing index.html. Merge directories and replace matching files. Leave your .git folder intact.
 3. Review the files in GitHub Desktop, commit and push. No build process or runtime dependencies are needed.
 4. To play locally, open index.html in a browser. For an installable version on your devices, serve the repository root over HTTPS on a host you control. If using GitHub Pages with appropriate visibility and permissions, select the deployment branch and /(root). The site uses relative paths.
-5. On each device, open the hosted address online once and reload when prompted. Check for v0.8.0 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
+5. On each device, open the hosted address online once and reload when prompted. Check for v0.9.0 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
 
 ## Updates and saves
 
@@ -88,4 +88,4 @@ The second-horse toll is compulsory when the buyer goes from owning one horse to
 
 ## Checks
 
-Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks all 64 card views, purchases, ownership, artwork, player sheet targets, track layout and movement order, runs 64 individual power checks, mixed markets, 20 core rules scenarios, 12 Barn scenarios, 20 Track Event scenarios and earlier regression checks, then simulates 450 races. The simulations include 300 races with events and 150 without. They check termination, save validity, score totals and the allocation of each card effect to the purse or Cards column. Tests verify the implemented rulings. Some combinations require interpretation.
+Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks all 64 card views, purchases, ownership, artwork, player sheet targets, Actions menu, track layout and movement order, runs 64 individual power checks, mixed markets, 20 core rules scenarios, 12 Barn scenarios, 20 Track Event scenarios and earlier regression checks, then simulates 450 races. The simulations include 300 races with events and 150 without. They check termination, save validity, score totals and the allocation of each card effect to the purse or Cards column. Tests verify the implemented rulings. Some combinations require interpretation.

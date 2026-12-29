@@ -8,7 +8,12 @@ const files = Array.from(
   (m) => m[1],
 );
 const cache = read("sw.js");
-for (const file of [...files, "ui/style.css"]) {
+const styles = Array.from(
+  read("index.html").matchAll(/<link rel="stylesheet" href="([^"]+)"/g),
+  (m) => m[1],
+);
+assert(styles.includes("ui/layout.css"));
+for (const file of [...files, ...styles]) {
   assert.ok(
     cache.includes('"' + file + '"'),
     file + " must be in the offline cache",

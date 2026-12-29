@@ -47,14 +47,20 @@ function step(command) {
   if (hist.length > 250) hist.shift();
   s = next;
   render();
-  if (s.phase === "score") scrollTo(0, 0);
-  else if (command.type !== "roll") {
-    const turn = root.querySelector(".decisions");
-    if (turn.getBoundingClientRect().top < -50)
-      turn.scrollIntoView({ block: "start" });
+  if (s.phase === "score") {
+    scrollTo(0, 0);
+    return;
   }
-  if (command.type === "roll" || moves.length)
-    Track.play(previous, moves, command.type === "roll");
+  // With a narrow viewport the course and active hand are stacked. Keep
+  // movement visible, then return to the next decision unless the user moved.
+  const rolled = command.type === "roll";
+  if (rolled || moves.length) {
+    Layout.follow("track");
+    const startY = scrollY;
+    Track.play(previous, moves, rolled, () => {
+      if (Math.abs(scrollY - startY) < 8) Layout.follow("turn");
+    });
+  } else Layout.follow("turn");
 }
 function save() {
   try {
@@ -74,8 +80,14 @@ try {
 } catch {
   saved = false;
 }
+function undo() {
+  if (!hist.length) return;
+  s = JSON.parse(hist.pop());
+  render();
+  Layout.follow("turn");
+}
 function render() {
-  Track.stop();
+  Track.stop(false);
   callbacks = [];
   nav.innerHTML =
     (setup
@@ -83,24 +95,19 @@ function render() {
         ? btn("Resume", () => {
             setup = false;
             render();
+            Layout.follow("turn");
           })
         : ""
-      : btn(
-          "Undo",
-          () => {
-            s = JSON.parse(hist.pop());
-            render();
-          },
-          "",
-          !hist.length,
-        ) +
+      : btn("Undo", undo, "", !hist.length) +
         btn("Export", download) +
         btn("New race", () => {
           setup = true;
           seed = Math.floor(Math.random() * 999999);
           deals = [0, 0, 0, 0];
           render();
+          scrollTo(0, 0);
         })) + btn("Load", loadGame);
+  Layout.header();
   if (setup) {
     if (!saved)
       nav.innerHTML +=
@@ -122,7 +129,7 @@ function render() {
     Sheet.panel() +
     "</div></div>" +
     Market.panel() +
-    "<section>" +
+    '<section class="raceNotes">' +
     map(
       s.players,
       (y) =>
@@ -136,7 +143,7 @@ function render() {
         sheet(y) +
         "</details>",
     ) +
-    "<details><summary>Race log · seed " +
+    '<details class="raceLog"><summary>Race log · seed ' +
     s.seed +
     "</summary><div class=log>" +
     map(s.log, (l) => esc(l) + "<br>") +
@@ -146,3 +153,4 @@ function render() {
   if (!saved) nav.innerHTML += "<small>Use Export to save</small>";
 }
 render();
+if (!setup && s.phase === "act") Layout.follow("turn");
