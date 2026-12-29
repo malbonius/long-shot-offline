@@ -1,7 +1,7 @@
 "use strict";
 // Classic scripts also work when index.html is opened directly from disk.
 const LongShot = {
-  version: "0.5.0",
+  version: "0.5.1",
   abilities: Object.create(null),
   scoring: {},
   alternatives: {},
@@ -17,6 +17,7 @@ const N = [1, 2, 3, 4, 5, 6, 7, 8],
     B: "Boot",
     D: "Hot Dog",
     L: "Blank",
+    R: "Barn",
   },
   keys = Object.keys(sets),
   col = [
