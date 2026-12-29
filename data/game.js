@@ -1,7 +1,7 @@
 "use strict";
 // Classic scripts also work when index.html is opened directly from disk.
 const LongShot = {
-  version: "0.8.0",
+  version: "0.9.0",
   abilities: Object.create(null),
   scoring: {},
   alternatives: {},
