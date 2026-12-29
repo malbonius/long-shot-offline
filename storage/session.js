@@ -31,6 +31,20 @@ LongShot.storage = (() => {
       return false;
     let size = z.players.length;
     if (
+      z.nextHorse !== undefined &&
+      (z.nextHorse !== 1 ||
+        z.m?.[1] !== "R" ||
+        z.own?.[1] < 0 ||
+        z.phase === "score")
+    )
+      return false;
+    if (
+      z.fixedHorse !== undefined &&
+      (typeof z.fixedHorse !== "boolean" ||
+        (z.fixedHorse && (z.die !== 1 || z.m?.[1] !== "R")))
+    )
+      return false;
+    if (
       !z.players.every(
         (y) =>
           y &&
