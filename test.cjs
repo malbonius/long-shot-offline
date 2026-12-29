@@ -144,6 +144,16 @@ require("./tests/barn.cjs")({
   cache,
 });
 const markets = sets + "R";
+require("./tests/market.cjs")({
+  assert,
+  LS,
+  start,
+  choose,
+  roll,
+  read,
+  vm,
+  cache,
+});
 let rand = 991,
   nextInt = (m) => (rand = (Math.imul(1664525, rand) + 1013904223) >>> 0) % m;
 let steps = 0;

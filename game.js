@@ -1,6 +1,6 @@
 "use strict";
 // Browser controller. The engine is independent of the DOM and storage.
-let view, owner, price, ev, live;
+let view, owner, price, ev, live, purchaseCost, toll;
 let s,
   p,
   i,
@@ -108,18 +108,21 @@ function render() {
     return renderSetup();
   }
   view = LongShot.view(s);
-  ({ p, i, n, owner, price, ev, live } = LongShot.context(s));
+  ({ p, i, n, owner, price, ev, live, purchaseCost, toll } =
+    LongShot.context(s));
   root.innerHTML =
     (s.phase == "score" ? results() : "") +
-    '<div class="split raceLayout"><div>' +
+    '<div class="split raceLayout"><div class="courseSide"><div class="trackArea">' +
     race() +
     eventInfo() +
+    "</div>" +
+    Market.stable() +
     '</div><div class="decisions">' +
     (s.phase == "score" ? "" : controls()) +
     Sheet.panel() +
-    "</div></div><section><h3>Horse market</h3>" +
-    cards() +
-    "</section><section>" +
+    "</div></div>" +
+    Market.panel() +
+    "<section>" +
     map(
       s.players,
       (y) =>
