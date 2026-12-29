@@ -47,6 +47,12 @@ function step(command) {
   if (hist.length > 250) hist.shift();
   s = next;
   render();
+  if (s.phase === "score") scrollTo(0, 0);
+  else if (command.type !== "roll") {
+    const turn = root.querySelector(".decisions");
+    if (turn.getBoundingClientRect().top < -50)
+      turn.scrollIntoView({ block: "start" });
+  }
   if (command.type === "roll" || moves.length)
     Track.play(previous, moves, command.type === "roll");
 }
@@ -110,15 +116,8 @@ function render() {
     eventInfo() +
     '</div><div class="decisions">' +
     (s.phase == "score" ? "" : controls()) +
-    '<section class="playerPanel"><div class=row>' +
-    map(s.players, (y) =>
-      btn(
-        esc(y.name) + " · $" + y.cash,
-        () => show(sheet(y)),
-        p == y ? "on" : "",
-      ),
-    ) +
-    "</div><small>Tap a player for their full sheet.</small></section></div></div><section><h3>Horse market</h3>" +
+    Sheet.panel() +
+    "</div></div><section><h3>Horse market</h3>" +
     cards() +
     "</section><section>" +
     map(

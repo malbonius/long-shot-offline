@@ -122,6 +122,17 @@ assert(storage.valid(s));
 assert.equal(choose(s, "Decline").t, 1);
 console.log("Rules, decisions, save migration and offline asset checks passed");
 require("./tests/core.cjs")({ assert, LS, start, choose, roll });
+require("./tests/sheet.cjs")({
+  assert,
+  LS,
+  start,
+  roll,
+  read,
+  vm,
+  cache,
+  base: __dirname,
+  fs,
+});
 let rand = 991,
   nextInt = (m) => (rand = (Math.imul(1664525, rand) + 1013904223) >>> 0) % m;
 let steps = 0;

@@ -1,25 +1,25 @@
-# Long Shot – The Dice Game · 0.4.0
+# Long Shot – The Dice Game · 0.5.0
 
 A private, offline race table for one person playing two to four hands. All hands are human controlled. The original component scans belong to their respective rights holders. Keep the artwork private unless you have permission to publish it. A private repository does not by itself guarantee a private Pages site.
 
-## Updating from an earlier release
+## Updating from 0.4.0
 
-Extract the complete ZIP into the existing repository, replacing matching files and keeping all new folders. Commit and push. Reopen online and reload once the update is ready. Check for v0.4.0 in the header before disconnecting. No build is needed. The storage key is unchanged. Exporting the current game first gives you a backup, particularly if changing browser, address or standalone filename.
+This ZIP contains only new and changed files. Make sure your working copy is at v0.4.0. Export any current race as a backup. Extract the update into the repository root, merging folders and replacing matching files. Keep every other file in place. No build or save conversion is needed. The storage key and save format (3) are unchanged.
 
-### Changes in 0.4.0
+### Changes in 0.5.0
 
-- The original Golden Fields board replaces the straight lanes. All eight scanned horse tokens move along the printed course, spread out when they share a space and enter the winner’s circle in finish order.
-- The two dice use the scanned faces. A wild changes only the action number. The actual dice stay visible. The most recent roll is labelled between rounds.
-- Watch the primary movement, then follow the secondary horses in number order. The highlighted number and caption identify the current horse. Card and concession movements also use the engine’s movement order.
-- Select Normal, Fast or Instant on the board. Skip jumps to the end of the current animation. The game saves the resolved state before playback, so reloading never rolls again. Undo restores the previous decision even during movement.
-- Enlarge opens a larger board. Drag or swipe to pan when the board is wider than the screen. Tap a horse or its numbered button to inspect the card, position, ownership and current secondary marks.
-- The numbered strip shows each horse’s position. Red indicates the horse is beyond the No Bet line. Gold indicates a finishing position or a horse moving during playback.
-- The offline cache includes all board, token and die artwork. The save format remains at 3. No rule changes or strategy analysis have been added.
+- Play directly on the scanned player sheet. Green outlines show legal choices for the active hand. Tap a concession, helmet, jersey or bonus to select it. Tap a ticket to choose a stake, a horse number to buy or move it, or a horseshoe to choose a wild number. A crossed horseshoe can recover a wild when legal.
+- A jersey opens the relevant horse card with a live row of secondary marks. Pick a number in that row. The original card scan always shows its printed marks.
+- Auto centres the playable area on narrow panels and shows the full sheet at scoring. Focus keeps the action spaces large. Full includes the odds, cash and score boxes. Enlarge sheet opens a scrollable version with larger targets. Tap another player's name to inspect their sheet without changing the turn.
+- The active hand's starting card is below the sheet. Tap to enlarge it. A gold dot by a horse number indicates ownership. The final sheet shows returns and totals including card adjustments, which are listed separately below the sheet.
+- Use All action buttons for a text alternative. Actions without a printed space, including shared bonuses, appear above the sheet. Cancel action reverses pending steps and Undo reverses the last decision.
+- The sheet and its controls are included in the offline cache. Existing game rules and command order are unchanged.
 
 ### Previous releases
 
 | Version | Main changes |
 | --- | --- |
+| 0.4.0 | Scanned Golden Fields board, animated horse tokens, die faces, speed controls, board enlargement, live positions and finishing order. |
 | 0.3.0 | Core rules audit, scanned starting cards, ordered simultaneous moves, legal wild choices and recovery, concession checks, itemised bet returns and tiebreak explanations. See [RULES.md](RULES.md). |
 | 0.2.0 | Separated the rules engine, interface and storage. Added action cancellation, movement logs, versioned saves and regression tests. |
 | 0.1.0 | First playable build with two to four hands, seven markets, eight Track Events, practice setup, manual and seeded dice, scoring, undo and offline play. |
@@ -36,7 +36,7 @@ Extract the complete ZIP into the existing repository, replacing matching files 
 | storage/ | Save validation and compatibility |
 | ui/ | Screens, controls, import and export, styles |
 | cards/ and deals/ | 56 horse cards and eight starting cards optimised for offline use |
-| assets/ | Race board, transparent horses and die faces |
+| assets/ | Player sheet, race board, transparent horses and die faces |
 | game.js | Browser controller, undo history and autosave |
 | test.cjs | Headless tests using Node.js |
 
@@ -44,15 +44,15 @@ The browser loads ordinary scripts in index.html order so that file URLs work. K
 
 ## Roadmap
 
-The next release, 0.5.0, focuses on interactive player sheets. Later phases cover the horse market and ownership (0.6.0), horse ability checks (0.7.0), Track Event checks (0.8.0), responsive layout refinement (0.10.0) and the stable release (1.0.0).
+Next, assemble the final horse cards from the supplied artwork and add the set to the game. Then resume the roadmap with the interactive horse market and ownership (0.6.0), horse ability checks (0.7.0), Track Event checks (0.8.0), responsive layout refinement (0.10.0) and the stable release (1.0.0).
 
 ## GitHub Desktop
 
-1. Create a local repository or open your existing repository and choose Show in Explorer.
-2. Extract the contents of the ZIP directly into that folder. Keep index.html, game.js, sw.js and all included directories at the top level. Leave your .git folder intact.
+1. Open the existing v0.4.0 repository and choose Show in Explorer.
+2. Copy the contents of the update directly into the folder containing index.html. Merge directories and replace matching files. Leave your .git folder intact.
 3. Review the files in GitHub Desktop, commit and push. No build process or runtime dependencies are needed.
 4. To play locally, open index.html in a browser. For an installable version on your devices, serve the repository root over HTTPS on a host you control. If using GitHub Pages with appropriate visibility and permissions, select the deployment branch and /(root). The site uses relative paths.
-5. On each device, open the hosted address online once and wait for “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
+5. On each device, open the hosted address online once and reload when prompted. Check for v0.5.0 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
 
 ## Updates and saves
 
@@ -78,4 +78,4 @@ This release implements the supplied multiplayer rules, seven horse markets and 
 
 ## Checks
 
-Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks the artwork, track layout and movement order, runs 20 core rules scenarios plus earlier regression checks and simulates 360 races. Simulation checks termination and numeric consistency. It cannot certify every card ruling.
+Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks the artwork, player sheet targets, track layout and movement order, runs 20 core rules scenarios plus earlier regression checks and simulates 360 races. Simulation checks termination and numeric consistency. It cannot certify every card ruling.
