@@ -240,7 +240,7 @@ const Track = (() => {
   }
   function lockActions(locked) {
     for (const area of root.querySelectorAll(
-      ".decisions,.activeStable,.horseMarket,.surface,.raceStrip",
+      ".decisions,.activeStable,.horseMarket,.surface,.raceStrip,.raceEvents",
     ))
       area.inert = locked;
   }
@@ -394,7 +394,14 @@ const Track = (() => {
         m.started = true;
         const change = m.to - m.from;
         label.textContent =
-          (m.secondary ? "Secondary" : rolled ? "Rolled" : "Effect") +
+          (m.event ||
+            (m.secondary
+              ? "Secondary"
+              : rolled
+                ? after.fixedHorse
+                  ? "Fixed"
+                  : "Rolled"
+                : "Effect")) +
           " · #" +
           m.horse +
           " " +

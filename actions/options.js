@@ -197,7 +197,10 @@ LongShot.options = function (ctx, probe = false) {
     case undefined:
       if (s.done) return ["Turn complete", [["Next", end]]];
       purchaseChoice(add, n);
-      if (ev(4)) add("Bank · $" + s.v, () => (p.cash += s.v));
+      if (ev(4) && !probe)
+        add("Bank Grand Opening · +$" + s.v, () => (p.cash += s.v), {
+          kind: "bank",
+        });
       bets(n);
       hats(n);
       shirts(n);
@@ -291,17 +294,8 @@ LongShot.options = function (ctx, probe = false) {
     case "bonus":
       if (ev(3))
         shared.forEach((t, z) => {
-          if (
-            !s.used.includes(z) &&
-            (z === 3
-              ? p.cash >= 3 && N.some(canHelmet) && N.some(canJersey)
-              : z === 7
-                ? p.cash >= 2 && N.filter(canJersey).length >= 2
-                : z === 2 || z === 6
-                  ? N.filter(can).length >= 2
-                  : true)
-          )
-            add("Shared · " + t, () => special(z), {
+          if (!ctx.blockedBonus(z))
+            add("New Concession · " + (z + 1) + " · " + t, () => special(z), {
               kind: "sharedBonus",
               slot: z,
             });

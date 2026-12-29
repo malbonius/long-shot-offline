@@ -21,7 +21,7 @@ LongShot.eventChoice = function ({
   const legacy = a === "three" && k && s.q[0].length === 3;
   switch (a) {
     case "circle":
-      title = "Jockey set #" + k;
+      title = "Jockey Convention · set #" + k;
       money(5);
       add("Circle for $7", () => p.circled.push(k));
       break;

@@ -19,9 +19,18 @@ LongShot.createRace = function ({
   if (
     ![0, 2].includes(active.length) ||
     new Set(active).size !== active.length ||
-    active.some((z) => !events[z])
+    active.some((z) => !Number.isInteger(z) || !events[z])
   )
     throw Error("Choose two different events or switch events off.");
+  if (!Number.isInteger(mud) || mud < 3 || mud > 11)
+    throw Error("Choose a mud space from 3 to 11.");
+  if (
+    !Array.isArray(luck) ||
+    luck.length < count ||
+    luck.length > 4 ||
+    !Array.from(luck).every((j) => N.includes(j))
+  )
+    throw Error("Choose a lucky number from 1 to 8 for each hand.");
   if (deals.some((d) => d !== 0 && !N.includes(d)))
     throw Error("Invalid starting card");
   let pool = N.filter((x) => !deals.slice(0, count).includes(x)),
@@ -53,7 +62,7 @@ LongShot.createRace = function ({
     events: [...active],
     used: [],
     mud,
-    luck: [...luck],
+    luck: [1, 2, 3, 4].map((j, i) => luck[i] ?? j),
     players,
     m: ["", ...market],
     pos: arr(),

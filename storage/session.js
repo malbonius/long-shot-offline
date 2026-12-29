@@ -91,6 +91,7 @@ LongShot.storage = (() => {
       return false;
     if (
       !unique(z.events, 0, 7) ||
+      ![0, 2].includes(z.events.length) ||
       !unique(z.used, 0, 7) ||
       !list(z.luck, 1, 8, 4) ||
       !integer(z.mud, 3, 11)

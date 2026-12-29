@@ -6,21 +6,43 @@ LongShot.movement = function ({ s, live, ev, log, onMovement }) {
       log("#" + k + " already finished · no movement");
       return;
     }
-    let old = s.pos[k];
-    if (ev(6) && (old - s.mud) * (old + v - s.mud) < 0) v = s.mud - old;
-    s.pos[k] = Math.max(
-      0,
-      Math.min(race && s.finish.length < 3 ? 16 : 15, s.pos[k] + v),
-    );
-    if (
+    const old = s.pos[k];
+    const limit = race && s.finish.length < 3 ? 16 : 15;
+    const target = Math.max(0, Math.min(limit, old + v));
+    const mud = ev(6) && old !== s.mud && (old - s.mud) * (target - s.mud) <= 0;
+    const landing = mud ? s.mud : target;
+    // A compulsory mud stop takes precedence over a crowded landing. One
+    // Narrow Track step is allowed per move, even after a backwards move.
+    const extra =
       ev(5) &&
-      old != s.pos[k] &&
-      live(k) &&
-      s.pos.filter((v, j) => j > 0 && v == s.pos[k]).length >= 3
-    )
-      s.pos[k] = Math.min(s.finish.length < 3 ? 16 : 15, s.pos[k] + 1);
-    log("#" + k + " · " + old + " → " + s.pos[k]);
-    onMovement?.({ horse: k, from: old, to: s.pos[k], secondary });
+      !mud &&
+      old !== landing &&
+      landing < 16 &&
+      (landing < 15 || s.finish.length < 3) &&
+      N.filter((j) => j !== k && s.pos[j] === landing).length >= 2;
+    s.pos[k] = extra ? landing + 1 : landing;
+    const reason = mud
+      ? " · Muddy Track"
+      : extra
+        ? " · Narrow Track +1 from " + landing
+        : "";
+    log("#" + k + " · " + old + " → " + s.pos[k] + reason);
+    if (race && reason && s.summary) s.summary += reason + " (#" + k + ")";
+    onMovement?.({
+      horse: k,
+      from: old,
+      to: landing,
+      secondary,
+      ...(mud ? { event: "Muddy Track" } : {}),
+    });
+    if (extra)
+      onMovement?.({
+        horse: k,
+        from: landing,
+        to: landing + 1,
+        secondary,
+        event: "Narrow Track",
+      });
     if (!live(k)) {
       s.finish.push(k);
       log("#" + k + " finished " + ["", "1st", "2nd", "3rd"][s.finish.length]);

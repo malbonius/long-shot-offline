@@ -122,4 +122,4 @@ The following are app rulings where the components leave room for interpretation
 - **Timing** follows a fixed prompt order. Child effects resolve before the next pending effect. Completing a row and column gives two bonuses. A bet’s position tests use the moment of the bet. For example, advancing a last-placed horse with Cheer Up Buttercup cannot make it a new target for The Sting.
 - **Ownership and scoring** use automatic printed penalties, global awards and the second-horse toll. A free acquisition waives the bank’s price. The buyer must still be able to pay the toll before any refund. Cash and stakes cannot fall below zero. Scoring is calculated from the current sheet, so opening a completed older save can show corrected totals. Completed actions are never replayed.
 
-The 64 individual checks and selected combinations cover representative cases. The separate Track Event review is planned for 0.8.0.
+The 64 individual checks and selected combinations cover representative cases. See [the v0.8.0 event guide](EVENTS.md) for the eight Track Events and how they interact with horse powers.

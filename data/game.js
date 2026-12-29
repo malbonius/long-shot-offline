@@ -1,7 +1,7 @@
 "use strict";
 // Classic scripts also work when index.html is opened directly from disk.
 const LongShot = {
-  version: "0.7.0",
+  version: "0.8.0",
   abilities: Object.create(null),
   scoring: {},
   alternatives: {},
@@ -74,14 +74,14 @@ const events = [
     "The Comeback Kid",
   ],
   rules = [
-    "Take $5 per completed set or circle it for $7 at scoring.",
-    "The two backwards movement bonuses are unavailable.",
-    "Gain $1 whenever your number is rolled.",
-    "Shared extra bonuses are available when completing a line.",
-    "Use your action to collect the movement die value in cash.",
-    "Landing with at least two other horses advances you one more space, even across the finish.",
-    "Movement stops when passing through the mud.",
-    "A last-placed horse rolled for movement advances one extra space.",
+    "For each helmet and jersey pair, take $5 now or circle the set. Only circled sets earn money at scoring, at $7 each.",
+    "Cross off both backwards movement bonuses on every player sheet for the whole race. Shared bonuses remain available.",
+    "Choose a number from 1 to 8 for each hand. Everyone who matches the rolled horse die gains $1, even if the horse has finished.",
+    "When you earn a concession bonus, you can mark a space on this card instead. Each space can be used once across all hands.",
+    "Spend your action to collect the value showing on the movement die in dollars.",
+    "Land with at least two other horses to move one extra space. This can take you across the finish line.",
+    "Choose a mud space from 3 to 11. Horses crossing it in either direction must stop there. They may leave on their next move.",
+    "If the horse rolled for movement is last or tied for last, advance it one extra space. This can take it across the finish line.",
   ],
   shared = [
     "$9",

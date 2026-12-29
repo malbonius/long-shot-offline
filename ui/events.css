@@ -1,0 +1,234 @@
+.eventFace {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 732/512;
+  background: url("../assets/track-events.jpg") no-repeat;
+  background-size: 400% 200%;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.eventSetup h3 {
+  margin: 0 auto 0 0;
+}
+.eventGrid,
+.raceEvents,
+.rewardList {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.eventGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 940px;
+  margin: auto;
+}
+.eventPick,
+.eventTile {
+  padding: 4px;
+  line-height: 1.28;
+  font-size: 14px;
+}
+.eventPick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.eventPick.on {
+  box-shadow: 0 0 0 2px #d5982e;
+}
+.eventPick span:last-child {
+  margin: auto;
+  padding: 3px;
+}
+.eventDescription {
+  margin: 12px 0;
+  line-height: 1.55;
+}
+.eventZoom {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 5px 10px;
+  margin-right: 4px;
+}
+.raceEvents {
+  margin-bottom: 12px;
+  container-type: inline-size;
+}
+.eventTile {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  background: #fffcf4;
+}
+.eventTile .eventFace {
+  width: 32%;
+  max-width: 96px;
+  flex-shrink: 0;
+}
+.eventTile small {
+  display: block;
+  color: #426054;
+  word-spacing: 1px;
+  margin-top: 3px;
+  white-space: pre-wrap;
+}
+.eventDialog {
+  width: min(716px, 97vw);
+  max-height: 94dvh;
+  overflow: auto;
+}
+.eventDialog h2 {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.eventDialog .eventFace {
+  max-width: 740px;
+  clear: both;
+  margin: auto;
+}
+.rewardZoom {
+  clear: both;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 482/180;
+  border-radius: 9px;
+}
+.eventDialog .rewardZoom .eventFace {
+  position: absolute;
+  width: 151.87%;
+  max-width: none;
+  left: -25.73%;
+  top: -148.3%;
+}
+.eventHands p {
+  overflow-wrap: anywhere;
+}
+.eventMark {
+  position: absolute;
+  display: block;
+
+  height: 12.9%;
+  border-radius: 4px;
+  padding: 0;
+  min-height: 0;
+}
+.eventMark.available {
+  border: 2px solid #00614b;
+  background: #d6ff9a20;
+  box-shadow: inset 0 0 0 1px #fffa8b;
+}
+.eventMark.available:hover,
+.eventMark.available:focus-visible {
+  background: #ffc45799;
+  outline: 2px solid #14295f;
+}
+.eventMark.taken {
+  background: #fff9;
+}
+.eventMark.unavailable {
+  background: #4446;
+}
+.eventMark.taken:before,
+.eventMark.taken:after {
+  content: "";
+  position: absolute;
+  left: 47%;
+  width: 6%;
+  height: 115%;
+  top: -7%;
+  background: #152957;
+  border-radius: 3px;
+  transform: rotate(49deg);
+}
+.eventMark.taken:after {
+  transform: rotate(-49deg);
+}
+.sharedPanel {
+  margin-top: 10px;
+  padding: 9px;
+  background: #f2ecda;
+  border-radius: 10px;
+}
+.sharedPanel .row {
+  justify-content: space-between;
+}
+.sharedPanel p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+.sharedPanel summary {
+  font-size: 14px;
+}
+.rewardPick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+  min-height: 46px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #b5c5b7;
+  border-radius: 8px;
+}
+.rewardPick b {
+  background: #174f42;
+  color: #fff;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.rewardPick small {
+  display: block;
+  margin-top: 2px;
+}
+.rewardPick.blocked {
+  background: #f0edde;
+  color: #63685f;
+}
+.rewardPick.blocked b {
+  background: #686e64;
+}
+.ink.luckyInk {
+  font-size: 5.7cqw;
+  border: 0.31cqw solid #152957;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+.ink.setRate {
+  background: #547339;
+  color: white;
+  font-size: 2.1cqw;
+  border-radius: 30%;
+}
+@container (max-width:445px) {
+  .eventTile {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .eventTile .eventFace {
+    width: 74px;
+  }
+}
+@media (max-width: 630px) {
+  .eventGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eventPick,
+  .rewardPick {
+    font-size: 13px;
+  }
+  .rewardList {
+    gap: 4px;
+  }
+  .sharedPanel .rewardList {
+    grid-template-columns: 1fr;
+  }
+}

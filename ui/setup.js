@@ -95,7 +95,7 @@ function renderSetup() {
     '<p class=row><label>Dice seed <input type=number min=1 value="' +
     seed +
     '" onchange="seed=+this.value"></label>' +
-    btn("Start race", begin, "gold") +
+    btn("Start race", begin, "gold", active.length === 1) +
     "</p><small>Reuse the seed for the same rolls. Choose specific cards to repeat the deal.</small></section>" +
     eventSetup() +
     "<section><h2>Horse market</h2><p class=row>" +

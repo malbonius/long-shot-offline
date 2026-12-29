@@ -1,5 +1,5 @@
 const prefix = "long-shot-" + self.registration.scope + "-",
-  cacheName = prefix + "0.7.0";
+  cacheName = prefix + "0.8.0";
 const files = [
   "./",
   ...Array.from({ length: 8 }, (_, j) => "deals/" + (j + 1) + ".webp"),
@@ -26,6 +26,8 @@ const files = [
   "storage/session.js",
   "ui/helpers.js",
   "ui/events.js",
+  "ui/events.css",
+  "assets/track-events.jpg",
   "ui/track.js",
   "ui/board.js",
   "ui/market.js",

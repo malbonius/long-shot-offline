@@ -1,5 +1,32 @@
 "use strict";
-LongShot.trackEvents = function ({ s, p, q, ev, last, log }) {
+LongShot.trackEvents = function ({
+  s,
+  p,
+  q,
+  ev,
+  last,
+  log,
+  canHelmet,
+  canJersey,
+  can,
+}) {
+  // Both the card and the fallback buttons use the same test. The marks
+  // belong to the table. Each of the duplicate printed spaces is independent.
+  function blockedBonus(z) {
+    if (s.used.includes(z)) return "Taken";
+    if (z === 3) {
+      if (p.cash < 3) return "Needs $3";
+      if (!N.some(canHelmet)) return "No helmet left";
+      if (!N.some(canJersey)) return "No jersey available";
+    }
+    if (z === 7) {
+      if (p.cash < 2) return "Needs $2";
+      if (N.filter(canJersey).length < 2) return "Needs two jerseys";
+    }
+    if ((z === 2 || z === 6) && N.filter(can).length < 2)
+      return "Needs two eligible horses";
+    return "";
+  }
   function special(z) {
     s.used.push(z);
     switch (z) {
@@ -30,14 +57,17 @@ LongShot.trackEvents = function ({ s, p, q, ev, last, log }) {
     }
   }
   function applyRaceEvents() {
+    // Numbers Game sets the horse die without rolling it. The movement
+    // die and secondary marks still resolve normally.
+    if (s.fixedHorse) return false;
     if (ev(2))
       s.players.forEach((y, j) => {
         if (s.luck[j] === s.die) {
           y.cash++;
-          log(y.name + " · Lucky Number +$1");
+          log(y.name + " · Lucky Number #" + s.die + " · +$1");
         }
       });
     return ev(7) && last(s.die);
   }
-  return { special, applyRaceEvents };
+  return { special, blockedBonus, applyRaceEvents };
 };

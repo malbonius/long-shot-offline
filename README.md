@@ -1,26 +1,26 @@
-# Long Shot – The Dice Game · 0.7.0
+# Long Shot – The Dice Game · 0.8.0
 
 A private, offline race table for one person playing two to four hands. All hands are human controlled. The original component scans belong to their respective rights holders. Keep the artwork private unless you have permission to publish it. A private repository does not by itself guarantee a private Pages site.
 
-## Updating from 0.6.1
+## Updating from 0.7.0
 
-Export your current race as a backup. Extract the update ZIP into your v0.6.1 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
+Export your current race as a backup. Extract the update ZIP into your v0.7.0 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
 
-### Changes in 0.7.0
+### Changes in 0.8.0
 
-- Reviewed all 64 horse powers against the supplied scans, Barn photograph and booklet. See [the card-by-card guide](ABILITIES.md) for timings, examples and rulings on unclear text.
-- Lone Ranger pays $2 per horse with just one of the two jockey marks. Equestrian Inception pays $6 only when the free horse bonus gives you that particular horse.
-- Dollar Menu offers a $4 stake for $1 on a last-placed horse, including ties. Where a normal full-price bet is legal, you can still choose it. Early Bird Special also works with Strung Along.
-- Pay It Forward and The Sting remember the relevant groups at the moment of the bet. Earlier movement and reloading the game preserve those targets.
-- Receding Mare Line and Donut Dollie can combine on backwards bonuses. Choose the distance for each horse, including shared movement bonuses. All selections are made before moving the group.
-- Ability prompts and the race log use horse names. Restore choices identify the exact bonus slot. Redundant choices are hidden for full secondary bars, empty steals, ineligible parity groups and rolls with no horse outside the lead.
-- Expand a player’s bet returns in the final standings to see individual card adjustments. Great Appreciation is included in the purse once, even when the owner of another horse benefits.
-- Added a test for every horse and checks for combined abilities, cancellation, saves and how card amounts add up.
+- Reviewed all eight Track Events using the supplied mini-expansion instructions and scanned cards. [The event guide](EVENTS.md) covers each card and the rulings used when effects overlap.
+- Choose events on the scanned artwork, or draw two. During play, tap a card below the board for the full text and current details. The event scan is cached locally.
+- Pick a New Concession bonus directly on the card. Enlarge the bonus grid or use the labelled buttons for easier selection. Crosses show spaces already used by any hand. Unavailable spaces have explanations.
+- Lucky numbers appear on the full player sheets. Jockey Convention shows the $7 rate, circled pairs and their scoring value. Bank Grand Opening can be taken from its card or the action buttons.
+- A fixed horse die from Numbers Game no longer triggers Lucky Number or The Comeback Kid. The movement die and secondary marks still work normally.
+- Muddy Track stops horses at the pit even on a crowded landing. Narrow Track shows the landing and extra step separately, including when a backwards move is followed by a forward step. The log names both events.
+- Added 20 focused scenarios. The simulation suite now includes all 28 pairs with each of the eight sets and a mixed market.
 
 ### Previous releases
 
 | Version | Main changes |
 | --- | --- |
+| 0.7.0 | [All 64 horse powers](ABILITIES.md) reviewed. Corrected payouts, free acquisitions, movement and mixed-market timing. Added named prompts and itemised scoring. |
 | 0.6.1 | Renamed Blank to Ticket and Horse to Jockey. Added the printed Ticket and Barn symbols without duplicating scans. |
 | 0.6.0 | Interactive horse market, ownership filters, purchase and sale previews, player holdings and live secondary movement marks. |
 | 0.5.1 | Barn set with eight new names and powers on Blank artwork, including half-price purchases, the second-horse toll, resale and a fixed horse die. |
@@ -42,7 +42,7 @@ Export your current race as a backup. Extract the update ZIP into your v0.6.1 re
 | storage/ | Save validation and compatibility |
 | ui/ | Screens, controls, import and export, styles |
 | cards/ and deals/ | 56 scanned horse cards and eight starting cards. ui/barn.js renders another eight cards from the Ticket scans, with set symbols supplied by ui/board.js |
-| assets/ | Player sheet, race board, transparent horses and die faces |
+| assets/ | Player sheet, race board, transparent horses, die faces and the original Track Event card sheet |
 | game.js | Browser controller, undo history and autosave |
 | test.cjs | Headless tests using Node.js |
 
@@ -50,15 +50,15 @@ The browser loads ordinary scripts in index.html order so that file URLs work. K
 
 ## Roadmap
 
-Next come Track Event checks (0.8.0), responsive layout refinement (0.10.0) and the stable release (1.0.0).
+Next is responsive layout refinement for mobile, tablet and desktop (0.10.0), followed by the stable release (1.0.0).
 
 ## GitHub Desktop
 
-1. Open the existing v0.6.1 repository and choose Show in Explorer.
+1. Open the existing v0.7.0 repository and choose Show in Explorer.
 2. Copy the contents of the update directly into the folder containing index.html. Merge directories and replace matching files. Leave your .git folder intact.
 3. Review the files in GitHub Desktop, commit and push. No build process or runtime dependencies are needed.
 4. To play locally, open index.html in a browser. For an installable version on your devices, serve the repository root over HTTPS on a host you control. If using GitHub Pages with appropriate visibility and permissions, select the deployment branch and /(root). The site uses relative paths.
-5. On each device, open the hosted address online once and reload when prompted. Check for v0.7.0 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
+5. On each device, open the hosted address online once and reload when prompted. Check for v0.8.0 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
 
 ## Updates and saves
 
@@ -80,7 +80,7 @@ This release implements the supplied multiplayer rules, eight horse markets and 
 
 - Line Your Pockets allows a free bet of $1–$3. Triple Scoop costs $3 split across three different eligible horses. Purple Rein offers a standard paid bet. Bet adjustments do not wrap between 1 and 8.
 - Multiple triggers are prompted in a fixed order. Replacement effects and extra bets do not recursively produce another full action. Scoring effects apply automatically, including the printed penalties. Cash and bets cannot drop below zero.
-- Narrow Track gives one extra step per landing. New Concession bonuses are shared and paired movements or bets use distinct horses. Only the player-sheet bonuses can be restored. The detailed Track Event review is planned for 0.8.0.
+- Narrow Track gives one extra step per landing. New Concession bonuses are shared and paired movements or bets use distinct horses. Only the player-sheet bonuses can be restored. See [EVENTS.md](EVENTS.md) for the event combinations and examples.
 
 ### Barn rulings
 
@@ -88,4 +88,4 @@ The second-horse toll is compulsory when the buyer goes from owning one horse to
 
 ## Checks
 
-Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks all 64 card views, purchases, ownership, artwork, player sheet targets, track layout and movement order, runs 64 individual power checks, mixed markets, 20 core rules scenarios, 12 Barn scenarios and earlier regression checks, then simulates 450 races. Simulation checks termination, save validity, score totals and the allocation of each card effect to the purse or Cards column. It cannot certify every card ruling.
+Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks all 64 card views, purchases, ownership, artwork, player sheet targets, track layout and movement order, runs 64 individual power checks, mixed markets, 20 core rules scenarios, 12 Barn scenarios, 20 Track Event scenarios and earlier regression checks, then simulates 450 races. The simulations include 300 races with events and 150 without. They check termination, save validity, score totals and the allocation of each card effect to the purse or Cards column. Tests verify the implemented rulings. Some combinations require interpretation.

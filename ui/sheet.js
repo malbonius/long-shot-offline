@@ -117,6 +117,9 @@ const Sheet = (() => {
         (callbacks.push(() => pick(title, list, confirm)) - 1) +
         ']()"></button>';
     }
+    if (ev(2))
+      ink(1120, 62, 100, 100, "luckyInk", s.luck[s.players.indexOf(y)]);
+    if (ev(0)) ink(1146, 543, 50, 37, "setRate", "$7");
     for (const j of N) {
       const row = 104 + (j - 1) * 47.8;
       if (owner(j) === y) ink(273, row - 14, 12, 12, "owned");
@@ -221,7 +224,16 @@ const Sheet = (() => {
       y.w +
       " wild" +
       (y.w === 1 ? "" : "s") +
-      " left<br>Owns " +
+      " left" +
+      (ev(2) ? " · Lucky #" + s.luck[s.players.indexOf(y)] : "") +
+      (ev(0)
+        ? " · Circled " +
+          y.circled.length +
+          " ($" +
+          7 * y.circled.length +
+          " at scoring)"
+        : "") +
+      "<br>Owns " +
       (N.filter((j) => owner(j) === y)
         .map((j) => "#" + j)
         .join(", ") || "no horses") +
@@ -294,6 +306,7 @@ const Sheet = (() => {
     const scoring = s.phase === "score",
       current = scoring ? view.standings[0].y : p;
     const { fields, other } = targets(view);
+    const sharedTurn = s.phase === "act" && ev(3) && s.q[0]?.[0] === "bonus";
     const layout = scoring && mode === "Auto" ? "Full" : mode;
     let html =
       '<section class="playerPanel"><div class="seatRow">' +
@@ -307,10 +320,12 @@ const Sheet = (() => {
       "</div>";
     if (s.phase === "act") {
       html += secondary(fields);
-      if (other.length || view.canCancel)
+      if (sharedTurn) html += sharedPanel();
+      const extras = other.filter((c) => c.target?.kind !== "sharedBonus");
+      if (extras.length || view.canCancel)
         html +=
           '<div class="row opts moreChoices">' +
-          map(other, action) +
+          map(extras, action) +
           (view.canCancel
             ? btn("Cancel action", () => step({ type: "cancel" }))
             : "") +

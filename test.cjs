@@ -155,20 +155,37 @@ require("./tests/market.cjs")({
   cache,
 });
 require("./tests/abilities.cjs")({ assert, LS, start, choose, roll });
+require("./tests/events.cjs")({
+  assert,
+  LS,
+  start,
+  choose,
+  roll,
+  cache,
+  fs,
+  base: __dirname,
+});
+const pairs = [];
+for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) pairs.push([a, b]);
+const covered = new Set();
 let rand = 991,
-  nextInt = (m) => (rand = (Math.imul(1664525, rand) + 1013904223) >>> 0) % m;
+  nextInt = (m) =>
+    Math.floor(
+      ((rand = (Math.imul(1664525, rand) + 1013904223) >>> 0) / 4294967296) * m,
+    );
 let steps = 0;
 for (let r = 0; r < 450; r++) {
   let market = Array.from(
     { length: 8 },
     () => markets[r % 9 === 8 ? nextInt(8) : r % 9],
   );
-  let a = nextInt(8),
-    b = (a + 1 + nextInt(7)) % 8;
+  // Cycle through all 28 pairs with all eight markets and a mixed one.
+  const active = r < 300 ? pairs[r % pairs.length] : [];
+  if (active.length) covered.add(active.join("-") + "/" + (r % 9));
   let state = start({
     market,
     count: 2 + ((r + Math.floor(r / 9)) % 3),
-    active: (r + Math.floor(r / 27)) % 3 ? [a, b] : [],
+    active,
     seed: nextInt(10000000),
   });
   for (let i = 0; state.phase !== "score"; i++) {
@@ -198,4 +215,9 @@ for (let r = 0; r < 450; r++) {
     assert.equal(z.parts[4], amount("Cards"));
   }
 }
-console.log("450 races finished with", steps, "transitions");
+assert.equal(covered.size, 28 * 9);
+console.log(
+  "450 races finished with",
+  steps,
+  "transitions across all 28 event pairs and ordinary play",
+);
