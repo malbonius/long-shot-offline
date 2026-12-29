@@ -6,8 +6,11 @@ module.exports = ({ assert, read, vm, cache, start, roll, LS, base, fs }) => {
   }
   const scope = vm.createContext({ LS });
   vm.runInContext(
-    ["data/game.js", "ui/helpers.js", "ui/sheet.js"].map(read).join("\n;") +
-      `;let callbacks=[],s,p,n,view,ev,owner;
+    ["data/game.js", "ui/helpers.js", "ui/market.js", "ui/sheet.js"]
+      .map(read)
+      .join("\n;") +
+      `;let callbacks=[],s,p,n,view,ev,owner,setup=false;
+  const art={A2:'cards/A2.webp'};
   const dealImage=()=>"", picture=()=>"";
   const modal={open:false,close(){this.open=false},showModal(){this.open=true}};
   function draw(state){
@@ -54,7 +57,7 @@ module.exports = ({ assert, read, vm, cache, start, roll, LS, base, fs }) => {
   state = scope.tap(scope.draw(state), "jersey2");
   assert.equal(
     (scope.draw(state).match(/aria-label="Mark #/g) || []).length,
-    7,
+    14,
   );
   assert(!scope.draw(state).includes('aria-label="Mark #5"'));
   state = LS.transition(state, { type: "cancel" });
