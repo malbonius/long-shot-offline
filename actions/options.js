@@ -102,7 +102,11 @@ LongShot.options = function (ctx, probe = false) {
     add("Gain $" + v, () => (p.cash += v));
   }
   function push(j, v) {
-    if (live(j)) add("#" + j + " " + (v > 0 ? "+" : "") + v, () => move(j, v));
+    if (live(j))
+      add("#" + j + " " + (v > 0 ? "+" : "") + v, () => move(j, v), {
+        kind: "move",
+        horse: j,
+      });
   }
   function free(j, v) {
     if (can(j))
@@ -199,15 +203,23 @@ LongShot.options = function (ctx, probe = false) {
       each(
         (j) => can(j) && j != k && j != x,
         (j) =>
-          add("$1 on #" + j, () => {
-            gain(j, 1);
-            if (!x) q("split", k, j);
-          }),
+          add(
+            "$1 on #" + j,
+            () => {
+              gain(j, 1);
+              if (!x) q("split", k, j);
+            },
+            { kind: "freeBet", horse: j, stake: 1 },
+          ),
       );
       break;
     case "erase":
       s.marks[k].forEach((j) =>
-        add("Erase #" + j, () => s.marks[k].splice(s.marks[k].indexOf(j), 1)),
+        add("Erase #" + j, () => s.marks[k].splice(s.marks[k].indexOf(j), 1), {
+          kind: "erase",
+          card: k,
+          horse: j,
+        }),
       );
       break;
     case "mark":
@@ -281,15 +293,19 @@ LongShot.options = function (ctx, probe = false) {
             k,
             ...(has("F8") || (k < 0 && has("D3")) ? [k + Math.sign(k)] : []),
           ])
-            add("#" + j + " " + (v > 0 ? "+" : "") + v, () => {
-              if (!x && Math.abs(k) === 2) q("move", k, j, v);
-              else if (x && sFirstDelta !== undefined)
-                moveGroup([
-                  [x, sFirstDelta],
-                  [j, v],
-                ]);
-              else move(j, v); // Single horse, or first target already moved in an older save.
-            });
+            add(
+              "#" + j + " " + (v > 0 ? "+" : "") + v,
+              () => {
+                if (!x && Math.abs(k) === 2) q("move", k, j, v);
+                else if (x && sFirstDelta !== undefined)
+                  moveGroup([
+                    [x, sFirstDelta],
+                    [j, v],
+                  ]);
+                else move(j, v); // Single horse, or first target already moved in an older save.
+              },
+              { kind: "move", horse: j },
+            );
         },
       );
       break;
