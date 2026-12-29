@@ -66,7 +66,7 @@ function controls() {
       "</div></details></section>"
     );
 
-  const { title, choices: list, wilds } = view,
+  const { title } = view,
     a = s.q[0]?.[0];
   if (s.wild)
     t +=
@@ -101,29 +101,16 @@ function controls() {
   if (a === "bonus" && s.q.filter((v) => v[0] === "bonus").length > 1)
     t +=
       '<p class="ruleNote">Two bonuses remaining. Resolve the first before choosing the second.</p>';
-  if (wilds.length && title !== "Use a wild to act")
-    t +=
-      "<details><summary>Use a wild · " +
-      p.w +
-      " left</summary><div class=row>" +
-      map(wilds, (j) => btn(tag(j), () => step({ type: "wild", horse: j }))) +
-      "</div></details>";
-  if (a && art[a])
-    t +=
-      '<img style="display:block;width:min(100%,300px);margin:10px auto" src="' +
-      art[a] +
-      '">';
+  if (a && art[a] && (a !== "B4" || s.q[0][1] !== 4))
+    t += btn(
+      '<img src="' + art[a] + '" alt="View ability ' + a + '">',
+      () => show('<img src="' + art[a] + '" alt="' + a + '">'),
+      "effectCard",
+    );
   return (
     t +
     "<h3>" +
-    (art[title] ? "Optional ability" : title) +
-    '</h3><div class="row opts">' +
-    map(list, ({ label, command }) =>
-      btn(label, () => step(command), label === "Decline" ? "" : "on"),
-    ) +
-    (view.canCancel
-      ? btn("Cancel action", () => step({ type: "cancel" }))
-      : "") +
-    "</div></section>"
+    (art[title] ? "Optional ability" : esc(title)) +
+    "</h3></section>"
   );
 }
