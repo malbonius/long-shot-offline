@@ -1,13 +1,65 @@
 "use strict";
-LongShot.actions = function ({ s, i, p, q, id, price, ev, live, offer, last }) {
+LongShot.actions = function ({
+  s,
+  i,
+  p,
+  q,
+  ev,
+  live,
+  offer,
+  last,
+  price,
+  toll,
+  canBuy,
+  owner,
+  log,
+  id,
+  has,
+  barnPurchase,
+}) {
   function gain(k, v) {
     p.b[k] += v;
   }
-  function buy(k, free) {
-    s.own[k] = i;
-    if (!free) p.cash -= price(k);
-    if (id(k) == "A6" || id(k) == "F2" || id(k) == "B6") q(id(k));
-    if (free) offer("D6");
+  function purchaseCost(j, kind) {
+    return (
+      (kind === "free" ? 0 : kind === "half" ? price(j) / 2 : price(j)) + toll()
+    );
+  }
+  function available(j, kind) {
+    return canBuy(j) && purchaseCost(j, kind) <= p.cash;
+  }
+  // Quote the fee before transferring ownership. Never apply the discount to
+  // the fee or let a subsequent refund fund the purchase.
+  function purchaseChoice(add, j, kind = "normal") {
+    if (!available(j, kind)) return;
+    const cost = purchaseCost(j, kind),
+      fee = toll();
+    let label =
+      kind === "free"
+        ? "Take #" + j
+        : (kind === "half" ? "Half price · " : "") +
+          "Buy #" +
+          j +
+          " · $" +
+          (cost - fee);
+    if (fee) label += " + $2 to " + owner(5).name;
+    add(
+      label,
+      () => {
+        if (fee) {
+          p.cash -= fee;
+          owner(5).cash += fee;
+          log("Tollbooth Tina · " + p.name + " paid " + owner(5).name + " $2");
+        }
+        p.cash -= cost - fee;
+        s.own[j] = i;
+        const card = id(j);
+        if (["A6", "F2", "B6"].includes(card)) q(card);
+        barnPurchase(card);
+        if (kind === "free" && has("D6")) q("D6");
+      },
+      { kind: "buy", horse: j, cost, fee },
+    );
   }
   function pair(k) {
     if (p.j.includes(k) && p.h.includes(k)) {
@@ -43,5 +95,5 @@ LongShot.actions = function ({ s, i, p, q, id, price, ev, live, offer, last }) {
     offer("L6");
   }
 
-  return { gain, buy, pair, helmet, jersey, mark, bet };
+  return { gain, purchaseChoice, available, pair, helmet, jersey, mark, bet };
 };

@@ -18,11 +18,10 @@ LongShot.options = function (ctx, probe = false) {
     log,
     end,
     q,
-    price,
     owner,
     live,
     can,
-    canBuy,
+    available,
     canJersey,
     canHelmet,
     moveGroup,
@@ -31,7 +30,7 @@ LongShot.options = function (ctx, probe = false) {
     ev,
     offer,
     move,
-    buy,
+    purchaseChoice,
     bet,
     gain,
     helmet,
@@ -45,6 +44,14 @@ LongShot.options = function (ctx, probe = false) {
     [a, k, x, sFirstDelta] = s.q[0] || [],
     title =
       {
+        R1: "Numbers Game · next round",
+        R2: "Half Off Sale · choose an extra horse",
+        R3: "Loosey Goosey · recover up to two wilds",
+        R4: "Clip ’N Save · $2 per horse owned",
+        R7: k
+          ? "Inventory Check · choose a second jersey"
+          : "Inventory Check · mark two jerseys",
+        R8: "Capital Gains · $1 per horse owned",
         free: "Place a free bet",
         buy: "Choose a free horse",
         helmet: "Choose a helmet",
@@ -54,21 +61,23 @@ LongShot.options = function (ctx, probe = false) {
       }[a] ||
       a ||
       "Choose an action",
-    required = [
-      "circle",
-      "mixed",
-      "three",
-      "small",
-      "mark",
-      "bonus",
-      "move",
-      "free",
-      "helmet",
-      "jersey",
-      "buy",
-      "split",
-      "erase",
-    ].includes(a);
+    required =
+      [
+        "circle",
+        "mixed",
+        "three",
+        "small",
+        "mark",
+        "bonus",
+        "move",
+        "free",
+        "helmet",
+        "jersey",
+        "buy",
+        "split",
+        "erase",
+      ].includes(a) ||
+      (a === "R7" && !!k);
   function add(t, f, target = { kind: a || "other" }) {
     out.push([
       t,
@@ -158,19 +167,14 @@ LongShot.options = function (ctx, probe = false) {
   switch (a) {
     case undefined:
       if (s.done) return ["Turn complete", [["Next", end]]];
-      if (canBuy(n) && price(n) <= p.cash)
-        add("Buy #" + n + " · $" + price(n), () => buy(n, false), {
-          kind: "buy",
-          horse: n,
-          cost: price(n),
-        });
+      purchaseChoice(add, n);
       if (ev(4)) add("Bank · $" + s.v, () => (p.cash += s.v));
       bets(n);
       hats(n);
       shirts(n);
       cells((j) => j == n);
       // Keep the original display order when mixing horse sets.
-      for (const key of ["A3", "B1", "B2", "F3", "F6", "H4"])
+      for (const key of ["A3", "B1", "B2", "F3", "F6", "H4", "R6"])
         if (has(key)) LongShot.alternatives[key](handlers);
       if (probe) break;
       // The supplied player aid explicitly permits recovery instead of acting.
@@ -274,7 +278,7 @@ LongShot.options = function (ctx, probe = false) {
           (![4, 7].includes(z) || N.some(can)) &&
           (z !== 9 || N.some(canHelmet)) &&
           (z !== 10 || N.some(canJersey)) &&
-          (z !== 11 || N.some(canBuy))
+          (z !== 11 || N.some((j) => available(j, "free")))
         )
           add(t + " · " + (z + 1), () => bonus(z), { kind: "bonus", slot: z });
       });
@@ -316,13 +320,7 @@ LongShot.options = function (ctx, probe = false) {
       });
       break;
     case "buy":
-      each(canBuy, (j) =>
-        add("Take #" + j, () => buy(j, true), {
-          kind: "buy",
-          horse: j,
-          cost: 0,
-        }),
-      );
+      N.forEach((j) => purchaseChoice(add, j, "free"));
       break;
     case "helmet":
       N.forEach(hats);
