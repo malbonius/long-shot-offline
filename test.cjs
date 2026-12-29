@@ -133,20 +133,31 @@ require("./tests/sheet.cjs")({
   base: __dirname,
   fs,
 });
+require("./tests/barn.cjs")({
+  assert,
+  LS,
+  start,
+  choose,
+  roll,
+  read,
+  vm,
+  cache,
+});
+const markets = sets + "R";
 let rand = 991,
   nextInt = (m) => (rand = (Math.imul(1664525, rand) + 1013904223) >>> 0) % m;
 let steps = 0;
-for (let r = 0; r < 360; r++) {
+for (let r = 0; r < 450; r++) {
   let market = Array.from(
     { length: 8 },
-    () => sets[r % 8 === 7 ? nextInt(7) : r % 8],
+    () => markets[r % 9 === 8 ? nextInt(8) : r % 9],
   );
   let a = nextInt(8),
     b = (a + 1 + nextInt(7)) % 8;
   let state = start({
     market,
-    count: 2 + (r % 3),
-    active: r % 3 ? [a, b] : [],
+    count: 2 + ((r + Math.floor(r / 9)) % 3),
+    active: (r + Math.floor(r / 27)) % 3 ? [a, b] : [],
     seed: nextInt(10000000),
   });
   for (let i = 0; state.phase !== "score"; i++) {
@@ -164,4 +175,4 @@ for (let r = 0; r < 360; r++) {
   assert.equal(state.finish.length, 3);
   assert(view(state).standings.every((z) => Number.isFinite(z.total)));
 }
-console.log("360 races finished with", steps, "transitions");
+console.log("450 races finished with", steps, "transitions");
