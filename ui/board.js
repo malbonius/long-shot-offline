@@ -9,6 +9,7 @@ function picture(j) {
   );
 }
 function inspect(j) {
+  if (modal.open) modal.close();
   show(
     "<h2>Horse " +
       j +
@@ -16,8 +17,10 @@ function inspect(j) {
       picture(j) +
       (setup
         ? ""
-        : "<p>Current secondary movement · " +
-          s.marks[j].map(tag).join(" ") +
+        : "<p>" +
+          Track.position(s, j) +
+          " · Current secondary movement · " +
+          (s.marks[j].map(tag).join(" ") || "none") +
           "</p>Owner · " +
           esc(owner(j)?.name || (live(j) ? "Available" : "Finished")) +
           " · Cost $" +
@@ -31,7 +34,11 @@ function cards() {
       N,
       (j) =>
         "<div>" +
-        btn(picture(j), () => inspect(j)) +
+        btn(
+          picture(j),
+          () => inspect(j),
+          !setup && s.phase === "act" && s.die === j ? "rolledCard" : "",
+        ) +
         (setup
           ? '<select aria-label="Set ' +
             j +
@@ -51,27 +58,5 @@ function cards() {
   );
 }
 function race() {
-  return (
-    '<section class=dark><div class=row style="justify-content:space-between"><strong>Golden Fields</strong><small>Red from 12 · Finish 16</small></div>' +
-    map(
-      N,
-      (j) =>
-        "<div class=lane>" +
-        btn("#" + j, () => inspect(j)) +
-        '<div class=rail><b class=tag style="left:' +
-        (Math.min(15, s.pos[j]) + 0.5) * 6.25 +
-        "%;background:#" +
-        col[j] +
-        ";color:" +
-        ([1, 3, 5, 8].includes(j) ? "white" : "#152b24") +
-        '">' +
-        j +
-        '</b></div><small style="text-align:right">' +
-        (live(j) ? s.pos[j] : ["1st", "2nd", "3rd"][s.finish.indexOf(j)]) +
-        "</small></div>",
-    ) +
-    "<small>" +
-    esc(s.summary || "Tap a horse number to inspect its card.") +
-    "</small></section>"
-  );
+  return Track.panel(s);
 }

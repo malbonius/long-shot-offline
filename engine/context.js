@@ -1,6 +1,6 @@
 "use strict";
 // One context per decision. Nothing here is shared between concurrent races.
-LongShot.context = function (s) {
+LongShot.context = function (s, onMovement) {
   const i = (s.round - 1 + s.t) % s.players.length,
     p = s.players[i],
     n = s.num;
@@ -53,6 +53,7 @@ LongShot.context = function (s) {
   }
 
   const ctx = {
+    onMovement,
     s,
     i,
     p,

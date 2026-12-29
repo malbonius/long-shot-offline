@@ -24,9 +24,9 @@ LongShot.view = function (state) {
         : [],
   };
 };
-LongShot.transition = function (previous, command) {
+LongShot.transition = function (previous, command, onMovement) {
   const s = JSON.parse(JSON.stringify(previous));
-  const ctx = LongShot.context(s);
+  const ctx = LongShot.context(s, onMovement);
   const { type } = command;
   if (type === "roll" && s.phase === "roll") {
     const { horse, distance } = command;

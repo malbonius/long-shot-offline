@@ -39,6 +39,7 @@ function btn(t, f, c = "", off = false) {
   );
 }
 function show(html) {
+  modal.className = "";
   modal.innerHTML =
     '<form method=dialog><button style="float:right;margin-bottom:8px">Close</button></form>' +
     html;

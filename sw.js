@@ -1,5 +1,5 @@
 const prefix = "long-shot-" + self.registration.scope + "-",
-  cacheName = prefix + "0.3.0";
+  cacheName = prefix + "0.4.0";
 const files = [
   "./",
   ...Array.from({ length: 8 }, (_, j) => "deals/" + (j + 1) + ".webp"),
@@ -26,7 +26,15 @@ const files = [
   "storage/session.js",
   "ui/helpers.js",
   "ui/events.js",
+  "ui/track.js",
   "ui/board.js",
+  "assets/track.webp",
+  ...["horse", "d8-", "d6-"].flatMap((prefix) =>
+    Array.from(
+      { length: prefix === "d6-" ? 3 : 8 },
+      (_, j) => "assets/" + prefix + (j + 1) + ".webp",
+    ),
+  ),
   "ui/players.js",
   "ui/controls.js",
   "ui/setup.js",

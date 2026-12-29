@@ -143,32 +143,7 @@ summary {
   font-weight: bold;
   padding: 10px 0;
 }
-.lane {
-  display: grid;
-  grid-template-columns: 33px 1fr 45px;
-  gap: 5px;
-  align-items: center;
-  margin: 3px 0;
-}
-.rail {
-  background:
-    repeating-linear-gradient(90deg, #ffffff22 0 1px, transparent 1px 6.25%),
-    linear-gradient(90deg, #245448 75%, #78453a 75%);
-  height: 27px;
-  border-radius: 4px;
-  position: relative;
-}
-.rail b {
-  position: absolute;
-  top: 0;
-  transform: translateX(-50%);
-  box-shadow: 0 1px 4px #0005;
-}
-.lane button {
-  padding: 0;
-  min-height: 31px;
-  border: none;
-}
+
 .opts button {
   overflow-wrap: anywhere;
   flex: 1 0 auto;
@@ -221,19 +196,7 @@ button {
   section {
     padding: 10px;
   }
-  .lane {
-    margin: 1px 0;
-  }
-  .rail {
-    height: 23px;
-  }
-  .rail b.tag {
-    min-width: 23px;
-    height: 23px;
-  }
-  .lane button {
-    min-height: 27px;
-  }
+
   h1 {
     font-size: 28px;
   }
@@ -316,5 +279,293 @@ summary {
   }
   .dealPick {
     min-width: 110px;
+  }
+}
+/* Racecourse */
+main,
+header {
+  max-width: 1340px;
+}
+.raceLayout {
+  grid-template-columns: minmax(0, 1.58fr) minmax(330px, 1fr);
+  gap: 16px;
+}
+.trackPanel {
+  background: #123e35;
+  color: #fff8df;
+  border: 0;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 3px 8px #18312821;
+}
+.trackBar,
+.raceInfo,
+.dicePair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.trackBar {
+  padding: 9px 14px;
+}
+.trackBar strong {
+  flex: 1;
+  font: bold italic 21px Georgia;
+  color: #ffdc91;
+}
+.trackBar button,
+.trackBar select {
+  padding: 6px 10px;
+  color: #fff9e8;
+  background: #215449;
+  border: 1px solid #63917b;
+  min-height: 36px;
+  font-size: 14px;
+}
+.trackBar .skipMotion,
+.moving .enlarge {
+  display: none;
+}
+.moving .skipMotion {
+  display: block;
+  color: #163d34;
+  background: #ffca66;
+}
+.moving .surface,
+.moving .raceStrip {
+  pointer-events: none;
+}
+.moving .decisions {
+  opacity: 0.52;
+}
+.surface {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4976/3000;
+  overflow: hidden;
+  user-select: none;
+  background: #508340;
+}
+.surface .trackScan {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  display: block;
+}
+.surface .runner {
+  display: block;
+  position: absolute;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  border: none;
+  outline-offset: 1px;
+  box-shadow: none;
+  aspect-ratio: 302/221;
+  filter: drop-shadow(0 1px 1px #fff9d8) drop-shadow(0 2px 2px #241706c4);
+  z-index: 2;
+}
+.runner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  pointer-events: none;
+}
+.runner:hover,
+.runner:focus-visible,
+.runner.highlight {
+  z-index: 4;
+  filter: drop-shadow(0 0 2px white) drop-shadow(0 0 6px #fff693);
+}
+.runner:hover img,
+.runner:focus-visible img {
+  scale: 1.13;
+}
+.mud {
+  position: absolute;
+  background: #654030;
+  color: white;
+  font-size: clamp(9px, 1vw, 13px);
+  padding: 2px 5px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+}
+.raceStrip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  padding: 10px 12px 0;
+}
+.laneKey {
+  background: #225348;
+  color: #fff8e4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid #457064;
+  min-height: 42px;
+}
+.laneKey .tag {
+  font-size: 15px;
+  box-shadow: 0 0 0 1px #ffffff59;
+}
+.laneKey.past {
+  background: #783831;
+  border-color: #cc7665;
+}
+.laneKey.placed,
+.laneKey.highlight {
+  background: #ffd076;
+  color: #23372b;
+  border-color: #ffd076;
+}
+.raceInfo {
+  padding: 12px 15px;
+  min-height: 68px;
+}
+.dicePair {
+  gap: 9px;
+  filter: drop-shadow(0 2px 2px #001c16);
+}
+.horseDie {
+  width: 60px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.moveDie {
+  width: 46px;
+  border: 2px solid #ebf4cc;
+  border-radius: 8px;
+}
+.raceInfo .label {
+  color: #fbd88c;
+}
+.moveCaption {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.trackDialog {
+  width: min(97vw, 142vh);
+  max-width: 1500px;
+  margin: auto;
+  padding: 12px;
+}
+.trackDialog .surface {
+  border-radius: 10px;
+}
+.trackDialog .raceStrip {
+  padding: 8px 0 0;
+}
+.cards .rolledCard {
+  outline: 3px solid #d99028;
+}
+.wildNotice {
+  font-weight: bold;
+}
+@media (min-width: 781px) and (max-width: 1070px) {
+  .trackPanel .laneKey {
+    flex-direction: column;
+    gap: 1px;
+  }
+}
+@media (max-width: 780px) {
+  .raceLayout {
+    display: block;
+  }
+  .trackBar {
+    gap: 7px;
+    padding: 6px 9px;
+  }
+  .trackBar strong {
+    font-size: 18px;
+  }
+  .trackBar button,
+  .trackBar select {
+    font-size: 13px;
+    padding: 5px 7px;
+  }
+  .raceInfo {
+    padding: 9px 11px;
+    gap: 10px;
+    min-height: 55px;
+  }
+  .moveCaption {
+    font-size: 13px;
+  }
+  .horseDie {
+    width: 48px;
+  }
+  .moveDie {
+    width: 37px;
+  }
+  .dicePair {
+    gap: 6px;
+  }
+}
+@media (max-width: 590px) {
+  .raceStrip {
+    padding: 7px 6px 0;
+    gap: 3px;
+  }
+  .laneKey {
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.1;
+    font-size: 13px;
+    padding: 4px 0;
+  }
+  .laneKey .tag {
+    height: 23px;
+    min-width: 23px;
+    font-size: 14px;
+  }
+  .trackDialog {
+    padding: 6px;
+  }
+}
+.trackDialog {
+  max-height: 96dvh;
+}
+.trackDialog h2 {
+  line-height: 43px;
+}
+.panTrack {
+  max-height: calc(96dvh - 155px);
+  overflow: auto;
+  border-radius: 10px;
+  overscroll-behavior: contain;
+}
+.panHint {
+  display: none;
+}
+@media (max-width: 925px), (max-height: 580px) {
+  .trackDialog {
+    width: 97vw;
+  }
+  .trackDialog .surface {
+    min-width: max(745px, 120vw);
+  }
+  .panHint {
+    display: block;
+    color: #486457;
+    font-size: 13px;
+  }
+}
+@media (max-height: 480px) {
+  .trackDialog {
+    padding: 5px;
+  }
+  .panTrack {
+    max-height: calc(96dvh - 58px);
+  }
+  .trackDialog .raceStrip,
+  .panHint {
+    display: none;
   }
 }

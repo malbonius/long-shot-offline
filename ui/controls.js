@@ -68,13 +68,13 @@ function controls() {
 
   const { title, choices: list, wilds } = view,
     a = s.q[0]?.[0];
-  t +=
-    "<div class=row>Rolled " +
-    tag(s.die) +
-    " × " +
-    s.v +
-    (s.wild ? " · Wild " + tag(n) : "") +
-    "</div>";
+  if (s.wild)
+    t +=
+      '<p class="wildNotice">Wild ' +
+      tag(n) +
+      " · original roll " +
+      tag(s.die) +
+      "</p>";
   if (!a)
     t +=
       "<p><small>On #" +

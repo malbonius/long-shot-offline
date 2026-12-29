@@ -1,7 +1,8 @@
 "use strict";
-LongShot.movement = function ({ s, live, ev, log }) {
-  function move(k, v, race = false) {
+LongShot.movement = function ({ s, live, ev, log, onMovement }) {
+  function move(k, v, race = false, secondary = false) {
     if (!live(k)) {
+      onMovement?.({ horse: k, from: s.pos[k], to: s.pos[k], secondary });
       log("#" + k + " already finished · no movement");
       return;
     }
@@ -19,6 +20,7 @@ LongShot.movement = function ({ s, live, ev, log }) {
     )
       s.pos[k] = Math.min(s.finish.length < 3 ? 16 : 15, s.pos[k] + 1);
     log("#" + k + " · " + old + " → " + s.pos[k]);
+    onMovement?.({ horse: k, from: old, to: s.pos[k], secondary });
     if (!live(k)) {
       s.finish.push(k);
       log("#" + k + " finished " + ["", "1st", "2nd", "3rd"][s.finish.length]);
@@ -28,7 +30,7 @@ LongShot.movement = function ({ s, live, ev, log }) {
   // Choose all targets first. Taps cannot change the resolution order (p. 8).
   function moveGroup(moves, race = false) {
     const ordered = [...moves].sort(([a], [b]) => a - b);
-    for (const [horse, delta] of ordered) move(horse, delta, race);
+    for (const [horse, delta] of ordered) move(horse, delta, race, race);
   }
   return { move, moveGroup };
 };

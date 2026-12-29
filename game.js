@@ -40,11 +40,15 @@ function begin(practiceState) {
   scrollTo(0, 0);
 }
 function step(command) {
-  const next = LongShot.transition(s, command);
+  const previous = s,
+    moves = [];
+  const next = LongShot.transition(s, command, (event) => moves.push(event));
   hist.push(JSON.stringify(s));
   if (hist.length > 250) hist.shift();
   s = next;
   render();
+  if (command.type === "roll" || moves.length)
+    Track.play(previous, moves, command.type === "roll");
 }
 function save() {
   try {
@@ -65,6 +69,7 @@ try {
   saved = false;
 }
 function render() {
+  Track.stop();
   callbacks = [];
   nav.innerHTML =
     (setup
@@ -100,12 +105,12 @@ function render() {
   ({ p, i, n, owner, price, ev, live } = LongShot.context(s));
   root.innerHTML =
     (s.phase == "score" ? results() : "") +
-    "<div class=split><div>" +
+    '<div class="split raceLayout"><div>' +
     race() +
     eventInfo() +
-    "</div><div>" +
+    '</div><div class="decisions">' +
     (s.phase == "score" ? "" : controls()) +
-    "<section><div class=row>" +
+    '<section class="playerPanel"><div class=row>' +
     map(s.players, (y) =>
       btn(
         esc(y.name) + " · $" + y.cash,
@@ -134,6 +139,7 @@ function render() {
     "</summary><div class=log>" +
     map(s.log, (l) => esc(l) + "<br>") +
     "</div></details></section>";
+  Track.paint(root, s);
   save();
   if (!saved) nav.innerHTML += "<small>Use Export to save</small>";
 }

@@ -28,6 +28,16 @@ const LS = vm.runInNewContext(engineFiles.map(read).join("\n;") + ";LongShot");
 const { view, createRace, transition, context, storage } = LS;
 assert(cache.includes('"' + LS.version + '"'));
 const start = (opts = {}) => createRace({ deals: [1, 2, 3, 4], ...opts });
+require("./tests/track.cjs")({
+  assert,
+  LS,
+  start,
+  read,
+  cache,
+  vm,
+  fs,
+  base: __dirname,
+});
 const choose = (state, label) => {
   const option = view(state).choices.find((c) => c.label === label);
   assert.ok(option, "Missing choice " + label);

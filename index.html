@@ -10,7 +10,7 @@
   <header>
     <div>
       <h1>Long Shot</h1>
-      <div class="label">The Dice Game · v0.3.0</div>
+      <div class="label">The Dice Game · v0.4.0</div>
     </div>
     <div id="nav" class="row"></div>
   </header>
@@ -18,6 +18,10 @@
   <dialog id="modal"></dialog>
   <script>
     const dealArt = Array.from({ length: 9 }, (_, j) => "deals/" + j + ".webp");
+    const raceArt = { track: "assets/track.webp" };
+    for (const prefix of ["horse", "d8-", "d6-"])
+      for (let j = 1; j <= (prefix === "d6-" ? 3 : 8); j++)
+        raceArt[prefix + j] = "assets/" + prefix + j + ".webp";
     const art = {};
     for (let a of "AFTHBDL")
       for (let j = 1; j <= 8; j++) art[a + j] = "cards/" + a + j + ".webp";
@@ -44,6 +48,7 @@
   <script src="storage/session.js"></script>
   <script src="ui/helpers.js"></script>
   <script src="ui/events.js"></script>
+  <script src="ui/track.js"></script>
   <script src="ui/board.js"></script>
   <script src="ui/players.js"></script>
   <script src="ui/controls.js"></script>
