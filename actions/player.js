@@ -95,5 +95,15 @@ LongShot.actions = function ({
     offer("L6");
   }
 
-  return { gain, purchaseChoice, available, pair, helmet, jersey, mark, bet };
+  return {
+    gain,
+    purchaseChoice,
+    purchaseCost,
+    available,
+    pair,
+    helmet,
+    jersey,
+    mark,
+    bet,
+  };
 };
