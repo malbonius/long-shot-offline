@@ -30,15 +30,19 @@ LongShot.eventChoice = function ({
       each(
         (j) => live(j) && j != k,
         (j) =>
-          add("#" + j + (k ? " +2" : " −2"), () => {
-            if (!k) q("mixed", j, 1);
-            else if (x)
-              moveGroup([
-                [k, -2],
-                [j, 2],
-              ]);
-            else move(j, 2);
-          }),
+          add(
+            "#" + j + (k ? " +2" : " −2"),
+            () => {
+              if (!k) q("mixed", j, 1);
+              else if (x)
+                moveGroup([
+                  [k, -2],
+                  [j, 2],
+                ]);
+              else move(j, 2);
+            },
+            { kind: "move", horse: j },
+          ),
       );
       break;
     case "small":
@@ -46,10 +50,14 @@ LongShot.eventChoice = function ({
       each(
         (j) => can(j) && j != x,
         (j) =>
-          add("#" + j, () => {
-            gain(j, k);
-            if (k == 2) q("small", 1, j);
-          }),
+          add(
+            "#" + j,
+            () => {
+              gain(j, k);
+              if (k == 2) q("small", 1, j);
+            },
+            { kind: "freeBet", horse: j },
+          ),
       );
       break;
     case "three":
@@ -59,18 +67,22 @@ LongShot.eventChoice = function ({
       each(
         (j) => live(j) && j != k && j != x,
         (j) =>
-          add("#" + j + " +1", () => {
-            if (legacy) {
-              move(j, 1);
-              if (!x) q("three", j, k);
-            } else if (!x) q("three", j, k, 1);
-            else
-              moveGroup([
-                [j, 1],
-                [k, 1],
-                [x, 1],
-              ]);
-          }),
+          add(
+            "#" + j + " +1",
+            () => {
+              if (legacy) {
+                move(j, 1);
+                if (!x) q("three", j, k);
+              } else if (!x) q("three", j, k, 1);
+              else
+                moveGroup([
+                  [j, 1],
+                  [k, 1],
+                  [x, 1],
+                ]);
+            },
+            { kind: "move", horse: j },
+          ),
       );
       break;
   }
