@@ -126,6 +126,7 @@ const Track = (() => {
           tag(j) + "<span>" + position(state, j, true) + "</span>",
           () => inspect(j),
           "laneKey" +
+            (state.own[j] >= 0 ? " held seat" + (state.own[j] + 1) : "") +
             (state.pos[j] >= 12 && state.pos[j] < 16 ? " past" : "") +
             (state.pos[j] === 16 ? " placed" : ""),
         ),
@@ -215,17 +216,33 @@ const Track = (() => {
     container.querySelectorAll(".runner").forEach((el) => {
       const j = Number(el.dataset.horse);
       put(el, coords[j]);
-      el.title = "Horse " + j + " · " + position(state, j);
+      el.title =
+        "Horse " +
+        j +
+        " · " +
+        position(state, j) +
+        (owner(j) ? " · " + owner(j).name : "");
       el.setAttribute("aria-label", el.title);
     });
     container.querySelectorAll(".laneKey").forEach((el, k) => {
       const j = k + 1;
-      el.title = "Horse " + j + " · " + position(state, j);
+      el.title =
+        "Horse " +
+        j +
+        " · " +
+        position(state, j) +
+        (owner(j) ? " · " + owner(j).name : "");
       el.setAttribute("aria-label", el.title);
       el.lastElementChild.textContent = position(state, j, true);
       el.classList.toggle("past", state.pos[j] >= 12 && state.pos[j] < 16);
       el.classList.toggle("placed", state.pos[j] === 16);
     });
+  }
+  function lockActions(locked) {
+    for (const area of root.querySelectorAll(
+      ".decisions,.activeStable,.horseMarket,.surface,.raceStrip",
+    ))
+      area.inert = locked;
   }
   function stop() {
     if (!flight) return;
@@ -233,7 +250,7 @@ const Track = (() => {
     const { panel, layoutEl, caption, pair, after } = flight;
     flight = null;
     layoutEl.classList.remove("moving");
-    layoutEl.querySelector(".decisions").inert = false;
+    lockActions(false);
     panel.querySelector(".trackBar select").disabled = false;
     panel
       .querySelectorAll(".highlight")
@@ -320,7 +337,7 @@ const Track = (() => {
     const after = s;
     flight = { layoutEl, panel, caption: label.textContent, pair, after };
     layoutEl.classList.add("moving");
-    layoutEl.querySelector(".decisions").inert = true;
+    lockActions(true);
     panel.querySelector(".trackBar select").disabled = true;
     paint(panel, previous);
     if (

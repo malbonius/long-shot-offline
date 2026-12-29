@@ -50,6 +50,7 @@ function controls() {
     " · $" +
     p.cash +
     "</h2>";
+  t += Market.shortcut();
   if (s.nextHorse)
     t +=
       '<p class="ruleNote">Numbers Game · Horse die fixed at #1 ' +
@@ -120,14 +121,10 @@ function controls() {
         esc(owner(5).name) +
         ".</p>";
   }
-  if (a && /^R[1-8]$/.test(a))
-    t += btn(picture(+a[1]), () => inspect(+a[1]), "effectCard");
-  if (a && art[a] && (a !== "B4" || s.q[0][1] !== 4))
-    t += btn(
-      '<img src="' + art[a] + '" alt="View ability ' + a + '">',
-      () => show('<img src="' + art[a] + '" alt="' + a + '">'),
-      "effectCard",
-    );
+  if (a && (art[a] || /^R[1-8]$/.test(a)) && (a !== "B4" || s.q[0][1] !== 4)) {
+    const j = +a[1];
+    t += btn(Market.face(j), () => inspect(j), "effectCard");
+  }
   return (
     t +
     "<h3>" +

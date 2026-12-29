@@ -9,51 +9,25 @@ function picture(j) {
     '">'
   );
 }
-function inspect(j) {
-  if (modal.open) modal.close();
-  show(
-    "<h2>Horse " +
-      j +
-      "</h2>" +
-      picture(j) +
-      (setup
-        ? ""
-        : "<p>" +
-          Track.position(s, j) +
-          " · Current secondary movement · " +
-          (s.marks[j].map(tag).join(" ") || "none") +
-          "</p>Owner · " +
-          esc(owner(j)?.name || (live(j) ? "Available" : "Finished")) +
-          " · Cost $" +
-          price(j)),
-  );
+function inspect(j, readOnly = false) {
+  Market.inspect(j, readOnly);
 }
+// Set selection only. The live race market is rendered by Market.panel().
 function cards() {
   return (
-    "<div class=cards>" +
+    '<div class="cards">' +
     map(
       N,
       (j) =>
         "<div>" +
-        btn(
-          picture(j),
-          () => inspect(j),
-          !setup && s.phase === "act" && s.die === j ? "rolledCard" : "",
-        ) +
-        (setup
-          ? '<select aria-label="Set ' +
-            j +
-            '" onchange="market[' +
-            (j - 1) +
-            ']=this.value;render()">' +
-            opts(keys, market[j - 1], (z) => sets[z]) +
-            "</select>"
-          : "<small>" +
-            esc(owner(j)?.name || (live(j) ? "$" + price(j) : "Finished")) +
-            " · Moves " +
-            (s.marks[j].join(", ") || "none") +
-            "</small>") +
-        "</div>",
+        btn(picture(j), () => inspect(j)) +
+        '<select aria-label="Set ' +
+        j +
+        '" onchange="market[' +
+        (j - 1) +
+        ']=this.value;render()">' +
+        opts(keys, market[j - 1], (z) => sets[z]) +
+        "</select></div>",
     ) +
     "</div>"
   );

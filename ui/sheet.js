@@ -252,7 +252,8 @@ const Sheet = (() => {
         ' Scroll across to see the full sheet.</p><div class="largePaper">' +
         paper(y, active ? targets(view).fields : new Map(), "Full") +
         "</div>" +
-        detail(y),
+        detail(y) +
+        Market.owned(y, !active),
     );
     modal.className = "sheetDialog";
     modal.scrollTop = 0;
@@ -277,7 +278,9 @@ const Sheet = (() => {
     });
     return (
       '<div class="secondary">' +
-      btn(picture(k), () => inspect(k), "effectCard") +
+      '<div class="markArtwork">' +
+      Market.face(k, true) +
+      "</div>" +
       "<p><b>Horse #" +
       k +
       "</b> · " +
@@ -296,7 +299,7 @@ const Sheet = (() => {
       '<section class="playerPanel"><div class="seatRow">' +
       map(s.players, (y) =>
         btn(
-          esc(y.name) + " · $" + y.cash,
+          Market.seat(y) + " " + esc(y.name) + " · $" + y.cash,
           () => openSheet(y),
           y === current ? "on" : "",
         ),

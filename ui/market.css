@@ -1,0 +1,476 @@
+/* One card surface for all sizes, with marks anchored to the printed bar. */
+.cardFace {
+  display: block;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 660/466;
+  line-height: 0;
+  isolation: isolate;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cardFace > img,
+.cardFace > .barnCard {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.addedMark,
+.cleanSlot,
+.barTarget {
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.addedMark {
+  width: 9.6%;
+  height: 13%;
+  top: 84%;
+}
+.addedMark:before,
+.addedMark:after {
+  content: "";
+  position: absolute;
+  left: 40%;
+  top: -1%;
+  height: 105%;
+  width: 20%;
+  transform: rotate(44deg);
+  background: #122d5c;
+  border-radius: 75% 50% 70% 40%;
+  box-shadow: 0 0 1px #fff;
+}
+.addedMark:after {
+  transform: rotate(-44deg);
+}
+.cleanSlot {
+  top: 84.6%;
+  height: 12.4%;
+  width: 10%;
+  overflow: hidden;
+}
+.cleanSlot img {
+  position: absolute !important;
+  width: 1000% !important;
+  height: auto !important;
+  max-width: none;
+  top: -682.26%;
+  border-radius: 0;
+}
+button.barTarget {
+  top: 73%;
+  width: 11.35%;
+  height: 25%;
+  border: 2px solid #00614b;
+  box-shadow: inset 0 0 0 2px #fff7b4;
+  background: #ffff932b;
+  min-height: 0;
+  padding: 0;
+  z-index: 2;
+  border-radius: 6px;
+}
+button.barTarget:is(:hover, :focus-visible) {
+  background: #ffc45765;
+  border-color: #0f3628;
+  outline: 2px solid #ffc457;
+}
+.markArtwork {
+  max-width: 455px;
+  margin: 10px auto;
+}
+.cardPreview {
+  display: block;
+  padding: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  line-height: 0;
+}
+.marketHead,
+.stableHead,
+.ownerLine,
+.marketFilters,
+.marketShortcuts,
+.tileTop,
+.horseDetail,
+.tradeLine {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.marketShortcuts {
+  margin: 8px 0;
+}
+.marketShortcuts button {
+  font-size: 14px;
+  min-height: 38px;
+  padding: 5px 10px;
+}
+.quickHorse {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.quickHorse .tag {
+  font-size: 14px;
+}
+.marketHead,
+.tileTop,
+.horseDetail,
+.tradeLine {
+  justify-content: space-between;
+}
+.marketHead h2,
+.stableHead h3 {
+  margin: 2px 0;
+}
+.marketHead > div,
+.stableHead h3,
+.ownerLine strong,
+.horseNav > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.horseMarket:focus {
+  outline: none;
+}
+.horseMarket,
+.activeStable {
+  background: #fffcf4;
+}
+.marketFilters {
+  margin: 12px 0;
+  gap: 6px;
+}
+.marketFilters button {
+  font-size: 14px;
+  padding: 6px 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.groupCount {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+.seatNumber {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  font: bold 13px system-ui;
+  color: #fff;
+  border-radius: 6px;
+  background: var(--seat);
+}
+.marketGrid,
+.stableCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.marketTile {
+  min-width: 0;
+  background: #f8f3e7;
+  border: 1px solid #dcd5c1;
+  border-radius: 12px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+}
+.marketTile[hidden] {
+  display: none;
+}
+.marketTile.isFocus {
+  box-shadow: 0 0 0 2px #edaa38;
+  background: #fff2cf;
+  border-color: #efb044;
+}
+.marketTile.canTrade:not(.isFocus) {
+  border: 1px solid #148064;
+  box-shadow: 0 0 0 1px #148064;
+}
+.tileTop {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  min-height: 22px;
+  margin-bottom: 6px;
+  color: #516656;
+}
+.tileTop b {
+  font-size: 11px;
+  padding: 2px 6px;
+  background: #ffca66;
+  color: #392d15;
+  border-radius: 4px;
+}
+.ownerLine {
+  font-size: 14px;
+  margin: 8px 0 2px;
+  min-height: 24px;
+  flex-wrap: nowrap;
+}
+.tileMeta,
+.stableCards small,
+.liveMoves {
+  font-size: 13px;
+  font-weight: 650;
+  color: #4e685b;
+  display: block;
+}
+.tileMeta {
+  margin-bottom: auto;
+}
+.placedText {
+  color: #8a501b;
+}
+.marketTile .offerBtn {
+  padding: 7px;
+  margin-top: 8px;
+  width: 100%;
+  font-size: 14px;
+}
+.marketTile .cardPreview:hover,
+.stableCards .cardPreview:hover {
+  box-shadow: 0 0 0 2px #12624d;
+}
+.stableHead {
+  margin-bottom: 10px;
+}
+.stableHead h3 {
+  font-size: 16px;
+}
+.stableCards {
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 10px;
+}
+.stableCards > div {
+  max-width: 320px;
+}
+.stableCards small {
+  margin-top: 5px;
+}
+.sheetDialog .stableHead {
+  margin-top: 14px;
+}
+.horseDialog {
+  width: min(616px, 97vw);
+  max-width: 97vw;
+}
+.horseDialog form {
+  display: flex;
+  justify-content: flex-end;
+  float: right;
+  margin-left: 6px;
+}
+.horseNav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.horseNav > div {
+  flex: 1;
+  text-align: center;
+}
+.horseNav h2 {
+  margin: 0;
+  line-height: 1.15;
+  font-size: clamp(17px, 3.8vw, 23px);
+}
+.horsePrev,
+.horseNext {
+  font-size: 24px;
+  line-height: 1;
+  width: 42px;
+}
+.horseDialog > .cardFace,
+.horseDialog > .barnCard,
+.horseDialog > img {
+  clear: both;
+}
+.horseDetail {
+  margin: 10px 0 3px;
+  font-size: 14px;
+}
+.horseDetail .ownerLine {
+  margin: 0;
+}
+.horseActions {
+  background: #eff4e9;
+  border: 1px solid #c6d9cd;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.tradeLine {
+  margin: 8px 0;
+}
+.tradeLine strong {
+  font-size: 13px;
+}
+.horseChoices {
+  margin-top: 7px;
+}
+.horseChoices button {
+  font-size: 14px;
+  flex: auto;
+  padding: 6px 10px;
+}
+.horseLedger {
+  margin-top: 12px;
+}
+.horseLedger td:first-child,
+.horseLedger th:first-child {
+  text-align: left;
+}
+.horseLedger .currentHand {
+  background: #f9edc9;
+}
+.horseLedger td,
+.horseLedger th {
+  padding: 7px 4px;
+}
+@media (max-width: 1050px) {
+  .marketGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stableCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 780px) {
+  .raceLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .courseSide {
+    display: contents;
+  }
+  .activeStable {
+    order: 3;
+  }
+  .marketGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .marketTile {
+    padding: 6px;
+  }
+  .marketFilters button {
+    flex: 1 1 28%;
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+  .marketFilters button:nth-last-child(4):first-child,
+  .marketFilters button:nth-last-child(4):first-child ~ button {
+    flex-basis: 40%;
+  }
+  .tileMeta,
+  .stableCards small,
+  .tileTop {
+    font-size: 12px;
+  }
+  .ownerLine {
+    font-size: 13px;
+  }
+  .horseDialog {
+    padding: 10px;
+  }
+  .horseNav {
+    gap: 4px;
+  }
+  .horseDialog form button {
+    font-size: 13px;
+    padding: 5px;
+  }
+  .horseLedger {
+    font-size: 13px;
+  }
+  .horseLedger td,
+  .horseLedger th {
+    padding: 5px 2px;
+  }
+  .horseNav .label {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+  }
+  .horsePrev,
+  .horseNext {
+    width: 34px;
+    padding: 3px;
+  }
+  .tradeLine button {
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 380px) {
+  .marketFilters button {
+    flex-basis: 42%;
+  }
+  .marketTile .offerBtn {
+    font-size: 13px;
+  }
+  .tileTop {
+    letter-spacing: 0;
+    font-size: 11px;
+  }
+  .seatNumber {
+    min-width: 19px;
+    height: 19px;
+    font-size: 12px;
+  }
+  .marketShortcuts button {
+    font-size: 13px;
+  }
+}
+
+.underfunded {
+  color: #963d27;
+  margin: 6px 0 0;
+  font-weight: 700;
+}
+.seatRow .seatNumber {
+  vertical-align: middle;
+  margin: 0 2px 2px 0;
+}
+.seatRow .on .seatNumber {
+  outline: 1px solid #fff9;
+}
+.laneKey.held {
+  position: relative;
+}
+.laneKey.held::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 15%;
+  width: 70%;
+  height: 4px;
+  border-radius: 4px;
+  border: 1px solid #fff9;
+  background: var(--seat);
+  box-sizing: border-box;
+}
+.seatNumber,
+.laneKey.held {
+  --seat: #1f7363;
+}
+.seatNumber.seat2,
+.laneKey.held.seat2 {
+  --seat: #9e4931;
+}
+.seatNumber.seat3,
+.laneKey.held.seat3 {
+  --seat: #34539b;
+}
+.seatNumber.seat4,
+.laneKey.held.seat4 {
+  --seat: #764879;
+}
