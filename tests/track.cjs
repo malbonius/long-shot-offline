@@ -20,6 +20,12 @@ module.exports = function ({ assert, LS, start, read, cache, vm, fs, base }) {
   });
   for (const key of assets)
     assert(manifest.includes("assets/" + key + ".webp"));
+  for (const aid of ["assets/playerAid1.png", "assets/playerAid2.png"]) {
+    assert(manifest.includes(aid));
+    const png = fs.readFileSync(base + "/" + aid);
+    assert.equal(png.readUInt32BE(16), 850);
+    assert.equal(png.readUInt32BE(20), 1550);
+  }
   const track = vm.runInNewContext(read("ui/track.js") + ";Track", {
     N: [1, 2, 3, 4, 5, 6, 7, 8],
     matchMedia: () => ({ matches: false }),

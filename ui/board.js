@@ -41,6 +41,10 @@ function inspect(j, readOnly = false) {
   Market.inspect(j, readOnly);
 }
 // Set selection only. The live race market is rendered by Market.panel().
+const setGroups = [
+  ["Base", ["A", "F", "L"]],
+  ["Expansions", ["B", "D", "H", "T", "R"]],
+];
 function cards() {
   return (
     '<div class="cards">' +
@@ -54,7 +58,15 @@ function cards() {
         '" onchange="market[' +
         (j - 1) +
         ']=this.value;render()">' +
-        opts(keys, market[j - 1], (z) => sets[z]) +
+        map(
+          setGroups,
+          ([title, codes]) =>
+            '<optgroup label="' +
+            title +
+            '">' +
+            opts(codes, market[j - 1], (z) => sets[z]) +
+            "</optgroup>",
+        ) +
         "</select></div>",
     ) +
     "</div>"

@@ -1,0 +1,389 @@
+/* Quick access, including when a hand is midway through an action. */
+#nav .themeSwitch {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 41px;
+}
+.themeSwitch svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.themeSwitch[aria-pressed="false"] .sun,
+.themeSwitch[aria-pressed="true"] .moon {
+  display: none;
+}
+.aidShort {
+  display: none;
+}
+@media (max-width: 1139px) {
+  .aidLong {
+    display: none;
+  }
+  .aidShort {
+    display: inline;
+  }
+}
+@media (min-width: 730px) and (max-width: 1139px) {
+  #jump svg {
+    display: none;
+  }
+  #jump button,
+  #nav button {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  .brand img {
+    width: 44px;
+  }
+  .brand h1 {
+    font-size: 26px;
+  }
+  .brand .label {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+}
+@media (min-width: 730px) and (max-width: 849px) {
+  body:not([data-phase="setup"]) .brand img {
+    display: none;
+  }
+  #jump,
+  #nav {
+    gap: 3px;
+  }
+  #jump button,
+  #nav button {
+    font-size: 12px;
+    padding: 6px;
+  }
+}
+@media (max-width: 729px) {
+  #nav .themeSwitch {
+    width: 38px;
+  }
+  #jump button {
+    letter-spacing: -0.15px;
+  }
+}
+@media (max-width: 420px) {
+  .brand img,
+  .brand .label span {
+    display: none;
+  }
+  #nav button {
+    font-size: 12px;
+    padding: 5px;
+  }
+}
+@media (max-width: 355px) {
+  .brand h1 {
+    font-size: 21px;
+  }
+  #nav button {
+    padding: 4px;
+  }
+  #nav {
+    gap: 3px;
+  }
+  #nav .themeSwitch {
+    width: 32px;
+  }
+  #jump button {
+    font-size: 11px;
+  }
+  body[data-phase="setup"] .brand:has(+ #jump + #nav button:nth-child(4)) {
+    width: 100%;
+  }
+  body[data-phase="setup"] #nav:has(button:nth-child(4)) {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Player aids use the supplied pictures, unaltered. Keep controls in view
+   whilst the player scrolls or pans the selected side. */
+dialog.aidDialog[open] {
+  display: grid;
+  grid-template-areas: "heading close" "choices choices" "image image";
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  width: min(580px, 97vw);
+  max-width: 97vw;
+  height: min(96dvh, 1130px);
+  max-height: 96dvh;
+  gap: 8px;
+  padding: 10px;
+  overflow: hidden;
+}
+.aidDialog form {
+  grid-area: close;
+}
+.aidDialog form button {
+  margin: 0 !important;
+}
+.aidHead {
+  grid-area: heading;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.aidHead h2 {
+  margin: 0;
+  font:
+    italic 700 clamp(20px, 5vw, 25px)/1 Georgia,
+    serif;
+}
+.aidDialog button {
+  font-size: 14px;
+  padding: 6px 9px;
+  min-height: 41px;
+}
+.aidSelector {
+  grid-area: choices;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.aidView {
+  grid-area: image;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 6px;
+}
+.aidView img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+.aidView img[hidden] {
+  display: none;
+}
+.aidView.zoomed img {
+  width: 850px;
+  max-width: none;
+}
+@media (max-width: 380px), (max-height: 460px) {
+  dialog.aidDialog[open] {
+    gap: 5px;
+    padding: 6px;
+  }
+  .aidDialog button {
+    font-size: 13px;
+    padding: 4px;
+    min-height: 36px;
+  }
+}
+@media (max-height: 460px) and (min-width: 545px) {
+  dialog.aidDialog[open] {
+    width: min(720px, 98vw);
+    grid-template-areas: "heading choices close" "image image image";
+    grid-template-columns: auto 1fr auto;
+  }
+  .aidHead {
+    gap: 10px;
+  }
+  .aidHead h2 {
+    font-size: 18px;
+  }
+}
+
+/* Review time starts once the last horse has landed. */
+.turnDelay {
+  display: none;
+}
+@media (max-width: 729px) {
+  .turnDelay {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    position: relative;
+    border-top: 1px solid #ffffff36;
+    padding: 5px 10px 7px;
+    font-size: 13px;
+    color: #ffe1a0;
+  }
+  .turnDelay select {
+    background: #215449;
+    color: #fff9e8;
+    border: 1px solid #63917b;
+    font-size: 15px;
+    min-height: 38px;
+    padding: 4px 8px;
+    max-width: 73%;
+  }
+  .reviewing .turnDelay:after {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 3px;
+    background: #ffca66;
+    transform-origin: left;
+    animation: reviewTime var(--review-time) linear forwards;
+  }
+  @keyframes reviewTime {
+    to {
+      transform: scaleX(0);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviewing .turnDelay:after {
+    animation: none;
+  }
+}
+
+/* Independent of the selection colour used by the printed track and cards. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #101817;
+  --panel: #192623;
+  --control: #263934;
+  --raised: #20302d;
+  --line: #405952;
+  --ink: #f1f3eb;
+  --sub: #bfd2c9;
+  --amber: #ffce76;
+  --warm: #3e3421;
+  --marked: #306451;
+  --empty: #2a3a36;
+  background: var(--ground);
+}
+[data-theme="dark"] body,
+[data-theme="dark"] body:not([data-phase="setup"]) header {
+  background: var(--ground);
+  color: var(--ink);
+}
+[data-theme="dark"]
+  :is(
+    section:not(.trackPanel, .setupHands),
+    dialog,
+    .horseMarket,
+    .activeStable
+  ) {
+  background: var(--panel);
+  border-color: #324841;
+}
+[data-theme="dark"]
+  :where(button, input, select):not(
+    .runner,
+    .sheetTarget,
+    .barTarget,
+    .laneKey,
+    .gold,
+    .on,
+    .eventMark,
+    .cardPreview,
+    .skipMotion,
+    .markCell
+  ),
+[data-theme="dark"] #nav button,
+[data-theme="dark"] .horseDialog form button,
+[data-theme="dark"]
+  :is(.setupHands input, .cards select, .rewardPick, .eventTile) {
+  color: var(--ink);
+  background: var(--control);
+  border-color: var(--line);
+}
+[data-theme="dark"] button.on,
+[data-theme="dark"] .setupHands button.on {
+  background: #14634f;
+  color: #fff;
+  border-color: #76cbaa;
+}
+[data-theme="dark"] .setupHands {
+  background: #103c33;
+}
+[data-theme="dark"] .setupHands input {
+  background: #122420;
+  border-color: #528578;
+}
+[data-theme="dark"] .themeSwitch svg {
+  color: var(--amber);
+}
+[data-theme="dark"] :is(hr, td, th) {
+  border-color: var(--line);
+}
+[data-theme="dark"]
+  :is(
+    .turnPanel,
+    .marketTile,
+    .horseActions,
+    .sharedPanel,
+    .rewardPick.blocked,
+    .markCell.locked
+  ) {
+  background: var(--raised);
+  border-color: var(--line);
+}
+[data-theme="dark"]
+  :is(
+    .tileMeta,
+    .stableCards small,
+    .tileTop,
+    .liveMoves,
+    .eventTile small,
+    .muted,
+    .panHint,
+    .rewardPick.blocked
+  ),
+[data-theme="dark"] .scoreWrap td[data-part]::before {
+  color: var(--sub);
+}
+[data-theme="dark"] :is(.placedText, .setGroup h3) {
+  color: var(--amber);
+}
+[data-theme="dark"] .underfunded {
+  color: #ffac93;
+}
+[data-theme="dark"]
+  :is(
+    .ruleNote,
+    .marketTile.isFocus,
+    .horseLedger .currentHand,
+    .scoreWrap td:last-child,
+    button.shuffle
+  ) {
+  background: var(--warm);
+  color: #ffe4ad;
+  border-color: #c99746;
+}
+[data-theme="dark"] .marketTile.canTrade:not(.isFocus) {
+  border-color: #56c49d;
+}
+[data-theme="dark"] button:hover {
+  border-color: var(--amber);
+}
+[data-theme="dark"] :focus-visible {
+  outline-color: #80dcff;
+}
+[data-theme="dark"] dialog::backdrop {
+  background: #000a;
+}
+@media (min-width: 730px) {
+  [data-theme="dark"] #jump {
+    background: var(--panel);
+    border-color: #324841;
+  }
+  [data-theme="dark"] #jump button:is(:hover, :focus-visible) {
+    background: var(--line);
+  }
+}
+@media (max-width: 520px) {
+  [data-theme="dark"] .scoreWrap tr:not(:first-child) {
+    background: var(--raised);
+  }
+  [data-theme="dark"] .scoreWrap td:last-child {
+    background: none;
+    color: var(--amber);
+  }
+}

@@ -35,7 +35,7 @@ function sheet(y) {
       [...grid],
       (v, z) =>
         '<div style="text-align:center;background:' +
-        (y.c.includes(z) ? "#bcd5c6" : "#f2ebdd") +
+        (y.c.includes(z) ? "var(--marked,#bcd5c6)" : "var(--empty,#f2ebdd)") +
         ';padding:4px">' +
         (y.c.includes(z) ? "× " : "") +
         tag(+v) +

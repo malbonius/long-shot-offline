@@ -258,8 +258,7 @@ dialog:has(#o1) select {
   margin-top: 8px;
 }
 .handCount,
-.setupNames,
-.setPresets {
+.setupNames {
   display: grid;
   gap: 6px;
 }
@@ -320,9 +319,56 @@ dialog:has(#o1) select {
 .setupMarket {
   padding: 18px;
 }
+.setHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.setHead h2 {
+  margin: 0;
+}
+.setHead .shuffle {
+  font-size: 14px;
+  min-height: 39px;
+  padding: 6px 11px;
+}
+.setupMarket {
+  container-type: inline-size;
+}
 .setPresets {
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  display: grid;
+  grid-template-columns: 3fr 5fr;
+  gap: 16px;
   margin-bottom: 16px;
+}
+.setGroup h3 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  color: #47675c;
+}
+.setGroup > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+@container (max-width:630px) {
+  .setPresets {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+@container (max-width:385px) {
+  .setGroup:last-child > div {
+    gap: 3px;
+  }
+  .setPresets .setGroup button {
+    font-size: clamp(12px, 3.8cqw, 14px);
+    padding: 4px 1px;
+    line-height: 1.12;
+  }
 }
 .setPresets button {
   font-size: 14px;
@@ -371,14 +417,6 @@ dialog:has(#o1) select {
   padding: 6px 9px;
   font-size: 14px;
 }
-@media (min-width: 730px) and (max-width: 1140px) {
-  .setPresets {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .setPresets .shuffle {
-    grid-column: span 2;
-  }
-}
 @media (min-width: 730px) and (max-width: 955px) {
   .setupLayout {
     grid-template-columns: minmax(283px, 38%) minmax(0, 1fr);
@@ -393,12 +431,6 @@ dialog:has(#o1) select {
   }
   .setupMarket .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .setPresets {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .setPresets .shuffle {
-    grid-column: auto;
   }
   .setupHand button {
     font-size: 13px;
@@ -758,6 +790,9 @@ body[data-phase="roll"] .sheetFrame.Auto {
 }
 /* Handheld layout. Leave space for the bottom shortcuts and device inset. */
 @media (max-width: 729px) {
+  .raceLayout {
+    align-items: stretch;
+  }
   body {
     padding-bottom: var(--dock);
   }
@@ -879,11 +914,6 @@ body[data-phase="roll"] .sheetFrame.Auto {
   }
   .setupHand button {
     font-size: 13px;
-  }
-  .setPresets {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-    margin-bottom: 12px;
   }
   .setupMarket .cards,
   .marketGrid,
@@ -1011,12 +1041,6 @@ body[data-phase="roll"] .sheetFrame.Auto {
   .setupMarket .cards,
   .marketGrid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .setPresets {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .shuffle {
-    grid-column: span 2;
   }
 }
 @media (max-width: 390px) {

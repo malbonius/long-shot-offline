@@ -27,7 +27,7 @@ const Track = (() => {
     [731, 344],
   ];
   const places = ["1st", "2nd", "3rd"];
-  const speeds = { normal: 1, fast: 0.46, instant: 0 };
+  const speeds = { slow: 1.35, normal: 1, fast: 0.46, instant: 0 };
   let speed = matchMedia("(prefers-reduced-motion: reduce)").matches
     ? "instant"
     : "normal";
@@ -184,9 +184,15 @@ const Track = (() => {
     return (
       '<section class="trackPanel"><div class="trackBar"><strong>Golden Fields</strong><select aria-label="Animation speed" onchange="Track.speedChange(this.value)">' +
       opts(
-        ["normal", "fast", "instant"],
+        Object.keys(speeds),
         speed,
-        (v) => ({ normal: "Normal", fast: "Fast", instant: "Instant" })[v],
+        (v) =>
+          ({
+            slow: "Slow",
+            normal: "Normal",
+            fast: "Fast",
+            instant: "Instant",
+          })[v],
       ) +
       "</select>" +
       btn("Enlarge", expand, "enlarge") +
@@ -209,7 +215,9 @@ const Track = (() => {
           ? "Only the movement die will roll."
           : state.summary || "Tap a horse to see its card.",
       ) +
-      "</div></div></div></section>"
+      "</div></div></div>" +
+      (state.phase === "score" ? "" : Layout.delayControl()) +
+      "</section>"
     );
   }
   function put(el, pt, lift = 0) {
@@ -366,7 +374,9 @@ const Track = (() => {
       index = rolled ? -1 : 0,
       face = -1;
     const tick = (now) => {
-      let time = Math.max(0, (now - start) / factor);
+      // Slow extends only the horse movement, leaving the dice at normal speed.
+      const pace = index === -1 ? Math.min(factor, 1) : factor;
+      let time = Math.max(0, (now - start) / pace);
       if (index === -1) {
         if (time < 410) {
           label.textContent = after.fixedHorse

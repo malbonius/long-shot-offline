@@ -56,10 +56,7 @@ function step(command) {
   const rolled = command.type === "roll";
   if (rolled || moves.length) {
     Layout.follow("track");
-    const startY = scrollY;
-    Track.play(previous, moves, rolled, () => {
-      if (Math.abs(scrollY - startY) < 8) Layout.follow("turn");
-    });
+    Track.play(previous, moves, rolled, Layout.afterMovement());
   } else Layout.follow("turn");
 }
 function save() {

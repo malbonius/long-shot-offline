@@ -32,6 +32,13 @@ module.exports = ({ assert, LS, start, roll, choose, vm, read, cache }) => {
   `,
     scope,
   );
+  assert.equal(
+    vm.runInContext(
+      'setGroups.map(([title,codes])=>title+" "+codes.map(key=>sets[key]).join(", ")).join(" / ")',
+      scope,
+    ),
+    "Base Apple, Fence, Ticket / Expansions Boot, Hot Dog, Jockey, Trophy, Barn",
+  );
   function card(state, j, readOnly = false) {
     scope.draw(state);
     return scope.openHorse(j, readOnly);

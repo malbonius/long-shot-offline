@@ -93,25 +93,34 @@ function renderSetup() {
       j === count ? "gold" : "",
     ),
   );
-  const presets =
-    map(keys, (a) =>
-      btn(
-        sets[a],
-        () => {
-          market.fill(a);
-          render();
-        },
-        market.every((v) => v === a) ? "on" : "",
-      ),
-    ) +
-    btn(
-      "Shuffle",
-      () => {
-        market = N.map(() => pick(keys));
-        render();
-      },
-      "shuffle",
-    );
+  const presets = map(
+    setGroups,
+    ([title, codes]) =>
+      '<div class="setGroup" role="group" aria-label="' +
+      title +
+      '"><h3 class="label">' +
+      title +
+      "</h3><div>" +
+      map(codes, (a) =>
+        btn(
+          sets[a],
+          () => {
+            market.fill(a);
+            render();
+          },
+          market.every((v) => v === a) ? "on" : "",
+        ),
+      ) +
+      "</div></div>",
+  );
+  const shuffle = btn(
+    "Shuffle",
+    () => {
+      market = N.map(() => pick(keys));
+      render();
+    },
+    "shuffle",
+  );
   const status =
     active.length === 1
       ? "Pick one more event"
@@ -134,7 +143,9 @@ function renderSetup() {
     btn("Start race", begin, "gold", active.length === 1) +
     "</div></section>" +
     eventSetup() +
-    '</div><section class="setupMarket"><h2>Horse market</h2>' +
+    '</div><section class="setupMarket"><div class="setHead"><h2>Horse market</h2>' +
+    shuffle +
+    "</div>" +
     '<p>Choose a set or mix the cards below. Tap any horse to inspect it.</p><div class="setPresets">' +
     presets +
     "</div>" +
