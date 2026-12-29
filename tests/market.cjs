@@ -43,6 +43,14 @@ module.exports = ({ assert, LS, start, roll, choose, vm, read, cache }) => {
       const html = card(state, j);
       assert(!html.includes("undefined"));
       assert(html.includes("cards/" + (set === "R" ? "L" : set) + j + ".webp"));
+      const badge = set === "R" || set === "L";
+      assert.equal(
+        (html.match(/class="setBadge"/g) || []).length,
+        badge ? 1 : 0,
+      );
+      if (badge) assert(html.includes('data-set="' + set + '"'));
+      if (set === "H") assert(html.includes("Jockey · Horse " + j));
+      if (set === "L") assert(html.includes("Ticket · Horse " + j));
       assert(!html.includes("horseActions"));
     }
   }
