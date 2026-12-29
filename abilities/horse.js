@@ -4,7 +4,10 @@ LongShot.abilities.H1 = function ({ push, k }) {
 };
 LongShot.abilities.H2 = function ({ p, add }) {
   p.r.forEach((z) =>
-    add("Restore " + bon[z], () => p.r.splice(p.r.indexOf(z), 1)),
+    add("Restore " + bon[z], () => p.r.splice(p.r.indexOf(z), 1), {
+      kind: "restore",
+      slot: z,
+    }),
   );
 };
 LongShot.abilities.H3 = function ({ push, k }) {
