@@ -237,5 +237,12 @@ const Layout = (() => {
     display(aidPage);
     modal.scrollTop = 0;
   }
-  return { header, follow, afterMovement, delayControl, setDelay };
+  return {
+    header,
+    follow,
+    afterMovement,
+    delayControl,
+    setDelay,
+    cancelReview,
+  };
 })();

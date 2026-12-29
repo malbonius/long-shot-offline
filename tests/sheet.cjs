@@ -21,6 +21,10 @@ module.exports = ({ assert, read, vm, cache, start, roll, LS, base, fs }) => {
     return Sheet.panel();
   }
   function step(command){s=LS.transition(s,command);}
+  function completed(state,from){
+    draw(state);
+    return Sheet.completed(state.players[LS.context(from).i],from.pending?.before||from);
+  }
   function quickAction(label){
     Sheet.showActions();
     const text=modal.innerHTML.split(">"+label+"</button>")[0];
@@ -50,6 +54,10 @@ module.exports = ({ assert, read, vm, cache, start, roll, LS, base, fs }) => {
       assert.equal(next.players[0].h[0], horse);
       assert.equal(LS.view(next).player, 1);
       assert.equal(state.players[0].h.length, 0);
+      const review = scope.completed(next, state);
+      assert(review.includes('data-change="helmet' + horse + '"'));
+      assert(review.includes("Player sheet for Player 1"));
+      assert(!review.includes("sheetTarget"));
     }
   }
   // The compact menu must commit the same commands as the scanned sheet.
@@ -75,7 +83,11 @@ module.exports = ({ assert, read, vm, cache, start, roll, LS, base, fs }) => {
   assert.equal(state.q.length, 2);
   state = scope.tap(scope.draw(state), "bonus0");
   assert(!scope.draw(state).includes('data-key="bonus0"'));
+  const firstBonus = state;
   state = scope.tap(scope.draw(state), "bonus1");
+  const combined = scope.completed(state, firstBonus);
+  for (const key of ["cell0", "bonus0", "bonus1", "cash"])
+    assert(combined.includes('data-change="' + key + '"'));
   assert.equal(state.players[0].cash, 26);
   assert.equal(LS.view(state).player, 1);
   state = roll(start(), 2);
@@ -88,6 +100,6 @@ module.exports = ({ assert, read, vm, cache, start, roll, LS, base, fs }) => {
   state = LS.transition(state, { type: "cancel" });
   assert(scope.draw(state).includes('data-key="jersey2"'));
   console.log(
-    "Player sheets, Actions menu, seat inspection, double bonuses, marks and cancellation passed",
+    "Player sheets, end-of-turn highlights, Actions menu, seat inspection, double bonuses, marks and cancellation passed",
   );
 };

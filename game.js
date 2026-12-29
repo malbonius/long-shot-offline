@@ -40,13 +40,32 @@ function begin(practiceState) {
   scrollTo(0, 0);
 }
 function step(command) {
+  if (TurnReview.active()) return;
   const previous = s,
     moves = [];
   const next = LongShot.transition(s, command, (event) => moves.push(event));
   hist.push(JSON.stringify(s));
   if (hist.length > 250) hist.shift();
   s = next;
-  render();
+  const ended =
+    previous.phase === "act" && (next.phase !== "act" || next.t !== previous.t);
+  if (ended && TurnReview.enabled()) {
+    // The race is committed now. Only the handover is deferred.
+    save();
+    TurnReview.start(previous, view.choices[command.index], () =>
+      present(previous, command, moves),
+    );
+    return;
+  }
+  present(previous, command, moves);
+}
+function present(previous, command, moves) {
+  const continuing =
+    previous.phase === "act" &&
+    s.phase === "act" &&
+    previous.t === s.t &&
+    command.type !== "cancel";
+  render(continuing ? previous : null);
   if (s.phase === "score") {
     scrollTo(0, 0);
     return;
@@ -83,7 +102,8 @@ function undo() {
   render();
   Layout.follow("turn");
 }
-function render() {
+function render(changedFrom = null) {
+  TurnReview.cancel();
   Track.stop(false);
   callbacks = [];
   nav.innerHTML =
@@ -123,7 +143,7 @@ function render() {
     Market.stable() +
     '</div><div class="decisions">' +
     (s.phase == "score" ? "" : controls()) +
-    Sheet.panel() +
+    Sheet.panel(changedFrom) +
     "</div></div>" +
     Market.panel() +
     '<section class="raceNotes">' +
@@ -145,6 +165,10 @@ function render() {
     "</summary><div class=log>" +
     map(s.log, (l) => esc(l) + "<br>") +
     "</div></details></section>";
+  if (s.phase !== "score")
+    root
+      .querySelector(".sheetTools")
+      .insertAdjacentHTML("afterend", TurnReview.settings());
   Track.paint(root, s);
   save();
   if (!saved) nav.innerHTML += "<small>Use Export to save</small>";

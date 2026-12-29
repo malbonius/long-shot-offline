@@ -113,13 +113,13 @@ function sharedPanel() {
     "</details></div>"
   );
 }
-function eventStatus(z) {
+function eventStatus(z, hand = p) {
   if (z === 2)
     return s.players.map((_, j) => "P" + (j + 1) + " #" + s.luck[j]).join("  ");
   if (z === 3) return 8 - s.used.length + " of 8 left";
   if (z === 6) return "Space " + s.mud;
   if (z === 4 && s.phase === "act") return "Bank $" + s.v;
-  if (z === 0 && s.phase === "act") return p.circled.length + " circled";
+  if (z === 0 && s.phase === "act") return hand.circled.length + " circled";
   return "";
 }
 function openEvent(z) {
@@ -263,12 +263,12 @@ function eventSetup() {
     "</details></section>"
   );
 }
-function eventInfo() {
+function eventInfo(hand = p) {
   if (!s.events.length) return "";
   return (
     '<div class="raceEvents">' +
     map(s.events, (z) => {
-      const status = eventStatus(z);
+      const status = eventStatus(z, hand);
       return btn(
         eventFace(z, s) +
           "<span>" +

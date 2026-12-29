@@ -1,23 +1,24 @@
-# Long Shot – The Dice Game · 0.9.1
+# Long Shot – The Dice Game · 0.9.2
 
 A private, offline race table for one person playing two to four hands. All hands are human controlled. The original component scans belong to their respective rights holders. Keep the artwork private unless you have permission to publish it. A private repository does not by itself guarantee a private Pages site.
 
-## Updating from 0.9.0
+## Updating from 0.9.1
 
-Export your current race as a backup. Extract the update ZIP into your v0.9.0 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
+Export your current race as a backup. Extract the update ZIP into your v0.9.1 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
 
-### Changes in 0.9.1
+### Changes in 0.9.2
 
-- On phones, the track stays in view for three seconds after the last horse moves. **Show turn** under the dice also offers five seconds, **Immediately** or **Stay on track**. Tap **Turn** whenever you are ready. Scrolling, inspecting a card or opening the aids cancels the automatic switch for that move.
-- Select **Slow** above the course to give each horse 35% more time to move than Normal. The dice roll takes the same time as Normal. You can combine any movement speed with any phone pause.
-- The moon button in the header turns on dark mode. Tap the sun to return to light mode. The original artwork keeps its colours. The browser remembers the theme, movement speed and pause on this device when local storage is available.
-- Open **Player aids** during setup or **Aids** in the compact navigation bar during play. Switch between the two supplied scans, zoom or fit to width, then close to return to the same decision. Both sides work offline.
-- Set buttons and each horse’s selection list use the same order. **Base** has Apple, Fence and Ticket. **Expansions** has Boot, Hot Dog, Jockey, Trophy and Barn. Shuffle still draws from all eight sets.
+- The outgoing hand stays on screen after each turn on phones, tablets and desktops. The sheet shows the actual marks, with amber outlines around changes. The summary shows the player’s name, cash and what changed. A changed secondary movement strip appears below the sheet.
+- Select **Next player**, **Next round** or **Show scores** when ready. The controls are at the bottom on phones and at the top on wider screens. The completed sheet is read-only. **Undo** reverses the last decision as usual.
+- Use **After each turn** below the player sheet to choose **Wait for Next** (default), a two- or four-second review, or **Switch immediately**. During a timed review, use **Pause** to keep the sheet visible or advance straight away. The browser remembers this setting separately from the phone’s **Show turn** delay after horse movement.
+- Multi-step actions highlight changes as you go. The review appears once all choices are resolved and includes the changes from the whole action. Any resulting movement animation follows the review.
+- The game saves the action immediately. Closing or reloading during a review resumes at the next decision or the results. Advancing past a review takes no extra undo step.
 
 ### Previous releases
 
 | Version | Main changes |
 | --- | --- |
+| 0.9.1 | Added Slow horse movement, a configurable mobile track pause, dark mode and both offline player aids. Grouped the horse sets into Base and Expansions. |
 | 0.9.0 | Responsive setup and race layouts, phone shortcuts, side-by-side tablet play, Actions menu, board and sheet zoom controls and itemised phone scores. |
 | 0.8.0 | [All eight Track Events](EVENTS.md) reviewed. Added interactive event scans, shared bonuses, lucky numbers and circled pairs. Corrected fixed-die triggers, mud and narrow-track movement. Added tests for all 28 pairs. |
 | 0.7.0 | [All 64 horse powers](ABILITIES.md) reviewed. Corrected payouts, free acquisitions, movement and mixed-market timing. Added named prompts and itemised scoring. |
@@ -54,11 +55,11 @@ The next milestone is the stable release (1.0.0), following playtesting and fina
 
 ## GitHub Desktop
 
-1. Open the existing v0.9.0 repository and choose Show in Explorer.
+1. Open the existing v0.9.1 repository and choose Show in Explorer.
 2. Copy the contents of the update directly into the folder containing index.html. Merge directories and replace matching files. Leave your .git folder intact.
 3. Review the files in GitHub Desktop, commit and push. No build process or runtime dependencies are needed.
 4. To play locally, open index.html in a browser. For an installable version on your devices, serve the repository root over HTTPS on a host you control. If using GitHub Pages with appropriate visibility and permissions, select the deployment branch and /(root). The site uses relative paths.
-5. On each device, open the hosted address online once and reload when prompted. Check for v0.9.1 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
+5. On each device, open the hosted address online once and reload when prompted. Check for v0.9.2 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
 
 ## Updates and saves
 

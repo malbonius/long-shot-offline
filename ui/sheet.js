@@ -83,7 +83,9 @@ const Sheet = (() => {
   // for both the crop and the overview keeps every target on the artwork.
   const box = (x, y, w, h) =>
     `left:${x / 12.465}%;top:${y / 7.45}%;width:${w / 12.465}%;height:${h / 7.45}%`;
-  function paper(y, fields, layout) {
+  function paper(y, fields, layout, before = null) {
+    const seat = s.players.indexOf(y);
+    const old = before?.players[seat];
     const score = view.standings.find((r) => r.y === y);
     let html =
       '<div class="pocket"><small>Cash</small><strong>$' +
@@ -118,12 +120,31 @@ const Sheet = (() => {
         (callbacks.push(() => pick(title, list, confirm)) - 1) +
         ']()"></button>';
     }
+    function highlight(id, x, y, w, h) {
+      html +=
+        '<span aria-hidden="true" class="sheetChange" data-change="' +
+        id +
+        '" style="' +
+        box(x, y, w, h) +
+        '"></span>';
+    }
+    function changed(key, j) {
+      return old && old[key].includes(j) !== y[key].includes(j);
+    }
     if (ev(2))
       ink(1120, 62, 100, 100, "luckyInk", s.luck[s.players.indexOf(y)]);
     if (ev(0)) ink(1146, 543, 50, 37, "setRate", "$7");
     for (const j of N) {
       const row = 104 + (j - 1) * 47.8;
-      if (owner(j) === y) ink(273, row - 14, 12, 12, "owned");
+      if (old) {
+        if ((before.own[j] === seat) !== (s.own[j] === seat))
+          highlight("horse" + j, 292, row, 49, 46);
+        if (changed("h", j)) highlight("helmet" + j, 345, row, 48, 46);
+        if (changed("j", j)) highlight("jersey" + j, 397, row, 48, 46);
+        if (changed("circled", j)) highlight("pair" + j, 371, row, 100, 46);
+        if (old.b[j] !== y.b[j]) highlight("bet" + j, 496, row, 78, 46);
+      }
+      if (s.own[j] === seat) ink(273, row - 14, 12, 12, "owned");
       if (y.h.includes(j)) ink(345, row, 36, 36, "cross");
       if (y.j.includes(j)) ink(397, row, 36, 36, "cross");
       if (y.circled.includes(j)) ink(371, row, 100, 46, "circled");
@@ -150,6 +171,7 @@ const Sheet = (() => {
     for (let z = 0; z < 16; z++) {
       const x = 73 + (z % 4) * 48,
         cy = 190 + Math.floor(z / 4) * 47;
+      if (changed("c", z)) highlight("cell" + z, x, cy, 45, 45);
       if (y.c.includes(z)) ink(x, cy, 35, 35, "cross");
       field(
         "cell" + z,
@@ -164,6 +186,7 @@ const Sheet = (() => {
     for (let z = 0; z < 12; z++) {
       const x = 92 + (z % 3) * 54.5,
         cy = 422 + Math.floor(z / 3) * 53.4;
+      if (changed("r", z)) highlight("bonus" + z, x, cy, 51, 50);
       if (y.r.includes(z) || (ev(1) && [3, 6].includes(z)))
         ink(x, cy, 40, 40, "cross");
       field("bonus" + z, bon[z], x, cy, 51, 50, y.r.includes(z));
@@ -171,6 +194,7 @@ const Sheet = (() => {
     for (let z = 0; z < 3; z++) {
       const x = 288 + 46 * z,
         used = z >= y.w;
+      if (old && z >= old.w !== used) highlight("wild" + z, x, 583, 44, 46);
       if (used) ink(x, 583, 35, 35, "cross");
       field(
         used ? "recover" : "wild",
@@ -182,6 +206,7 @@ const Sheet = (() => {
         true,
       );
     }
+    if (old && old.cash !== y.cash) highlight("cash", 946, 485, 101, 80);
     ink(946, 485, 101, 80, "cash", y.cash);
     if (score) {
       ink(792, 490, 48, 46, "figure", score.parts[1]);
@@ -324,7 +349,7 @@ const Sheet = (() => {
       "</div></div>"
     );
   }
-  function panel() {
+  function panel(changedFrom = null) {
     const scoring = s.phase === "score",
       current = scoring ? view.standings[0].y : p;
     const { fields, other } = targets(view);
@@ -379,7 +404,7 @@ const Sheet = (() => {
       "</div>" +
       btn("Enlarge sheet", () => openSheet(current)) +
       "</div>";
-    html += paper(current, fields, layout);
+    html += paper(current, fields, layout, changedFrom);
     if (s.phase === "act" && fields.size)
       html +=
         '<details class="allActions"><summary>All action buttons</summary><div class="row opts">' +
@@ -392,5 +417,8 @@ const Sheet = (() => {
         "</div></details>";
     return html + detail(current) + "</section>";
   }
-  return { panel, targets, showActions };
+  function completed(y, before) {
+    return paper(y, new Map(), mode, before);
+  }
+  return { panel, targets, showActions, completed };
 })();

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="ui/events.css" />
   <link rel="stylesheet" href="ui/layout.css" />
   <link rel="stylesheet" href="ui/display.css" />
+  <link rel="stylesheet" href="ui/review.css" />
   <script>
     try {
       if (localStorage.getItem("ls.dark") === "1") document.documentElement.dataset.theme = "dark";
@@ -22,7 +23,7 @@
     <div class="brand">
       <img src="assets/horse1.webp" alt="">
       <div><h1>Long Shot</h1>
-      <div class="label"><span>The Dice Game · </span>v0.9.1</div></div>
+      <div class="label"><span>The Dice Game · </span>v0.9.2</div></div>
     </div>
     <nav id="jump" aria-label="Race navigation"></nav>
     <div id="nav" class="row"></div>
@@ -72,6 +73,7 @@
   <script src="ui/setup.js"></script>
   <script src="ui/files.js"></script>
   <script src="ui/layout.js"></script>
+  <script src="ui/review.js"></script>
   <script src="game.js"></script>
   <footer style="text-align: center; padding: 12px" id="offline">
     Local files
