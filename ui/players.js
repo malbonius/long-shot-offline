@@ -5,14 +5,16 @@ function sheet(y) {
     esc(y.name) +
     " · $" +
     y.cash +
-    "</h3><small>Starting card " +
+    "</h3><div class=dealSummary>" +
+    dealImage(y.d) +
+    "<small>Starting card " +
     y.d +
     (ev(0) ? " · Circled " + (y.circled.join(", ") || "none") : "") +
     " · " +
     y.w +
     " wilds left · Owns " +
     (N.filter((j) => owner(j) == y).join(", ") || "none") +
-    "</small><table><tr><th>Horse<th>Bet<th>Helmet<th>Jersey<th>Odds</tr>" +
+    "</small></div><table><tr><th>Horse<th>Bet<th>Helmet<th>Jersey<th>Odds</tr>" +
     map(
       N,
       (j) =>
@@ -52,9 +54,55 @@ function sheet(y) {
     "</div>"
   );
 }
+function payTable(row) {
+  const { y, tickets, parts } = row;
+  return (
+    "<details><summary>" +
+    esc(y.name) +
+    " · Bet returns $" +
+    parts[1] +
+    "</summary>" +
+    (tickets.length
+      ? "<table><tr><th>Horse<th>Result<th>Stake<th>Odds<th>Return</tr>" +
+        map(
+          tickets,
+          ({ horse, stake, place, multiplier, returnValue }) =>
+            "<tr><td>" +
+            tag(horse) +
+            "<td>" +
+            (place
+              ? ["", "1st", "2nd", "3rd"][place]
+              : multiplier
+                ? "Past line"
+                : "Before line") +
+            "<td>$" +
+            stake +
+            "<td>×" +
+            multiplier +
+            "<td>$" +
+            returnValue +
+            "</tr>",
+        ) +
+        "</table>"
+      : "<p>No bets.</p>") +
+    "<p><small>Card bonuses and penalties appear separately in the Cards column.</small></p></details>"
+  );
+}
 function results() {
   let rows = view.standings,
-    top = rows[0];
+    top = rows[0],
+    tied = rows.filter((z) => z.total === top.total),
+    winners = tied.filter((z) => z.rank === top.rank);
+  const reason =
+    tied.length < 2
+      ? ""
+      : winners.length > 1
+        ? "Shared win · no tied player owns a finisher."
+        : "Tie broken by ownership of #" +
+          s.finish[top.rank] +
+          " (" +
+          ["1st", "2nd", "3rd"][top.rank] +
+          ").";
   return (
     "<section><div class=label>Final standings</div><h2>" +
     map(
@@ -63,7 +111,9 @@ function results() {
     ) +
     "· $" +
     top.total +
-    "</h2><table><tr><th>Player<th>Purse<th>Bets<th>Sets<th>Cash<th>Cards<th>Total</tr>" +
+    "</h2>" +
+    (reason ? "<p>" + reason + "</p>" : "") +
+    "<div class=scoreWrap><table><tr><th>Player<th>Purse<th>Bets<th>Sets<th>Cash<th>Cards<th>Total</tr>" +
     map(
       rows,
       (z) =>
@@ -74,9 +124,11 @@ function results() {
         z.total +
         "</b></tr>",
     ) +
-    "</table><p>Finish · " +
+    "</table></div><p>Finish · " +
     s.finish.map(tag).join(" ") +
     "</p>" +
+    map(rows, payTable) +
+    "<hr>" +
     btn(
       "Replay same deal & seed",
       () => {

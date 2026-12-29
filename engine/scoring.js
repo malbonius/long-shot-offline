@@ -14,13 +14,21 @@ LongShot.scores = function ({ s, owner, id, ev, live }) {
             : 0,
         ),
       ),
-      bets = sum(
-        N.map(
-          (j) =>
-            y.b[j] *
-            (live(j) ? +(s.pos[j] >= 12) : odds[j] - s.finish.indexOf(j)),
-        ),
-      ),
+      tickets = N.map((horse) => {
+        const stake = y.b[horse],
+          place = s.finish.indexOf(horse) + 1;
+        const multiplier = place
+          ? odds[horse] - place + 1
+          : Number(s.pos[horse] >= 12);
+        return {
+          horse,
+          stake,
+          place,
+          multiplier,
+          returnValue: stake * multiplier,
+        };
+      }).filter((t) => t.stake > 0),
+      bets = sum(tickets.map((t) => t.returnValue)),
       extra = 0;
     function award(a, v) {
       if (hasCard(a)) extra += v;
@@ -46,7 +54,7 @@ LongShot.scores = function ({ s, owner, id, ev, live }) {
       y.cash,
       extra,
     ];
-    return { y, parts, total: sum(parts), rank: rank < 0 ? 4 : rank };
+    return { y, tickets, parts, total: sum(parts), rank: rank < 0 ? 4 : rank };
   }
 
   return { score };

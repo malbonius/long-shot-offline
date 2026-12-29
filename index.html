@@ -10,13 +10,14 @@
   <header>
     <div>
       <h1>Long Shot</h1>
-      <div class="label">The Dice Game · v0.2.0</div>
+      <div class="label">The Dice Game · v0.3.0</div>
     </div>
     <div id="nav" class="row"></div>
   </header>
   <main id="root"></main>
   <dialog id="modal"></dialog>
   <script>
+    const dealArt = Array.from({ length: 9 }, (_, j) => "deals/" + j + ".webp");
     const art = {};
     for (let a of "AFTHBDL")
       for (let j = 1; j <= 8; j++) art[a + j] = "cards/" + a + j + ".webp";

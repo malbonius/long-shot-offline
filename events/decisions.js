@@ -3,6 +3,8 @@ LongShot.eventChoice = function ({
   p,
   q,
   move,
+  moveGroup,
+  s,
   live,
   can,
   gain,
@@ -14,6 +16,7 @@ LongShot.eventChoice = function ({
   x,
 }) {
   let title;
+  const legacy = a === "three" && k && s.q[0].length === 3;
   switch (a) {
     case "circle":
       title = "Jockey set #" + k;
@@ -21,13 +24,20 @@ LongShot.eventChoice = function ({
       add("Circle for $7", () => p.circled.push(k));
       break;
     case "mixed":
-      title = "Choose two horses";
+      title = k
+        ? "Choose +2 · #" + k + " selected for −2"
+        : "Choose −2, then +2";
       each(
         (j) => live(j) && j != k,
         (j) =>
           add("#" + j + (k ? " +2" : " −2"), () => {
-            move(j, k ? 2 : -2);
-            if (!k) q("mixed", j);
+            if (!k) q("mixed", j, 1);
+            else if (x)
+              moveGroup([
+                [k, -2],
+                [j, 2],
+              ]);
+            else move(j, 2);
           }),
       );
       break;
@@ -43,13 +53,23 @@ LongShot.eventChoice = function ({
       );
       break;
     case "three":
-      title = "Advance three horses";
+      title =
+        "Advance three horses" +
+        (k ? " · selected #" + k + (x ? ", #" + x : "") : "");
       each(
         (j) => live(j) && j != k && j != x,
         (j) =>
           add("#" + j + " +1", () => {
-            move(j, 1);
-            if (!x) q("three", j, k);
+            if (legacy) {
+              move(j, 1);
+              if (!x) q("three", j, k);
+            } else if (!x) q("three", j, k, 1);
+            else
+              moveGroup([
+                [j, 1],
+                [k, 1],
+                [x, 1],
+              ]);
           }),
       );
       break;

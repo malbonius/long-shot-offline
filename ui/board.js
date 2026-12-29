@@ -19,7 +19,7 @@ function inspect(j) {
         : "<p>Current secondary movement · " +
           s.marks[j].map(tag).join(" ") +
           "</p>Owner · " +
-          esc(owner(j)?.name || "Available") +
+          esc(owner(j)?.name || (live(j) ? "Available" : "Finished")) +
           " · Cost $" +
           price(j)),
   );
@@ -41,9 +41,9 @@ function cards() {
             opts(keys, market[j - 1], (z) => sets[z]) +
             "</select>"
           : "<small>" +
-            esc(owner(j)?.name || "$" + price(j)) +
+            esc(owner(j)?.name || (live(j) ? "$" + price(j) : "Finished")) +
             " · Moves " +
-            s.marks[j].join(", ") +
+            (s.marks[j].join(", ") || "none") +
             "</small>") +
         "</div>",
     ) +

@@ -14,10 +14,7 @@ LongShot.view = function (state) {
       target,
       command: { type: "choose", index },
     })),
-    wilds:
-      state.phase === "act" && !state.q.length && !state.wild && ctx.p.w
-        ? N.filter((x) => x !== state.num)
-        : [],
+    wilds: LongShot.wildTargets(ctx),
     canCancel: !!state.pending,
     standings:
       state.phase === "score"
@@ -61,11 +58,11 @@ LongShot.transition = function (previous, command) {
     return { ...before, log: s.log.slice(s.log.length - logLength) };
   } else if (s.phase === "act" && (type === "choose" || type === "wild")) {
     if (!s.q.length && !s.pending) {
-      const before = JSON.parse(JSON.stringify({...s, log: []}));
+      const before = JSON.parse(JSON.stringify({ ...s, log: [] }));
       s.pending = { before, logLength: s.log.length };
     }
     if (type === "wild") {
-      if (!LongShot.view(s).wilds.includes(command.horse))
+      if (!LongShot.wildTargets(ctx).includes(command.horse))
         throw Error("Wild unavailable");
       ctx.p.w--;
       s.num = command.horse;

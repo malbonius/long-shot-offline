@@ -25,6 +25,15 @@ LongShot.context = function (s) {
   function can(k) {
     return live(k) && (s.pos[k] < 12 || p.h.includes(k));
   }
+  function canBuy(k) {
+    return live(k) && !owner(k);
+  }
+  function canHelmet(k) {
+    return !p.h.includes(k);
+  }
+  function canJersey(k) {
+    return !p.j.includes(k) && s.marks[k].length < 8;
+  }
   function last(k) {
     return live(k) && s.pos[k] == Math.min(...s.pos.slice(1));
   }
@@ -55,6 +64,9 @@ LongShot.context = function (s) {
     owner,
     live,
     can,
+    canBuy,
+    canHelmet,
+    canJersey,
     last,
     lead,
     log,

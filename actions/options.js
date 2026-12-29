@@ -1,7 +1,16 @@
 "use strict";
 // Rebuild the legal choices from the current state on every dispatch.
 // Only a choice index travels through the UI. Callbacks never enter a save file.
-LongShot.options = function (ctx) {
+// Test the real options against a different action number. Do not start a
+// new turn, spend a wild, or let pass/recovery count as a legal target.
+LongShot.wildTargets = function (ctx) {
+  const { s, p, n } = ctx;
+  if (s.phase !== "act" || s.q.length || s.done || s.wild || !p.w) return [];
+  return N.filter(
+    (j) => j !== n && LongShot.options({ ...ctx, n: j }, true)[1].length > 0,
+  );
+};
+LongShot.options = function (ctx, probe = false) {
   const {
     s,
     p,
@@ -13,6 +22,10 @@ LongShot.options = function (ctx) {
     owner,
     live,
     can,
+    canBuy,
+    canJersey,
+    canHelmet,
+    moveGroup,
     last,
     has,
     ev,
@@ -29,8 +42,18 @@ LongShot.options = function (ctx) {
     special,
   } = ctx;
   let out = [],
-    [a, k, x] = s.q[0] || [],
-    title = a || "Choose an action",
+    [a, k, x, sFirstDelta] = s.q[0] || [],
+    title =
+      {
+        free: "Place a free bet",
+        buy: "Choose a free horse",
+        helmet: "Choose a helmet",
+        jersey: "Choose a jersey",
+        erase: "Remove a secondary mark",
+        split: "Choose another horse",
+      }[a] ||
+      a ||
+      "Choose an action",
     required = [
       "circle",
       "mixed",
@@ -90,11 +113,11 @@ LongShot.options = function (ctx) {
       });
   }
   function hats(j) {
-    if (!p.h.includes(j))
+    if (canHelmet(j))
       add("Helmet #" + j, () => helmet(j), { kind: "helmet", horse: j });
   }
   function shirts(j) {
-    if (!p.j.includes(j) && s.marks[j].length < 8)
+    if (canJersey(j))
       add("Jersey #" + j, () => jersey(j), { kind: "jersey", horse: j });
   }
   function bets(j) {
@@ -131,7 +154,7 @@ LongShot.options = function (ctx) {
   switch (a) {
     case undefined:
       if (s.done) return ["Turn complete", [["Next", end]]];
-      if (live(n) && !owner(n) && price(n) <= p.cash)
+      if (canBuy(n) && price(n) <= p.cash)
         add("Buy #" + n + " · $" + price(n), () => buy(n, false), {
           kind: "buy",
           horse: n,
@@ -145,21 +168,31 @@ LongShot.options = function (ctx) {
       // Keep the original display order when mixing horse sets.
       for (const key of ["A3", "B1", "B2", "F3", "F6", "H4"])
         if (has(key)) LongShot.alternatives[key](handlers);
-      if (!s.wild && p.w < 3 && !out.length)
-        add("Recover one wild", () => p.w++);
-      if (!out.length && (!p.w || s.wild)) add("Pass", () => {});
-      else if (!out.length) {
-        title = "Use a wild to act";
-        each(
-          (j) => j != n,
-          (j) =>
-            add("Wild #" + j, () => {
-              p.w--;
-              s.num = j;
-              s.wild = true;
-              s.done = false;
-            }),
-        );
+      if (probe) break;
+      // The supplied player aid explicitly permits recovery instead of acting.
+      if (!s.wild && p.w < 3) {
+        if (!out.length) title = "No action on #" + n;
+        add("Recover one wild", () => p.w++, { kind: "recover" });
+      } else if (!out.length) {
+        const targets = LongShot.wildTargets(ctx);
+        if (targets.length) {
+          title = "Use a wild to act";
+          targets.forEach((j) =>
+            add(
+              "Wild #" + j,
+              () => {
+                p.w--;
+                s.num = j;
+                s.wild = true;
+                s.done = false;
+              },
+              { kind: "wild", horse: j },
+            ),
+          );
+        } else {
+          title = "No legal action available";
+          add("Pass", () => {}, { kind: "pass" });
+        }
       }
       break;
     case "split":
@@ -206,7 +239,16 @@ LongShot.options = function (ctx) {
     case "bonus":
       if (ev(3))
         shared.forEach((t, z) => {
-          if (!s.used.includes(z) && p.cash >= (z == 3 ? 3 : z == 7 ? 2 : 0))
+          if (
+            !s.used.includes(z) &&
+            (z === 3
+              ? p.cash >= 3 && N.some(canHelmet) && N.some(canJersey)
+              : z === 7
+                ? p.cash >= 2 && N.filter(canJersey).length >= 2
+                : z === 2 || z === 6
+                  ? N.filter(can).length >= 2
+                  : true)
+          )
             add("Shared · " + t, () => special(z), {
               kind: "sharedBonus",
               slot: z,
@@ -214,11 +256,24 @@ LongShot.options = function (ctx) {
         });
       title = "Choose a concession bonus";
       bon.forEach((t, z) => {
-        if (!p.r.includes(z) && !(ev(1) && [3, 6].includes(z)))
+        if (
+          !p.r.includes(z) &&
+          !(ev(1) && [3, 6].includes(z)) &&
+          (![4, 7].includes(z) || N.some(can)) &&
+          (z !== 9 || N.some(canHelmet)) &&
+          (z !== 10 || N.some(canJersey)) &&
+          (z !== 11 || N.some(canBuy))
+        )
           add(t + " · " + (z + 1), () => bonus(z), { kind: "bonus", slot: z });
       });
       break;
     case "move":
+      title =
+        Math.abs(k) === 2
+          ? x
+            ? "Choose a second horse · first #" + x
+            : "Choose two different horses"
+          : "Choose a horse";
       each(
         (j) => live(j) && j != x,
         (j) => {
@@ -227,8 +282,13 @@ LongShot.options = function (ctx) {
             ...(has("F8") || (k < 0 && has("D3")) ? [k + Math.sign(k)] : []),
           ])
             add("#" + j + " " + (v > 0 ? "+" : "") + v, () => {
-              move(j, v);
-              if (!x && Math.abs(k) == 2) s.q.unshift(["move", k, j]);
+              if (!x && Math.abs(k) === 2) q("move", k, j, v);
+              else if (x && sFirstDelta !== undefined)
+                moveGroup([
+                  [x, sFirstDelta],
+                  [j, v],
+                ]);
+              else move(j, v); // Single horse, or first target already moved in an older save.
             });
         },
       );
@@ -240,14 +300,12 @@ LongShot.options = function (ctx) {
       });
       break;
     case "buy":
-      each(
-        (j) => live(j) && !owner(j),
-        (j) =>
-          add("Take #" + j, () => buy(j, true), {
-            kind: "buy",
-            horse: j,
-            cost: 0,
-          }),
+      each(canBuy, (j) =>
+        add("Take #" + j, () => buy(j, true), {
+          kind: "buy",
+          horse: j,
+          cost: 0,
+        }),
       );
       break;
     case "helmet":
@@ -261,6 +319,7 @@ LongShot.options = function (ctx) {
       if (!LongShot.abilities[a]) throw Error("Unknown pending effect");
       LongShot.abilities[a](handlers);
   }
+  if (a && !out.length) title = "No eligible target";
   if (a && (!required || !out.length))
     add(out.length ? "Decline" : "Continue", () => {});
   return [title, out];

@@ -88,6 +88,19 @@ function controls() {
       " · " +
       (owner(n) ? esc(owner(n).name) : live(n) ? "$" + price(n) : "Finished") +
       "</small></p>";
+  if (!a) {
+    const reason = !live(n)
+      ? "Finished · no bets or purchases"
+      : s.pos[n] >= 12 && !p.h.includes(n)
+        ? "Past the No Bet line · helmet required"
+        : p.cash === 0
+          ? "No cash for paid bets"
+          : "";
+    if (reason) t += '<p class="ruleNote">' + reason + "</p>";
+  }
+  if (a === "bonus" && s.q.filter((v) => v[0] === "bonus").length > 1)
+    t +=
+      '<p class="ruleNote">Two bonuses remaining. Resolve the first before choosing the second.</p>';
   if (wilds.length && title !== "Use a wild to act")
     t +=
       "<details><summary>Use a wild · " +

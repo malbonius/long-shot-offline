@@ -12,6 +12,55 @@ function sync() {
   deals = s.players.map((y) => y.d).concat([0, 0]);
   seed = s.seed;
 }
+function dealImage(d) {
+  const card = starts[d - 1];
+  return (
+    '<img class="deal" src="' +
+    dealArt[d] +
+    '" alt="Card ' +
+    d +
+    " · $" +
+    card[5] +
+    " on #" +
+    card[4] +
+    " and $" +
+    card[7] +
+    " on #" +
+    card[6] +
+    '">'
+  );
+}
+function selectDeal(player) {
+  const other = (d) =>
+    deals
+      .slice(0, count)
+      .findIndex((choice, j) => j !== player && choice === d);
+  const select = (d) => {
+    modal.close();
+    deals[player] = d;
+    render();
+  };
+  show(
+    "<h2>Starting card</h2><p>" +
+      esc(names[player] || "Player " + (player + 1)) +
+      '</p><div class="deals">' +
+      map(N, (d) => {
+        const taken = other(d);
+        return btn(
+          dealImage(d) +
+            "<span>" +
+            (taken < 0 ? "Card " + d : "Player " + (taken + 1)) +
+            "</span>",
+          () => select(d),
+          deals[player] === d ? "on" : "",
+          taken >= 0,
+        );
+      }) +
+      "</div><p>" +
+      btn("Random deal", () => select(0)) +
+      "</p>",
+  );
+}
 function renderSetup() {
   root.innerHTML =
     "<section class=dark><div class=label>Golden Fields · Offline</div><h2>Set up a race</h2><div class=row>" +
@@ -35,22 +84,13 @@ function renderSetup() {
         esc(names[j]) +
         '" oninput="names[' +
         j +
-        ']=this.value"><select aria-label="Deal ' +
-        (j + 1) +
-        '" onchange="deals[' +
-        j +
-        ']=+this.value">' +
-        opts([0, ...N], deals[j], (v) =>
-          v
-            ? "Card " +
-              v +
-              " · #" +
-              starts[v - 1][4] +
-              " & #" +
-              starts[v - 1][6]
-            : "Random deal",
+        ']=this.value">' +
+        btn(
+          deals[j] ? dealImage(deals[j]) + "Card " + deals[j] : "Random deal",
+          () => selectDeal(j),
+          "dealPick",
         ) +
-        "</select></p>",
+        "</p>",
     ) +
     '<p class=row><label>Dice seed <input type=number min=1 value="' +
     seed +

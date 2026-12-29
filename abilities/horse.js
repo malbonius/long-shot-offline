@@ -27,6 +27,7 @@ LongShot.scoring.H = function ({ award, sets }) {
   award("H5", sets ? 0 : 10);
 };
 
-LongShot.alternatives.H4 = function ({ n, q, add }) {
+LongShot.alternatives.H4 = function ({ n, q, add, s }) {
+  if (!s.marks[n].length) return;
   add("Into Thin Air · erase on #" + n, () => q("erase", n));
 };

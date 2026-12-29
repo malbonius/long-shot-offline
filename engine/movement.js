@@ -25,5 +25,10 @@ LongShot.movement = function ({ s, live, ev, log }) {
     }
   }
 
-  return { move };
+  // Choose all targets first. Taps cannot change the resolution order (p. 8).
+  function moveGroup(moves, race = false) {
+    const ordered = [...moves].sort(([a], [b]) => a - b);
+    for (const [horse, delta] of ordered) move(horse, delta, race);
+  }
+  return { move, moveGroup };
 };

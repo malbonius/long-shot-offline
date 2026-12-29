@@ -247,3 +247,74 @@ button {
     gap: 5px;
   }
 }
+
+.deals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.deals button {
+  min-width: 0;
+  padding: 4px;
+  font-size: 13px;
+}
+.deals .deal {
+  width: 100%;
+  border-radius: 4px;
+}
+.dealPick,
+.dealSummary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dealPick {
+  padding: 4px 10px;
+  min-width: 130px;
+  justify-content: center;
+}
+.dealPick img.deal {
+  width: 36px;
+  border-radius: 4px;
+}
+.dealSummary {
+  margin-bottom: 10px;
+}
+.dealSummary img.deal {
+  width: 85px;
+  border-radius: 8px;
+}
+.scoreWrap {
+  overflow-x: auto;
+}
+.ruleNote {
+  background: #f8eaca;
+  border-left: 3px solid #c07b15;
+  padding: 6px 9px;
+  font-size: 13px;
+}
+button,
+td,
+h2,
+summary {
+  overflow-wrap: anywhere;
+}
+.scoreWrap th,
+.scoreWrap td:not(:first-child) {
+  white-space: nowrap;
+}
+.scoreWrap td:first-child {
+  min-width: 60px;
+}
+@media (max-width: 450px) {
+  .deals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .deals img.deal {
+    width: 86px;
+    margin: auto;
+  }
+  .dealPick {
+    min-width: 110px;
+  }
+}

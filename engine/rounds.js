@@ -1,5 +1,5 @@
 "use strict";
-LongShot.rounds = function ({ s, log, move, applyRaceEvents }) {
+LongShot.rounds = function ({ s, log, move, moveGroup, applyRaceEvents }) {
   function turn() {
     s.phase = "act";
     s.wild = false;
@@ -21,18 +21,28 @@ LongShot.rounds = function ({ s, log, move, applyRaceEvents }) {
     }
     s.die = k || 1 + Math.floor(rand() * 8);
     s.v = v || movementDie[Math.floor(rand() * 6)];
+    const secondary = [...s.marks[s.die]].sort((a, b) => a - b);
     s.summary =
       "#" +
       s.die +
       " +" +
       s.v +
       " · Secondary " +
-      s.marks[s.die].map((x) => "#" + x).join(", ");
+      (secondary.map((x) => "#" + x).join(", ") || "none");
     const boost = applyRaceEvents();
     if (boost) s.summary += " · Comeback +1";
+    if (s.finish.includes(s.die))
+      s.summary =
+        "Rolled #" +
+        s.die +
+        " (finished) · Secondary " +
+        (secondary.map((j) => "#" + j).join(", ") || "none");
     log(s.summary);
     move(s.die, s.v + Number(boost), true);
-    s.marks[s.die].forEach((x) => move(x, 1, true));
+    moveGroup(
+      secondary.map((x) => [x, 1]),
+      true,
+    );
     turn();
   }
   function end() {

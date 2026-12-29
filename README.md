@@ -1,15 +1,23 @@
-# Long Shot – The Dice Game · 0.2.0
+# Long Shot – The Dice Game · 0.3.0
 
 A private, offline race table for one person playing two to four hands. All hands are human controlled. The original component scans belong to their respective rights holders. Keep the artwork private unless you have permission to publish it. A private repository does not by itself guarantee a private Pages site.
 
-## Updating from 0.1.0
+## Updating from 0.1.0 or 0.2.0
 
-Extract the complete ZIP into the existing repository, replacing matching files and keeping all new folders. Commit and push. Reopen online and reload once the update is ready. Check for v0.2.0 in the header before disconnecting. No build is needed. The storage key is unchanged. Exporting the current game first gives you a backup, particularly if changing browser, address or standalone filename.
+Extract the complete ZIP into the existing repository, replacing matching files and keeping all new folders. Commit and push. Reopen online and reload once the update is ready. Check for v0.3.0 in the header before disconnecting. No build is needed. The storage key is unchanged. Exporting the current game first gives you a backup, particularly if changing browser, address or standalone filename.
 
-- The engine now supplies legal choices to the interface and validates decisions before applying them. The layout and existing card rulings remain in place.
-- Cancel action returns to the start of an unfinished action, including a wild or nested bonus. It preserves the dice roll and any completed start-of-turn effects. Undo goes back one decision, including across turns. A pending action that began in v0.1.0 has no cancellation snapshot. Use Undo for that action.
-- The race log now records each horse’s actual movement, including secondary moves and stopped horses. The latest entry is at the top.
-- Versioned JSON exports retain the current decision and up to 80 undo steps. Both unversioned v0.1.0 saves and v0.2.0 saves are accepted.
+### Changes in 0.3.0
+
+- Pick a starting card from the eight scanned originals, or keep the deal random. Assigned cards are unavailable to other hands. The original deal is visible on each player’s sheet.
+- Movement affecting several horses now waits for all selections and resolves from lowest number to highest. The primary die movement stays first.
+- Only valid numbers are offered for a wild. Recover one spent wild in place of a normal action, as shown on the player aid.
+- Concession rewards that need a target are filtered for eligibility. A double completion shows that two rewards are due.
+- The final standings show individual bet returns and explain tied results. See [RULES.md](RULES.md) for the rulings and examples.
+- Saves use format 3. Older exports and their undo history remain readable. Use the same or a newer release to load new exports.
+
+### Earlier versions
+
+0.1.0 introduced two to four hands, all seven markets and eight Track Events. 0.2.0 separated the engine and interface, added cancellation for unfinished actions and introduced versioned saves. Undo steps back one decision. Cancel action returns to the start of the unfinished action, preserving the roll.
 
 ## Project structure
 
@@ -22,7 +30,7 @@ Extract the complete ZIP into the existing repository, replacing matching files 
 | events/ | Track Event rules and decisions |
 | storage/ | Save validation and compatibility |
 | ui/ | Screens, controls, import and export, styles |
-| cards/ | Original 56 card scans optimised for offline use |
+| cards/ and deals/ | 56 horse cards and eight starting cards optimised for offline use |
 | game.js | Browser controller, undo history and autosave |
 | test.cjs | Headless tests using Node.js |
 
@@ -30,7 +38,7 @@ The browser loads ordinary scripts in index.html order so that file URLs work. K
 
 ## Roadmap
 
-The next release, 0.3.0, focuses on the core rules audit. Later phases cover the original race board, horse tokens and dice (0.4.0), interactive player sheets (0.5.0), the horse market and ownership (0.6.0), horse ability checks (0.7.0), Track Event checks (0.8.0), responsive layout refinement (0.10.0) and the stable release (1.0.0). The strategy analysis phase has been removed. Existing practice controls remain available.
+The next release, 0.4.0, focuses on the original race board, horse tokens and dice. Later phases cover interactive player sheets (0.5.0), the horse market and ownership (0.6.0), horse ability checks (0.7.0), Track Event checks (0.8.0), responsive layout refinement (0.10.0) and the stable release (1.0.0). The strategy analysis phase has been removed. Existing practice controls remain available.
 
 ## GitHub Desktop
 
@@ -64,4 +72,4 @@ This release implements the supplied multiplayer rules, seven horse markets and 
 
 ## Checks
 
-Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks the card files, exercises movement, scoring, event and action rules and simulates 360 races. Simulation checks termination and numeric consistency. It cannot certify every card ruling.
+Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks the card files, runs 20 targeted scenarios plus earlier regression checks and simulates 360 races. Simulation checks termination and numeric consistency. It cannot certify every card ruling.

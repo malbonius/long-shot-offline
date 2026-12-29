@@ -2,13 +2,15 @@
 LongShot.abilities.B5 = function ({ money }) {
   money(1);
 };
-LongShot.abilities.B6 = function ({ move, live, each, add }) {
+LongShot.abilities.B6 = function ({ moveGroup, live, each, add }) {
   each(
     (j) => live(j) && j != 6,
     (j) =>
       add("#6 and #" + j + " +2", () => {
-        move(6, 2);
-        move(j, 2);
+        moveGroup([
+          [6, 2],
+          [j, 2],
+        ]);
       }),
   );
 };

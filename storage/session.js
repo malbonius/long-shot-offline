@@ -115,7 +115,7 @@ LongShot.storage = (() => {
   }
   function encode(s, h) {
     return JSON.stringify({
-      format: 2,
+      format: 3,
       version: LongShot.version,
       s,
       h: h.slice(-80),
@@ -125,7 +125,7 @@ LongShot.storage = (() => {
     const data = JSON.parse(raw);
     // The unversioned 0.1.0 envelope already used the same state and string snapshots.
     if (
-      ![undefined, 1, 2].includes(data.format) ||
+      ![undefined, 1, 2, 3].includes(data.format) ||
       !valid(data.s) ||
       !Array.isArray(data.h) ||
       !data.h.every(

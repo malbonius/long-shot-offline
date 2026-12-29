@@ -15,6 +15,8 @@ for (const file of [...files, "ui/style.css"]) {
   );
   assert.ok(read(file).length);
 }
+for (let j = 1; j <= 8; j++)
+  assert(fs.statSync(__dirname + "/deals/" + j + ".webp").size > 1000);
 const sets = "AFTHBDL";
 for (const k of sets)
   for (let j = 1; j <= 8; j++)
@@ -109,6 +111,7 @@ assert.equal(s.q[0][0], "B4");
 assert(storage.valid(s));
 assert.equal(choose(s, "Decline").t, 1);
 console.log("Rules, decisions, save migration and offline asset checks passed");
+require("./tests/core.cjs")({ assert, LS, start, choose, roll });
 let rand = 991,
   nextInt = (m) => (rand = (Math.imul(1664525, rand) + 1013904223) >>> 0) % m;
 let steps = 0;
