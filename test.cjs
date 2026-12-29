@@ -1,45 +1,143 @@
+// Run from any directory with node test.cjs. No browser or package installation required.
 const fs = require("node:fs"),
-  vm = require("node:vm");
-const assert = require("node:assert/strict");
-const art = {};
-for (let set of "AFTHBDL")
-  for (let j = 1; j <= 8; j++) {
-    const id = set + j;
-    assert.ok(fs.statSync(__dirname + "/cards/" + id + ".webp").size > 1000);
-    art[id] = id;
-  }
-let state = 12345;
-const maths = Object.create(Math);
-maths.random = () =>
-  (state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 4294967296;
-const env = vm.createContext({
-  Math: maths,
-  art,
-  assert,
-  console,
-  root: {},
-  nav: {},
-  scrollTo() {},
-  localStorage: {},
-});
-vm.runInContext(fs.readFileSync(__dirname + "/game.js", "utf8"), env);
-vm.runInContext(
-  `
-begin()
-s.pos[1]=14;move(1,3);assert.equal(s.pos[1],15)
-s.pos[2]=s.pos[3]=s.pos[4]=15;s.marks[1]=[2,3,4];roll(1,2)
-assert.equal(s.finish.join(','),'1,2,3')
-assert.equal(s.pos[4],15)
-assert.equal(s.phase,'act')
-end();assert.equal(s.phase,'act');end();assert.equal(s.phase,'score')
-begin();s.pos[1]=12;assert(!can(1));p.h.push(1);assert(can(1))
-s.pos[1]=16;assert(!can(1));s.finish=[1];roll(1,3);assert.equal(s.pos[6],1)
-begin();p.c=[1,2,3,4,8,12];cell(0);assert.equal(s.q.length,2)
-begin();s.own[2]=0;roll(2,1);choices()[1][0][1]();assert.equal(p.cash,14)
-begin();s.pos[1]=s.pos[2]=s.pos[3]=16;s.finish=[1,2,3];s.own[1]=0;p.b=[0,3,0,2,0,0,0,0,0];p.h=[1];p.j=[1];assert.equal(score(p).total,35+15+8+5+12)
-active=[6,7];begin();s.pos[1]=2;move(1,5);assert.equal(s.pos[1],5)
-active=[2,4];begin();roll(1,1);assert.equal(p.cash,13)
-console.log('Simulated races completed')
-console.log((()=>{let trials=0;for(let key of [...keys,'mixed'])for(let c=2;c<=4;c++)for(let r=0;r<15;r++){count=c;active=r%2?[r%8,(r+3)%8]:[];market=N.map(()=>key=='mixed'?pick(keys):key);seed=1+Math.floor(Math.random()*1e7);begin();let z=0;while(s.phase!='score'&&z++<1000){context();if(s.phase=='roll')roll();else{let [t,o]=choices();if(!o.length)throw Error(t);pick(o)[1]();if(s.done&&!s.q.length)end()}if(s.players.some(y=>y.cash<0||!isFinite(y.cash)))throw Error('cash')}if(z>=1000||!s.players.map(score).every(z=>isFinite(z.total)))throw Error('loop');trials++}return trials})())`,
-  env,
+  vm = require("node:vm"),
+  assert = require("node:assert/strict");
+const read = (file) => fs.readFileSync(__dirname + "/" + file, "utf8");
+const files = Array.from(
+  read("index.html").matchAll(/script src="([^"]+)"/g),
+  (m) => m[1],
 );
+const cache = read("sw.js");
+for (const file of [...files, "ui/style.css"]) {
+  assert.ok(
+    cache.includes('"' + file + '"'),
+    file + " must be in the offline cache",
+  );
+  assert.ok(read(file).length);
+}
+const sets = "AFTHBDL";
+for (const k of sets)
+  for (let j = 1; j <= 8; j++)
+    assert(fs.statSync(__dirname + "/cards/" + k + j + ".webp").size > 1000);
+const engineFiles = files.filter(
+  (j) => !j.startsWith("ui/") && j !== "game.js",
+);
+const LS = vm.runInNewContext(engineFiles.map(read).join("\n;") + ";LongShot");
+const { view, createRace, transition, context, storage } = LS;
+assert(cache.includes('"' + LS.version + '"'));
+const start = (opts = {}) => createRace({ deals: [1, 2, 3, 4], ...opts });
+const choose = (state, label) => {
+  const option = view(state).choices.find((c) => c.label === label);
+  assert.ok(option, "Missing choice " + label);
+  return transition(state, option.command);
+};
+const roll = (s, horse = 1, distance = 1) =>
+  transition(s, { type: "roll", horse, distance });
+const json = JSON.stringify;
+let s = start();
+s.pos[1] = 14;
+context(s).move(1, 3);
+assert.equal(s.pos[1], 15);
+s.pos[2] = s.pos[3] = s.pos[4] = 15;
+s.marks[1] = [2, 3, 4];
+s = roll(s, 1, 2);
+assert.equal(s.finish.join(","), "1,2,3");
+assert.equal(s.pos[4], 15);
+assert.equal(s.phase, "act");
+s = choose(s, "Helmet #1");
+assert.equal(s.phase, "act");
+s = choose(s, "Helmet #1");
+assert.equal(s.phase, "score");
+s = start();
+s.pos[1] = 12;
+assert(!context(s).can(1));
+s.players[0].h.push(1);
+assert(context(s).can(1));
+s.pos[1] = 16;
+assert(!context(s).can(1));
+s.finish = [1];
+s = roll(s, 1, 3);
+assert.equal(s.pos[6], 1);
+s = start();
+s.players[0].c = [1, 2, 3, 4, 8, 12];
+context(s).cell(0);
+assert.equal(s.q.length, 2);
+s = start();
+s.own[2] = 0;
+s = choose(roll(s, 2), "Gain $2");
+assert.equal(s.players[0].cash, 14);
+s = start();
+s.pos[1] = s.pos[2] = s.pos[3] = 16;
+s.finish = [1, 2, 3];
+s.own[1] = 0;
+let p = s.players[0];
+p.b = [0, 3, 0, 2, 0, 0, 0, 0, 0];
+p.h = [1];
+p.j = [1];
+assert.equal(context(s).score(p).total, 35 + 15 + 8 + 5 + 12);
+s = start({ active: [6, 7] });
+s.pos[1] = 2;
+context(s).move(1, 5);
+assert.equal(s.pos[1], 5);
+s = roll(start({ active: [2, 4] }));
+assert.equal(s.players[0].cash, 13);
+assert.throws(() => roll(s));
+assert.throws(() => transition(s, { type: "choose", index: 1000 }));
+assert.throws(() => roll(start(), 9));
+assert.throws(() => start({ deals: [1, 1] }));
+s = roll(start(), 6);
+const before = json(s);
+let next = choose(choose(s, "Buy #6 · $6"), "Jersey #2");
+assert.equal(before, json(s));
+assert(view(next).canCancel);
+assert.equal(view(next).choices[0].target.card, 2);
+let restored = storage.decode(storage.encode(next, [before]));
+assert.equal(json(transition(restored.s, { type: "cancel" })), before);
+assert.equal(json(storage.decode(json({ s, h: [before] })).s), before);
+assert.throws(() => storage.decode(json({ s, h: [before], format: 50 })));
+assert.throws(() => storage.decode(json({ s, h: ["{}"] })));
+assert.equal(
+  json(
+    transition(transition(s, { type: "wild", horse: 1 }), { type: "cancel" }),
+  ),
+  before,
+);
+s = start({ market: Array(8).fill("B") });
+s.own[4] = 0;
+s = choose(choose(roll(s, 4), "Jersey #4"), "Mark #1");
+assert.equal(s.q[0][0], "B4");
+assert(storage.valid(s));
+assert.equal(choose(s, "Decline").t, 1);
+console.log("Rules, decisions, save migration and offline asset checks passed");
+let rand = 991,
+  nextInt = (m) => (rand = (Math.imul(1664525, rand) + 1013904223) >>> 0) % m;
+let steps = 0;
+for (let r = 0; r < 360; r++) {
+  let market = Array.from(
+    { length: 8 },
+    () => sets[r % 8 === 7 ? nextInt(7) : r % 8],
+  );
+  let a = nextInt(8),
+    b = (a + 1 + nextInt(7)) % 8;
+  let state = start({
+    market,
+    count: 2 + (r % 3),
+    active: r % 3 ? [a, b] : [],
+    seed: nextInt(10000000),
+  });
+  for (let i = 0; state.phase !== "score"; i++) {
+    assert(i < 2000);
+    steps++;
+    let command = { type: "roll" };
+    if (state.phase === "act") {
+      let choices = view(state).choices;
+      assert(choices.length);
+      command = choices[nextInt(choices.length)].command;
+    }
+    state = transition(state, command);
+    assert(storage.valid(state));
+  }
+  assert.equal(state.finish.length, 3);
+  assert(view(state).standings.every((z) => Number.isFinite(z.total)));
+}
+console.log("360 races finished with", steps, "transitions");

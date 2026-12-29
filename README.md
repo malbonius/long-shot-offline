@@ -1,6 +1,36 @@
-# Long Shot – The Dice Game · 0.1.0
+# Long Shot – The Dice Game · 0.2.0
 
 A private, offline race table for one person playing two to four hands. All hands are human controlled. The original component scans belong to their respective rights holders. Keep the artwork private unless you have permission to publish it. A private repository does not by itself guarantee a private Pages site.
+
+## Updating from 0.1.0
+
+Extract the complete ZIP into the existing repository, replacing matching files and keeping all new folders. Commit and push. Reopen online and reload once the update is ready. Check for v0.2.0 in the header before disconnecting. No build is needed. The storage key is unchanged. Exporting the current game first gives you a backup, particularly if changing browser, address or standalone filename.
+
+- The engine now supplies legal choices to the interface and validates decisions before applying them. The layout and existing card rulings remain in place.
+- Cancel action returns to the start of an unfinished action, including a wild or nested bonus. It preserves the dice roll and any completed start-of-turn effects. Undo goes back one decision, including across turns. A pending action that began in v0.1.0 has no cancellation snapshot. Use Undo for that action.
+- The race log now records each horse’s actual movement, including secondary moves and stopped horses. The latest entry is at the top.
+- Versioned JSON exports retain the current decision and up to 80 undo steps. Both unversioned v0.1.0 saves and v0.2.0 saves are accepted.
+
+## Project structure
+
+| Location | Responsibility |
+| --- | --- |
+| data/ | Set codes, starting deals, secondary marks, odds and die faces |
+| engine/ | Race creation, movement, rounds, command validation, decisions and scoring |
+| actions/ | Legal choices, player actions and concessions |
+| abilities/ | Separate market files for ability decisions, alternative actions and scoring modifiers |
+| events/ | Track Event rules and decisions |
+| storage/ | Save validation and compatibility |
+| ui/ | Screens, controls, import and export, styles |
+| cards/ | Original 56 card scans optimised for offline use |
+| game.js | Browser controller, undo history and autosave |
+| test.cjs | Headless tests using Node.js |
+
+The browser loads ordinary scripts in index.html order so that file URLs work. Keep sw.js in sync when adding files. The engine entry points are LongShot.createRace(options), LongShot.view(state) and LongShot.transition(state, command). Generate commands from the current view each time. The transition returns a new state. Queue entries contain data only, and child effects resolve before their siblings. Common trigger timing is handled in actions/ and engine/rounds.js.
+
+## Roadmap
+
+The next release, 0.3.0, focuses on the core rules audit. Later phases cover the original race board, horse tokens and dice (0.4.0), interactive player sheets (0.5.0), the horse market and ownership (0.6.0), horse ability checks (0.7.0), Track Event checks (0.8.0), responsive layout refinement (0.10.0) and the stable release (1.0.0). The strategy analysis phase has been removed. Existing practice controls remain available.
 
 ## GitHub Desktop
 
@@ -12,7 +42,7 @@ A private, offline race table for one person playing two to four hands. All hand
 
 ## Updates and saves
 
-Export before replacing files. For releases, change the cache version in sw.js and version in index.html. Add any new assets to the cache list. Push the updated files, open online, then reload after the update notice. A local file copy needs replacing manually. The cache and autosave are separate. Browser storage can be cleared or unavailable, particularly with local files. Export and Load transfer JSON saves between devices. Starting another race replaces the current autosave. The last 80 undo steps are included in saves. No account, external requests or cloud sync are used during play.
+Export before replacing files. For releases, change the versions in sw.js, data/game.js and index.html. Add any new assets to the cache list. Push the updated files, open online, then reload after the update notice. A local file copy needs replacing manually. The cache and autosave are separate. Browser storage can be cleared or unavailable, particularly with local files. Export and Load transfer JSON saves between devices. Starting another race replaces the current autosave. The last 80 undo steps are included in saves. No account, external requests or cloud sync are used during play.
 
 ## Playing
 
@@ -26,7 +56,7 @@ Export before replacing files. For releases, change the cache version in sw.js a
 
 ## Rulings and limits
 
-This first release implements the supplied multiplayer rules, seven horse markets and eight Track Events. It excludes the separate Roland Wright solo opponent. The scans do not resolve every interaction.
+This release implements the supplied multiplayer rules, seven horse markets and eight Track Events. It excludes the separate Roland Wright solo opponent. The scans do not resolve every interaction.
 
 - Line Your Pockets allows a free bet of $1–$3. Triple Scoop costs $3 split across three different eligible horses. Purple Rein offers a standard paid bet. Bet adjustments do not wrap between 1 and 8.
 - Multiple triggers are prompted in a fixed order. Replacement effects and extra bets do not recursively produce another full action. Some beneficial discounts apply automatically. Scoring effects apply automatically, including the printed penalties. Cash and bets cannot drop below zero.

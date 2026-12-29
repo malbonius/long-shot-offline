@@ -1,0 +1,70 @@
+"use strict";
+LongShot.createRace = function ({
+  active = [],
+  deals = [0, 0, 0, 0],
+  market = N.map(() => "A"),
+  count = 2,
+  names = N.map((k) => "Player " + k),
+  mud = 5,
+  luck = [1, 2, 3, 4],
+  seed = 1,
+} = {}) {
+  if (
+    ![2, 3, 4].includes(count) ||
+    market.length !== 8 ||
+    market.some((k) => !keys.includes(k)) ||
+    names.length < count
+  )
+    throw Error("Invalid race setup");
+  if (
+    ![0, 2].includes(active.length) ||
+    new Set(active).size !== active.length ||
+    active.some((z) => !events[z])
+  )
+    throw Error("Choose two different events or switch events off.");
+  if (deals.some((d) => d !== 0 && !N.includes(d)))
+    throw Error("Invalid starting card");
+  let pool = N.filter((x) => !deals.slice(0, count).includes(x)),
+    used = [];
+  let players = names.slice(0, count).map((name, k) => {
+    let d = deals[k] || pick(pool);
+    pool = pool.filter((x) => x != d);
+    used.push(d);
+    let a = starts[d - 1],
+      b = arr();
+    b[a[4]] = +a[5];
+    b[a[6]] = +a[7];
+    return {
+      circled: [],
+      cash: 12,
+      name: name || "Player " + (k + 1),
+      d,
+      b,
+      c: [...a.slice(0, 4)].map((x) => parseInt(x, 16)),
+      j: [],
+      h: [],
+      w: 3,
+      r: [],
+    };
+  });
+  if (new Set(used).size < count)
+    throw Error("Choose different starting cards.");
+  return {
+    events: [...active],
+    used: [],
+    mud,
+    luck: [...luck],
+    players,
+    m: ["", ...market],
+    pos: arr(),
+    own: arr().fill(-1),
+    marks: startingMarks.map((row) => [...row]),
+    seed: +seed || 1,
+    round: 1,
+    t: 0,
+    finish: [],
+    phase: "roll",
+    q: [],
+    log: [],
+  };
+};
