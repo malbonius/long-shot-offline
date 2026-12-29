@@ -1,24 +1,23 @@
-# Long Shot – The Dice Game · 0.6.0
+# Long Shot – The Dice Game · 0.6.1
 
 A private, offline race table for one person playing two to four hands. All hands are human controlled. The original component scans belong to their respective rights holders. Keep the artwork private unless you have permission to publish it. A private repository does not by itself guarantee a private Pages site.
 
-## Updating from 0.5.1
+## Updating from 0.6.0
 
-This ZIP contains only new and changed files. Make sure your working copy is at v0.5.1. Export any current race as a backup. Extract the update into the repository root, merging folders and replacing matching files. Keep every other file in place. No build or save conversion is needed. The storage key and save format (3) are unchanged.
+This ZIP contains only new and changed files. Make sure your working copy is at v0.6.0. Export any current race as a backup. Extract the update into the repository root, merging folders and replacing matching files. Keep every other file in place. No build or save conversion is needed. The storage key and save format (3) are unchanged.
 
-### Changes in 0.6.0
+### Changes in 0.6.1
 
-- **Horse market** opens all eight cards. Filter by availability or by player. Available horses are unowned and still running. Gold buttons show the purchases or sales the current hand can make now. A cash shortfall appears if the current offer is too expensive.
-- Tap a card, a horse on the track, a numbered position or the horse shortcut beside the turn controls. The enlarged card shows its name, set, owner, position and live secondary movement. The table shows each hand’s bet, helmet and jersey. Use the arrows to browse the other horses.
-- **Buying and selling** opens a preview first. Check the cost, any toll and the balance after payment. Press the gold button inside the card to confirm. A purchase ability resolves afterwards. The same view offers eligible bets, wilds, helmets, jerseys and other horse choices. These actions take effect on selection.
-- **Owned horses** appear below the course on wider screens and below the sheet on phones. Open another player’s sheet to inspect their cards in read-only mode. The numbered seat colours match the lines under owned horses on the position strip. After scoring, the market shows final ownership.
-- **Secondary movement** is shown on the cards themselves. Tap a highlighted space on the card during a jersey or erasure choice. The separate numbered buttons are still available. Marks are drawn from the saved race, so adding, erasing, undoing or reloading a mark updates every view.
-- The market uses the same legal choices as the player sheet. Purchase prices, timing, powers and save format are unchanged. Browsing and filtering do not use an action or an undo step.
+- **Ticket** replaces the name Blank. Its eight cards use the third set symbol in the rulebook’s component list on page 2.
+- **Barn** cards now show the barn from the Buy action on page 10. The two sets still share one set of scans. The game draws each symbol below the price when it displays the card.
+- **Jockey** replaces the set name Horse. Its eight cards keep the original printed jockey symbol.
+- The internal codes remain L for Ticket, R for Barn and H for Jockey. Existing races, mixed markets, undo history and exported saves work without conversion. Card powers are unchanged.
 
 ### Previous releases
 
 | Version | Main changes |
 | --- | --- |
+| 0.6.0 | Interactive horse market, ownership filters, purchase and sale previews, player holdings and live secondary movement marks. |
 | 0.5.1 | Barn set with eight new names and powers on Blank artwork, including half-price purchases, the second-horse toll, resale and a fixed horse die. |
 | 0.5.0 | Interactive scanned player sheets, highlighted actions, live secondary marks, enlarged views, starting cards and automatic scoring. |
 | 0.4.0 | Scanned Golden Fields board, animated horse tokens, die faces, speed controls, board enlargement, live positions and finishing order. |
@@ -37,7 +36,7 @@ This ZIP contains only new and changed files. Make sure your working copy is at 
 | events/ | Track Event rules and decisions |
 | storage/ | Save validation and compatibility |
 | ui/ | Screens, controls, import and export, styles |
-| cards/ and deals/ | 56 scanned horse cards and eight starting cards. ui/barn.js renders another eight cards from the Blank scans |
+| cards/ and deals/ | 56 scanned horse cards and eight starting cards. ui/barn.js renders another eight cards from the Ticket scans, with set symbols supplied by ui/board.js |
 | assets/ | Player sheet, race board, transparent horses and die faces |
 | game.js | Browser controller, undo history and autosave |
 | test.cjs | Headless tests using Node.js |
@@ -50,11 +49,11 @@ Next come horse ability checks (0.7.0), Track Event checks (0.8.0), responsive l
 
 ## GitHub Desktop
 
-1. Open the existing v0.5.1 repository and choose Show in Explorer.
+1. Open the existing v0.6.0 repository and choose Show in Explorer.
 2. Copy the contents of the update directly into the folder containing index.html. Merge directories and replace matching files. Leave your .git folder intact.
 3. Review the files in GitHub Desktop, commit and push. No build process or runtime dependencies are needed.
 4. To play locally, open index.html in a browser. For an installable version on your devices, serve the repository root over HTTPS on a host you control. If using GitHub Pages with appropriate visibility and permissions, select the deployment branch and /(root). The site uses relative paths.
-5. On each device, open the hosted address online once and reload when prompted. Check for v0.6.0 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
+5. On each device, open the hosted address online once and reload when prompted. Check for v0.6.1 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
 
 ## Updates and saves
 
@@ -62,7 +61,7 @@ Export before replacing files. For releases, change the versions in sw.js, data/
 
 ## Playing
 
-- Choose a set or select each horse separately. The set names follow the scan folders. Apple is the base set containing Too Lucky. Blank contains printed abilities. Tap a card to enlarge it. Select starting cards by number in left-to-right scan order, or leave them random.
+- Choose a set or select each horse separately. Apple is the base set containing Too Lucky. Ticket and Barn share horse illustrations and have distinct names, powers and symbols. Tap a card to enlarge it. Select starting cards by number in left-to-right scan order, or leave them random.
 - Track Events are optional. Draw two or choose any pair. Set lucky numbers or the mud space before starting. Player 1 rolls first. The starting player rotates each round.
 - On round one, Practice setup can give horses to specific players and change track positions. This bypasses purchase costs and purchase triggers. Use a normal purchase to test a When Bought ability.
 - Roll, or set both dice manually. Automatic dice use the race seed and round number. The movement die has one 1, three 2s and two 3s. Manual overrides leave later rolls unchanged. Replay after scoring repeats the deal, events, practice positions and seed. Repeat manual overrides separately.
