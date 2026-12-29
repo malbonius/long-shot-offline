@@ -121,14 +121,24 @@ function controls() {
         esc(owner(5).name) +
         ".</p>";
   }
-  if (a && (art[a] || /^R[1-8]$/.test(a)) && (a !== "B4" || s.q[0][1] !== 4)) {
+  if (a && ["move", "mixed", "three"].includes(a)) {
+    const { has } = LongShot.context(s);
+    const backwards =
+      a === "mixed" ? !s.q[0][1] : a === "move" && s.q[0][1] < 0;
+    const powers = ["F8", ...(backwards ? ["D3"] : [])].filter(has);
+    if (powers.length)
+      t +=
+        '<p class="ruleNote">' +
+        powers.map(LongShot.cardName).join(" and ") +
+        " · Choose up to " +
+        powers.length +
+        " extra " +
+        (powers.length === 1 ? "space" : "spaces") +
+        " per horse.</p>";
+  }
+  if (LongShot.cardName(a)) {
     const j = +a[1];
     t += btn(Market.face(j), () => inspect(j), "effectCard");
   }
-  return (
-    t +
-    "<h3>" +
-    (art[title] ? "Optional ability" : esc(title)) +
-    "</h3></section>"
-  );
+  return t + "<h3>" + esc(title) + "</h3></section>";
 }

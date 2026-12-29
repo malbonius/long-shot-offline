@@ -4,12 +4,13 @@ LongShot.abilities.F1 = function ({ money }) {
 };
 LongShot.abilities.F2 = function ({ gain, can, each, add }) {
   for (let z of [1, 0])
-    add(z ? "Odd · $1 each" : "Even · $1 each", () =>
-      each(
-        (j) => can(j) && j % 2 == z,
-        (j) => gain(j, 1),
-      ),
-    );
+    if (N.some((j) => can(j) && j % 2 === z))
+      add(z ? "Odd · $1 each" : "Even · $1 each", () =>
+        each(
+          (j) => can(j) && j % 2 == z,
+          (j) => gain(j, 1),
+        ),
+      );
 };
 LongShot.abilities.F4 = function ({ free, k }) {
   free(k, 1);

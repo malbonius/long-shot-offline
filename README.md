@@ -1,22 +1,27 @@
-# Long Shot – The Dice Game · 0.6.1
+# Long Shot – The Dice Game · 0.7.0
 
 A private, offline race table for one person playing two to four hands. All hands are human controlled. The original component scans belong to their respective rights holders. Keep the artwork private unless you have permission to publish it. A private repository does not by itself guarantee a private Pages site.
 
-## Updating from 0.6.0
+## Updating from 0.6.1
 
-This ZIP contains only new and changed files. Make sure your working copy is at v0.6.0. Export any current race as a backup. Extract the update into the repository root, merging folders and replacing matching files. Keep every other file in place. No build or save conversion is needed. The storage key and save format (3) are unchanged.
+Export your current race as a backup. Extract the update ZIP into your v0.6.1 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
 
-### Changes in 0.6.1
+### Changes in 0.7.0
 
-- **Ticket** replaces the name Blank. Its eight cards use the third set symbol in the rulebook’s component list on page 2.
-- **Barn** cards now show the barn from the Buy action on page 10. The two sets still share one set of scans. The game draws each symbol below the price when it displays the card.
-- **Jockey** replaces the set name Horse. Its eight cards keep the original printed jockey symbol.
-- The internal codes remain L for Ticket, R for Barn and H for Jockey. Existing races, mixed markets, undo history and exported saves work without conversion. Card powers are unchanged.
+- Reviewed all 64 horse powers against the supplied scans, Barn photograph and booklet. See [the card-by-card guide](ABILITIES.md) for timings, examples and rulings on unclear text.
+- Lone Ranger pays $2 per horse with just one of the two jockey marks. Equestrian Inception pays $6 only when the free horse bonus gives you that particular horse.
+- Dollar Menu offers a $4 stake for $1 on a last-placed horse, including ties. Where a normal full-price bet is legal, you can still choose it. Early Bird Special also works with Strung Along.
+- Pay It Forward and The Sting remember the relevant groups at the moment of the bet. Earlier movement and reloading the game preserve those targets.
+- Receding Mare Line and Donut Dollie can combine on backwards bonuses. Choose the distance for each horse, including shared movement bonuses. All selections are made before moving the group.
+- Ability prompts and the race log use horse names. Restore choices identify the exact bonus slot. Redundant choices are hidden for full secondary bars, empty steals, ineligible parity groups and rolls with no horse outside the lead.
+- Expand a player’s bet returns in the final standings to see individual card adjustments. Great Appreciation is included in the purse once, even when the owner of another horse benefits.
+- Added a test for every horse and checks for combined abilities, cancellation, saves and how card amounts add up.
 
 ### Previous releases
 
 | Version | Main changes |
 | --- | --- |
+| 0.6.1 | Renamed Blank to Ticket and Horse to Jockey. Added the printed Ticket and Barn symbols without duplicating scans. |
 | 0.6.0 | Interactive horse market, ownership filters, purchase and sale previews, player holdings and live secondary movement marks. |
 | 0.5.1 | Barn set with eight new names and powers on Blank artwork, including half-price purchases, the second-horse toll, resale and a fixed horse die. |
 | 0.5.0 | Interactive scanned player sheets, highlighted actions, live secondary marks, enlarged views, starting cards and automatic scoring. |
@@ -45,15 +50,15 @@ The browser loads ordinary scripts in index.html order so that file URLs work. K
 
 ## Roadmap
 
-Next come horse ability checks (0.7.0), Track Event checks (0.8.0), responsive layout refinement (0.10.0) and the stable release (1.0.0).
+Next come Track Event checks (0.8.0), responsive layout refinement (0.10.0) and the stable release (1.0.0).
 
 ## GitHub Desktop
 
-1. Open the existing v0.6.0 repository and choose Show in Explorer.
+1. Open the existing v0.6.1 repository and choose Show in Explorer.
 2. Copy the contents of the update directly into the folder containing index.html. Merge directories and replace matching files. Leave your .git folder intact.
 3. Review the files in GitHub Desktop, commit and push. No build process or runtime dependencies are needed.
 4. To play locally, open index.html in a browser. For an installable version on your devices, serve the repository root over HTTPS on a host you control. If using GitHub Pages with appropriate visibility and permissions, select the deployment branch and /(root). The site uses relative paths.
-5. On each device, open the hosted address online once and reload when prompted. Check for v0.6.1 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
+5. On each device, open the hosted address online once and reload when prompted. Check for v0.7.0 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
 
 ## Updates and saves
 
@@ -74,8 +79,8 @@ Export before replacing files. For releases, change the versions in sw.js, data/
 This release implements the supplied multiplayer rules, eight horse markets and eight Track Events. It excludes the separate Roland Wright solo opponent. The scans do not resolve every interaction.
 
 - Line Your Pockets allows a free bet of $1–$3. Triple Scoop costs $3 split across three different eligible horses. Purple Rein offers a standard paid bet. Bet adjustments do not wrap between 1 and 8.
-- Multiple triggers are prompted in a fixed order. Replacement effects and extra bets do not recursively produce another full action. Some beneficial discounts apply automatically. Scoring effects apply automatically, including the printed penalties. Cash and bets cannot drop below zero.
-- Narrow Track gives one extra step per landing. New Concession bonuses are shared and paired movements or bets use distinct horses. Only the player-sheet bonuses can be restored. Mixed-set timing and unusual combinations still need tabletop comparison.
+- Multiple triggers are prompted in a fixed order. Replacement effects and extra bets do not recursively produce another full action. Scoring effects apply automatically, including the printed penalties. Cash and bets cannot drop below zero.
+- Narrow Track gives one extra step per landing. New Concession bonuses are shared and paired movements or bets use distinct horses. Only the player-sheet bonuses can be restored. The detailed Track Event review is planned for 0.8.0.
 
 ### Barn rulings
 
@@ -83,4 +88,4 @@ The second-horse toll is compulsory when the buyer goes from owning one horse to
 
 ## Checks
 
-Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks all 64 card views, purchases, ownership, artwork, player sheet targets, track layout and movement order, runs 20 core rules scenarios, 12 Barn scenarios and earlier regression checks, then simulates 450 races. Simulation checks termination and numeric consistency. It cannot certify every card ruling.
+Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks all 64 card views, purchases, ownership, artwork, player sheet targets, track layout and movement order, runs 64 individual power checks, mixed markets, 20 core rules scenarios, 12 Barn scenarios and earlier regression checks, then simulates 450 races. Simulation checks termination, save validity, score totals and the allocation of each card effect to the purse or Cards column. It cannot certify every card ruling.

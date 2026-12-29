@@ -4,6 +4,7 @@ LongShot.eventChoice = function ({
   q,
   move,
   moveGroup,
+  distances,
   s,
   live,
   can,
@@ -16,6 +17,7 @@ LongShot.eventChoice = function ({
   x,
 }) {
   let title;
+  const [, , , first = 1, second = 1] = s.q[0];
   const legacy = a === "three" && k && s.q[0].length === 3;
   switch (a) {
     case "circle":
@@ -25,24 +27,29 @@ LongShot.eventChoice = function ({
       break;
     case "mixed":
       title = k
-        ? "Choose +2 · #" + k + " selected for −2"
+        ? "Advance a horse · #" +
+          k +
+          " selected for −" +
+          Math.abs(s.q[0][3] ?? -2)
         : "Choose −2, then +2";
       each(
         (j) => live(j) && j != k,
-        (j) =>
-          add(
-            "#" + j + (k ? " +2" : " −2"),
-            () => {
-              if (!k) q("mixed", j, 1);
-              else if (x)
-                moveGroup([
-                  [k, -2],
-                  [j, 2],
-                ]);
-              else move(j, 2);
-            },
-            { kind: "move", horse: j },
-          ),
+        (j) => {
+          for (const v of distances(k ? 2 : -2))
+            add(
+              "#" + j + (k ? " +" + v : " −" + Math.abs(v)),
+              () => {
+                if (!k) q("mixed", j, 1, v);
+                else if (x)
+                  moveGroup([
+                    [k, first < 0 ? first : -2],
+                    [j, v],
+                  ]);
+                else move(j, v);
+              },
+              { kind: "move", horse: j },
+            );
+        },
       );
       break;
     case "small":
@@ -66,23 +73,25 @@ LongShot.eventChoice = function ({
         (k ? " · selected #" + k + (x ? ", #" + x : "") : "");
       each(
         (j) => live(j) && j != k && j != x,
-        (j) =>
-          add(
-            "#" + j + " +1",
-            () => {
-              if (legacy) {
-                move(j, 1);
-                if (!x) q("three", j, k);
-              } else if (!x) q("three", j, k, 1);
-              else
-                moveGroup([
-                  [j, 1],
-                  [k, 1],
-                  [x, 1],
-                ]);
-            },
-            { kind: "move", horse: j },
-          ),
+        (j) => {
+          for (const v of distances(1))
+            add(
+              "#" + j + " +" + v,
+              () => {
+                if (legacy) {
+                  move(j, v);
+                  if (!x) q("three", j, k);
+                } else if (!x) q("three", j, k, v, first);
+                else
+                  moveGroup([
+                    [j, v],
+                    [k, first],
+                    [x, second],
+                  ]);
+              },
+              { kind: "move", horse: j },
+            );
+        },
       );
       break;
   }

@@ -55,12 +55,13 @@ function sheet(y) {
   );
 }
 function payTable(row) {
-  const { y, tickets, parts } = row;
+  const { y, tickets, parts, cards } = row;
   return (
     "<details><summary>" +
     esc(y.name) +
     " · Bet returns $" +
     parts[1] +
+    (cards.length ? " · Card effects (" + cards.length + ")" : "") +
     "</summary>" +
     (tickets.length
       ? "<table><tr><th>Horse<th>Result<th>Stake<th>Odds<th>Return</tr>" +
@@ -85,7 +86,26 @@ function payTable(row) {
         ) +
         "</table>"
       : "<p>No bets.</p>") +
-    "<p><small>Card bonuses and penalties appear separately in the Cards column.</small></p></details>"
+    (cards.length
+      ? "<h3>Card effects</h3><table><tr><th>Horse<th>Included in<th>Amount</tr>" +
+        map(
+          cards,
+          ({ code, name, value, column }) =>
+            "<tr><td>" +
+            tag(+code[1]) +
+            " " +
+            esc(name) +
+            "<td>" +
+            column +
+            "<td>" +
+            (value < 0 ? "−" : value > 0 ? "+" : "") +
+            "$" +
+            Math.abs(value) +
+            "</tr>",
+        ) +
+        "</table>"
+      : "") +
+    "</details>"
   );
 }
 function results() {

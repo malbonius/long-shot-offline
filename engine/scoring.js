@@ -6,12 +6,11 @@ LongShot.scores = function ({ s, owner, id, ev, live }) {
       own = N.filter(owns),
       sets = y.j.filter((j) => y.h.includes(j)).length,
       rank = s.finish.findIndex(owns),
+      cards = [],
+      boosted = s.finish.includes(8) && owner(8) && id(8) === "T8",
       purse = sum(
         s.finish.map((j, z) =>
-          owns(j)
-            ? [35, 25, 15][z] +
-              (s.finish.includes(8) && owner(8) && id(8) == "T8" ? 10 : 0)
-            : 0,
+          owns(j) ? [35, 25, 15][z] + (boosted ? 10 : 0) : 0,
         ),
       ),
       tickets = N.map((horse) => {
@@ -30,16 +29,22 @@ LongShot.scores = function ({ s, owner, id, ev, live }) {
       }).filter((t) => t.stake > 0),
       bets = sum(tickets.map((t) => t.returnValue)),
       extra = 0;
-    function award(a, v) {
-      if (hasCard(a)) extra += v;
+    function record(code, value, column = "Cards") {
+      cards.push({ code, name: LongShot.cardName(code), value, column });
+      if (column === "Cards") extra += value;
     }
+    function award(a, v) {
+      if (hasCard(a)) record(a, v);
+    }
+    if (boosted && rank !== -1)
+      record("T8", 10 * s.finish.filter(owns).length, "Purse");
 
     for (const modifier of Object.values(LongShot.scoring))
       modifier({
         s,
         y,
         award,
-        adjust: (v) => (extra += v),
+        adjust: record,
         own,
         owns,
         sets,
@@ -54,7 +59,14 @@ LongShot.scores = function ({ s, owner, id, ev, live }) {
       y.cash,
       extra,
     ];
-    return { y, tickets, parts, total: sum(parts), rank: rank < 0 ? 4 : rank };
+    return {
+      y,
+      tickets,
+      cards,
+      parts,
+      total: sum(parts),
+      rank: rank < 0 ? 4 : rank,
+    };
   }
 
   return { score };

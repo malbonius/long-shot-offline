@@ -44,6 +44,12 @@ LongShot.options = function (ctx, probe = false) {
     [a, k, x, sFirstDelta] = s.q[0] || [],
     title =
       {
+        A1: "Chain Reaction · mark any concession",
+        A6: "Miracle Worker · choose a concession, helmet or jersey",
+        F2: "Make It Rain · free bets on eligible horses",
+        B7: "Fair Play · move a horse outside the lead",
+        H2: "Favorite Snack · restore a bonus",
+        D8: "You Bettor, You Bet · cash in one stake",
         R1: "Numbers Game · next round",
         R2: "Half Off Sale · choose an extra horse",
         R3: "Loosey Goosey · recover up to two wilds",
@@ -56,9 +62,11 @@ LongShot.options = function (ctx, probe = false) {
         buy: "Choose a free horse",
         helmet: "Choose a helmet",
         jersey: "Choose a jersey",
-        erase: "Remove a secondary mark",
-        split: "Choose another horse",
+        erase: "Into Thin Air · erase a mark on #" + k,
+        split:
+          "Triple Scoop · choose " + (x ? "the last horse" : "another horse"),
       }[a] ||
+      LongShot.cardName(a) ||
       a ||
       "Choose an action",
     required =
@@ -78,13 +86,17 @@ LongShot.options = function (ctx, probe = false) {
         "erase",
       ].includes(a) ||
       (a === "R7" && !!k);
+  let source = "";
   function add(t, f, target = { kind: a || "other" }) {
+    const name = LongShot.cardName(source || a);
+    if (source && !t.startsWith(name)) t = name + " · " + t;
+    if (target.power) t = LongShot.cardName(target.power) + " · " + t;
     out.push([
       t,
       () => {
         if (a) s.q.shift();
         else s.done = true;
-        log(p.name + " · " + (a ? a + " · " : "") + t);
+        log(p.name + " · " + (a ? (name || a) + " · " : "") + t);
         // Resolve child effects before returning to pending siblings.
         let rest = s.q.splice(0);
         f();
@@ -135,21 +147,38 @@ LongShot.options = function (ctx, probe = false) {
   }
   function bets(j) {
     if (!can(j)) return;
-    for (let v = 1; v <= (has("L4") ? 4 : 3); v++) {
-      let cost =
-        has("A4") && !p.b[j] ? 0 : v == 4 && has("L2") && last(j) ? 1 : v;
-      if (cost <= p.cash)
-        add(
-          "Bet $" + v + " on #" + j + (cost != v ? " · cost $" + cost : ""),
-          () => bet(j, v, cost),
-          { kind: "bet", horse: j, stake: v, cost },
-        );
+    const discounted = has("L2") && last(j);
+    const expanded = has("L4") && j === n;
+    for (let v = 1; v <= (expanded || discounted ? 4 : 3); v++) {
+      function quote(cost, power) {
+        if (cost <= p.cash)
+          add(
+            "Bet $" + v + " on #" + j + (cost != v ? " · cost $" + cost : ""),
+            () => bet(j, v, cost),
+            { kind: "bet", horse: j, stake: v, cost, power },
+          );
+      }
+      // A voluntary discount does not remove a legal full-price action.
+      if (has("A4") && !p.b[j]) quote(0, "A4");
+      if (v === 4 && discounted) quote(1, "L2");
+      if (v < 4 || expanded) quote(v, v === 4 ? "L4" : undefined);
     }
+    if (j !== n) return; // A replacement bet cannot select a second replacement.
     for (const key of ["L1", "B3"])
       if (has(key)) LongShot.betOptions[key]({ ...handlers, j });
   }
 
+  // Choose the distance for each horse separately, including shared bonuses.
+  function distances(delta) {
+    const extra = Number(has("F8")) + Number(delta < 0 && has("D3"));
+    return Array.from(
+      { length: extra + 1 },
+      (_, i) => delta + i * Math.sign(delta),
+    );
+  }
+
   const handlers = {
+    distances,
     ...ctx,
     add,
     each,
@@ -175,7 +204,11 @@ LongShot.options = function (ctx, probe = false) {
       cells((j) => j == n);
       // Keep the original display order when mixing horse sets.
       for (const key of ["A3", "B1", "B2", "F3", "F6", "H4", "R6"])
-        if (has(key)) LongShot.alternatives[key](handlers);
+        if (has(key)) {
+          source = key;
+          LongShot.alternatives[key](handlers);
+          source = "";
+        }
       if (probe) break;
       // The supplied player aid explicitly permits recovery instead of acting.
       if (!s.wild && p.w < 3) {
@@ -228,7 +261,10 @@ LongShot.options = function (ctx, probe = false) {
       break;
     case "mark":
     case "B4":
-      title = "Secondary movement on #" + k;
+      title =
+        (a === "B4"
+          ? "Double Crosser · extra mark on #"
+          : "Secondary movement on #") + k;
       each(
         (j) => !s.marks[k].includes(j),
         (j) =>
@@ -237,8 +273,8 @@ LongShot.options = function (ctx, probe = false) {
             () => {
               mark(k, j);
               if (a == "mark") {
-                offer("B4", k);
-                if (owner(k) && owner(k) != p) offer("H7", k);
+                if (s.marks[k].length < 8) offer("B4", k);
+                if (owner(k)?.cash && owner(k) != p) offer("H7", k);
               }
             },
             { kind: "mark", card: k, horse: j },
@@ -293,10 +329,7 @@ LongShot.options = function (ctx, probe = false) {
       each(
         (j) => live(j) && j != x,
         (j) => {
-          for (let v of [
-            k,
-            ...(has("F8") || (k < 0 && has("D3")) ? [k + Math.sign(k)] : []),
-          ])
+          for (const v of distances(k))
             add(
               "#" + j + " " + (v > 0 ? "+" : "") + v,
               () => {
@@ -316,7 +349,11 @@ LongShot.options = function (ctx, probe = false) {
     case "free":
       each(can, (j) => {
         free(j, 3);
-        if (has("D4")) free(j, 5);
+        if (has("D4")) {
+          source = "D4";
+          free(j, 5);
+          source = "";
+        }
       });
       break;
     case "buy":
@@ -333,7 +370,7 @@ LongShot.options = function (ctx, probe = false) {
       if (!LongShot.abilities[a]) throw Error("Unknown pending effect");
       LongShot.abilities[a](handlers);
   }
-  if (a && !out.length) title = "No eligible target";
+  if (a && !out.length) title += " · no eligible target";
   if (a && (!required || !out.length))
     add(out.length ? "Decline" : "Continue", () => {});
   return [title, out];

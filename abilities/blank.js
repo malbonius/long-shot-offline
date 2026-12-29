@@ -1,11 +1,19 @@
 "use strict";
-LongShot.abilities.L3 = function ({ s, move, add, k }) {
-  add("Advance all sharing #" + k, () =>
-    N.filter((j) => s.pos[j] == s.pos[k]).forEach((j) => move(j, 1)),
+// Older pending saves only recorded the bet horse, or no leaders.
+LongShot.abilities.L3 = function ({ s, moveGroup, add, k }) {
+  const group =
+    s.q[0].length > 2
+      ? s.q[0].slice(1)
+      : N.filter((j) => s.pos[j] === s.pos[k]);
+  add("Advance " + group.map((j) => "#" + j).join(", ") + " +1", () =>
+    moveGroup(group.map((j) => [j, 1])),
   );
 };
-LongShot.abilities.L5 = function ({ move, lead, add }) {
-  add("Leaders −1", () => N.filter(lead).forEach((j) => move(j, -1)));
+LongShot.abilities.L5 = function ({ s, moveGroup, lead, add }) {
+  const group = s.q[0].length > 1 ? s.q[0].slice(1) : N.filter(lead);
+  add("Leaders " + group.map((j) => "#" + j).join(", ") + " −1", () =>
+    moveGroup(group.map((j) => [j, -1])),
+  );
 };
 LongShot.abilities.L6 = function ({ s, p, gain, can, add }) {
   if (can(8))
@@ -41,14 +49,18 @@ LongShot.scoring.L = function ({ y, award, live }) {
   award("L4", -4 * N.filter((j) => live(j) && y.b[j]).length);
 };
 
-LongShot.betOptions.L1 = function ({ p, add, bet, move, j }) {
-  if (p.cash)
-    add(
-      "Strung Along · $1 on #" + j + " & +1",
-      () => {
-        bet(j, 1, 1);
-        move(j, 1);
-      },
-      { kind: "bet", horse: j },
-    );
+LongShot.betOptions.L1 = function ({ p, add, bet, move, j, has }) {
+  for (const cost of has("A4") && !p.b[j] ? [0, 1] : [1])
+    if (p.cash >= cost)
+      add(
+        "Strung Along · $1 on #" +
+          j +
+          " & +1" +
+          (cost ? "" : " · Early Bird Special"),
+        () => {
+          bet(j, 1, cost);
+          move(j, 1);
+        },
+        { kind: "bet", horse: j, cost, stake: 1 },
+      );
 };

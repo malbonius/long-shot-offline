@@ -154,6 +154,7 @@ require("./tests/market.cjs")({
   vm,
   cache,
 });
+require("./tests/abilities.cjs")({ assert, LS, start, choose, roll });
 let rand = 991,
   nextInt = (m) => (rand = (Math.imul(1664525, rand) + 1013904223) >>> 0) % m;
 let steps = 0;
@@ -183,6 +184,18 @@ for (let r = 0; r < 450; r++) {
     assert(storage.valid(state));
   }
   assert.equal(state.finish.length, 3);
-  assert(view(state).standings.every((z) => Number.isFinite(z.total)));
+  for (const z of view(state).standings) {
+    assert(Number.isFinite(z.total));
+    // Reconcile itemised effects independently of the displayed totals.
+    const amount = (col) =>
+      z.cards.filter((c) => c.column === col).reduce((a, c) => a + c.value, 0);
+    const base = state.finish.reduce(
+      (v, h, i) =>
+        v + (state.players[state.own[h]] === z.y ? [35, 25, 15][i] : 0),
+      0,
+    );
+    assert.equal(z.parts[0], base + amount("Purse"));
+    assert.equal(z.parts[4], amount("Cards"));
+  }
 }
 console.log("450 races finished with", steps, "transitions");

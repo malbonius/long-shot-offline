@@ -1,7 +1,7 @@
 "use strict";
 // Classic scripts also work when index.html is opened directly from disk.
 const LongShot = {
-  version: "0.6.1",
+  version: "0.7.0",
   abilities: Object.create(null),
   scoring: {},
   alternatives: {},
@@ -93,3 +93,90 @@ const events = [
     "Free $2 and $1",
     "Pay $2 · two jerseys",
   ];
+
+// Use the printed names in prompts, scoring and the log, including mixed markets.
+const namesBySet = {
+  A: [
+    "Chain Reaction",
+    "Too Lucky",
+    "Scatter Shot",
+    "Early Bird Special",
+    "Charley Horse",
+    "Miracle Worker",
+    "Better Safe Than Sorry",
+    "Nitro Nellie",
+  ],
+  F: [
+    "Row Your Boat",
+    "Make It Rain",
+    "Cook the Books",
+    "Mint Condition",
+    "Bottom Dollar",
+    "Dirty Laundry",
+    "Cheer Up Buttercup",
+    "Donut Dollie",
+  ],
+  T: [
+    "Golden Corral",
+    "Pie in the Sky",
+    "Show Me the Money",
+    "Dance Card",
+    "Marks the Spot",
+    "Lone Ranger",
+    "Bread Line",
+    "Great Appreciation",
+  ],
+  H: [
+    "Rocket Boots",
+    "Favorite Snack",
+    "Spur of the Moment",
+    "Into Thin Air",
+    "Laundry Day",
+    "Photo Finish",
+    "Sticky Fingers",
+    "Product Placement",
+  ],
+  B: [
+    "Bettor Butter",
+    "Lemonade Stan",
+    "Triple Scoop",
+    "Double Crosser",
+    "Fancy Hat",
+    "Partner in Crime",
+    "Fair Play",
+    "Magic Hate Ball",
+  ],
+  D: [
+    "Out of Alignment",
+    "Silver Spoon",
+    "Receding Mare Line",
+    "Three Four Five",
+    "Five Leaf Clover",
+    "Equestrian Inception",
+    "Jack Pot",
+    "You Bettor, You Bet",
+  ],
+  L: [
+    "Strung Along",
+    "Dollar Menu",
+    "Pay It Forward",
+    "Flex Your Quads",
+    "The Sting",
+    "Night Mare",
+    "Line Your Pockets",
+    "Purple Rein",
+  ],
+  R: [
+    "Numbers Game",
+    "Half Off Sale",
+    "Loosey Goosey",
+    "Clip ’N Save",
+    "Tollbooth Tina",
+    "Kick the Tires",
+    "Inventory Check",
+    "Capital Gains",
+  ],
+};
+
+LongShot.cardName = (code) =>
+  namesBySet[code?.[0]]?.[Number(code?.[1]) - 1] || "";

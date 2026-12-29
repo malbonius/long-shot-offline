@@ -7,9 +7,9 @@ LongShot.rounds = function ({ s, log, move, moveGroup, applyRaceEvents }) {
     s.q = [];
     s.done = false;
     // The next player may differ from the one who completed the preceding choice.
-    const { n, offer } = LongShot.context(s);
+    const { n, offer, live, lead } = LongShot.context(s);
     if (n == 2) offer("A2");
-    if (n == 7) offer("B7");
+    if (n == 7 && N.some((j) => live(j) && !lead(j))) offer("B7");
     if (n == 8) {
       offer("B8");
       offer("R8");

@@ -100,7 +100,9 @@ LongShot.storage = (() => {
       !Array.isArray(z.q) ||
       !z.q.every(
         (a) =>
-          Array.isArray(a) && effectNames.has(a[0]) && list(a.slice(1), -3, 8),
+          Array.isArray(a) &&
+          effectNames.has(a[0]) &&
+          list(a.slice(1), ["move", "mixed"].includes(a[0]) ? -4 : -3, 8),
       )
     )
       return false;

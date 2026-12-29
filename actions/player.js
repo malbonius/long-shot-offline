@@ -14,7 +14,7 @@ LongShot.actions = function ({
   owner,
   log,
   id,
-  has,
+  lead,
   barnPurchase,
 }) {
   function gain(k, v) {
@@ -56,7 +56,7 @@ LongShot.actions = function ({
         const card = id(j);
         if (["A6", "F2", "B6"].includes(card)) q(card);
         barnPurchase(card);
-        if (kind === "free" && has("D6")) q("D6");
+        if (kind === "free" && card === "D6") q("D6");
       },
       { kind: "buy", horse: j, cost, fee },
     );
@@ -89,8 +89,11 @@ LongShot.actions = function ({
     if (p.h.includes(k)) offer("B5");
     if (last(k)) offer("F7", k);
     if (v == 3) {
-      if (last(k)) offer("L5");
-      if (N.some((x) => x != k && s.pos[x] == s.pos[k])) offer("L3", k);
+      // Both groups refer to the instant the wager was placed. Earlier
+      // optional movements must not recruit new horses into either group.
+      if (last(k)) offer("L5", ...N.filter(lead));
+      const others = N.filter((x) => x !== k && s.pos[x] === s.pos[k]);
+      if (others.length) offer("L3", k, ...others);
     }
     offer("L6");
   }

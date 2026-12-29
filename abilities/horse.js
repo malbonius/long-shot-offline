@@ -4,10 +4,14 @@ LongShot.abilities.H1 = function ({ push, k }) {
 };
 LongShot.abilities.H2 = function ({ p, add }) {
   p.r.forEach((z) =>
-    add("Restore " + bon[z], () => p.r.splice(p.r.indexOf(z), 1), {
-      kind: "restore",
-      slot: z,
-    }),
+    add(
+      "Restore " + bon[z] + " · " + (z + 1),
+      () => p.r.splice(p.r.indexOf(z), 1),
+      {
+        kind: "restore",
+        slot: z,
+      },
+    ),
   );
 };
 LongShot.abilities.H3 = function ({ push, k }) {
@@ -17,7 +21,7 @@ LongShot.abilities.H6 = function ({ money }) {
   money(2);
 };
 LongShot.abilities.H7 = function ({ p, owner, add, k }) {
-  add("Steal up to $2", () => {
+  add("Steal $" + Math.min(2, owner(k).cash) + " from " + owner(k).name, () => {
     let v = Math.min(2, owner(k).cash);
     owner(k).cash -= v;
     p.cash += v;

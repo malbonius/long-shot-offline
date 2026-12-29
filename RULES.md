@@ -24,4 +24,4 @@ Version 0.3.0 stores pending multi-horse choices before moving the group. In an 
 
 The rulebook scoring illustration is included as a regression case. Horses 7, 5 and 4 finish in that order. Horse 1 is past the red line. The four scoring components are $15 in purses, $80 in bets, $10 for two sets and $4 cash, giving $109.
 
-Dedicated checks of all optional card interactions and combinations of Track Events are scheduled separately.
+See [the v0.7.0 ability guide](ABILITIES.md) for the individual horse powers, mixed-market examples and interpretations. The separate Track Event review is scheduled for v0.8.0.
