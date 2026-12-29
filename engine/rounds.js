@@ -10,7 +10,10 @@ LongShot.rounds = function ({ s, log, move, moveGroup, applyRaceEvents }) {
     const { n, offer } = LongShot.context(s);
     if (n == 2) offer("A2");
     if (n == 7) offer("B7");
-    if (n == 8) offer("B8");
+    if (n == 8) {
+      offer("B8");
+      offer("R8");
+    }
   }
   function roll(k, v) {
     let a = (s.seed + s.round * 0x6d2b79f5) | 0;
@@ -19,7 +22,11 @@ LongShot.rounds = function ({ s, log, move, moveGroup, applyRaceEvents }) {
       a ^= a + Math.imul(a ^ (a >>> 7), a | 61);
       return ((a ^ (a >>> 14)) >>> 0) / 4294967296;
     }
-    s.die = k || 1 + Math.floor(rand() * 8);
+    // Keep the movement die on the same seeded draw even with a fixed d8.
+    const horseRoll = 1 + Math.floor(rand() * 8);
+    s.fixedHorse = s.nextHorse === 1;
+    s.die = s.nextHorse || k || horseRoll;
+    delete s.nextHorse;
     s.v = v || movementDie[Math.floor(rand() * 6)];
     const secondary = [...s.marks[s.die]].sort((a, b) => a - b);
     s.summary =
@@ -37,6 +44,7 @@ LongShot.rounds = function ({ s, log, move, moveGroup, applyRaceEvents }) {
         s.die +
         " (finished) · Secondary " +
         (secondary.map((j) => "#" + j).join(", ") || "none");
+    if (s.fixedHorse) s.summary = "Numbers Game · " + s.summary;
     log(s.summary);
     move(s.die, s.v + Number(boost), true);
     moveGroup(
@@ -47,11 +55,14 @@ LongShot.rounds = function ({ s, log, move, moveGroup, applyRaceEvents }) {
   }
   function end() {
     if (++s.t < s.players.length) turn();
-    else if (s.finish.length === 3) s.phase = "score";
-    else {
+    else if (s.finish.length === 3) {
+      delete s.nextHorse;
+      s.phase = "score";
+    } else {
       s.round++;
       s.t = 0;
       s.phase = "roll";
+      if (s.nextHorse) log("Numbers Game · horse die fixed at #1 this round");
     }
   }
 

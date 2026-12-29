@@ -35,6 +35,8 @@ LongShot.transition = function (previous, command, onMovement) {
       (!N.includes(horse) || ![1, 2, 3].includes(distance))
     )
       throw Error("Invalid dice");
+    if (s.nextHorse && horse !== undefined && horse !== s.nextHorse)
+      throw Error("Numbers Game fixes the horse die at #1");
     ctx.roll(horse, distance);
   } else if (type === "practice" && s.phase === "roll" && s.round === 1) {
     const { own, pos } = command;

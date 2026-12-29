@@ -77,6 +77,7 @@ LongShot.context = function (s, onMovement) {
   for (const install of [
     LongShot.movement,
     LongShot.trackEvents,
+    LongShot.barn,
     LongShot.actions,
     LongShot.concessions,
     LongShot.rounds,
