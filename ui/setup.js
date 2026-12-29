@@ -62,43 +62,38 @@ function selectDeal(player) {
   );
 }
 function renderSetup() {
-  root.innerHTML =
-    "<section class=dark><div class=label>Golden Fields · Offline</div><h2>Set up a race</h2><div class=row>" +
-    map([2, 3, 4], (j) =>
+  const players = map(
+    idx(names.slice(0, count)),
+    (j) =>
+      '<div class="setupHand"><span class="seatNumber seat' +
+      (j + 1) +
+      '">' +
+      (j + 1) +
+      '</span><input maxlength="16" aria-label="Player ' +
+      (j + 1) +
+      '" value="' +
+      esc(names[j]) +
+      '" oninput="names[' +
+      j +
+      ']=this.value">' +
       btn(
-        j + " hands",
-        () => {
-          count = j;
-          render();
-        },
-        j == count ? "gold" : "",
-      ),
-    ) +
-    "</div><p>You control every hand. Player 1 rolls first.</p>" +
-    map(
-      idx(names.slice(0, count)),
-      (j) =>
-        '<p class=row><input maxlength=16 aria-label="Player ' +
-        (j + 1) +
-        '" value="' +
-        esc(names[j]) +
-        '" oninput="names[' +
-        j +
-        ']=this.value">' +
-        btn(
-          deals[j] ? dealImage(deals[j]) + "Card " + deals[j] : "Random deal",
-          () => selectDeal(j),
-          "dealPick",
-        ) +
-        "</p>",
-    ) +
-    '<p class=row><label>Dice seed <input type=number min=1 value="' +
-    seed +
-    '" onchange="seed=+this.value"></label>' +
-    btn("Start race", begin, "gold", active.length === 1) +
-    "</p><small>Reuse the seed for the same rolls. Choose specific cards to repeat the deal.</small></section>" +
-    eventSetup() +
-    "<section><h2>Horse market</h2><p class=row>" +
+        deals[j] ? dealImage(deals[j]) + "Card " + deals[j] : "Random deal",
+        () => selectDeal(j),
+        "dealPick",
+      ) +
+      "</div>",
+  );
+  const handCount = map([2, 3, 4], (j) =>
+    btn(
+      j + " hands",
+      () => {
+        count = j;
+        render();
+      },
+      j === count ? "gold" : "",
+    ),
+  );
+  const presets =
     map(keys, (a) =>
       btn(
         sets[a],
@@ -106,15 +101,43 @@ function renderSetup() {
           market.fill(a);
           render();
         },
-        market.every((v) => v == a) ? "on" : "",
+        market.every((v) => v === a) ? "on" : "",
       ),
     ) +
-    btn("Shuffle", () => {
-      market = N.map(() => pick(keys));
-      render();
-    }) +
-    "</p>" +
+    btn(
+      "Shuffle",
+      () => {
+        market = N.map(() => pick(keys));
+        render();
+      },
+      "shuffle",
+    );
+  const status =
+    active.length === 1
+      ? "Pick one more event"
+      : count + " hands · " + (active.length ? "2 events" : "No events");
+  root.innerHTML =
+    '<div class="setupLayout"><div class="setupSide">' +
+    '<section class="dark setupHands"><div class="label">Golden Fields</div><h2>Set up a race</h2><div class="handCount">' +
+    handCount +
+    "</div><p>You control every hand. Player 1 rolls first.</p>" +
+    '<div class="setupNames">' +
+    players +
+    "</div>" +
+    '<label class="seedRow">Dice seed <input type="number" min="1" value="' +
+    seed +
+    '" onchange="seed=+this.value"></label>' +
+    "<small>Keep the seed for the same rolls. Pick starting cards to repeat the deal.</small>" +
+    '<div class="startLine"><strong>' +
+    status +
+    "</strong>" +
+    btn("Start race", begin, "gold", active.length === 1) +
+    "</div></section>" +
+    eventSetup() +
+    '</div><section class="setupMarket"><h2>Horse market</h2>' +
+    '<p>Choose a set or mix the cards below. Tap any horse to inspect it.</p><div class="setPresets">' +
+    presets +
+    "</div>" +
     cards() +
-    "</section>";
-  return;
+    "</section></div>";
 }

@@ -94,6 +94,8 @@ const Track = (() => {
     return (
       '<button type="button" class="runner" data-horse="' +
       j +
+      '" aria-label="Inspect horse ' +
+      j +
       '" onclick="inspect(' +
       j +
       ')"><img alt="" draggable="false" src="' +
@@ -136,12 +138,24 @@ const Track = (() => {
   }
   function expand() {
     show(
-      '<h2>Golden Fields</h2><p class="panHint">Swipe across the board to see both bends.</p><div class="panTrack">' +
+      '<div class="zoomBar"><h2>Golden Fields</h2>' +
+        btn("Fit board", () => {
+          const fit = modal.classList.toggle("fitBoard");
+          modal.querySelector(".zoomBar button").textContent = fit
+            ? "Zoom in"
+            : "Fit board";
+          const viewport = modal.querySelector(".panTrack");
+          viewport.scrollLeft =
+            (viewport.scrollWidth - viewport.clientWidth) / 2;
+          viewport.scrollTop = 0;
+        }) +
+        '</div><div class="panTrack">' +
         surface(s) +
         "</div>" +
         strip(s),
     );
     modal.className = "trackDialog";
+    modal.scrollTop = 0;
     const viewport = modal.querySelector(".panTrack");
     viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
     paint(modal, s);
@@ -244,10 +258,10 @@ const Track = (() => {
     ))
       area.inert = locked;
   }
-  function stop() {
+  function stop(complete = true) {
     if (!flight) return;
     cancelAnimationFrame(frame);
-    const { panel, layoutEl, caption, pair, after } = flight;
+    const { panel, layoutEl, caption, pair, after, finished } = flight;
     flight = null;
     layoutEl.classList.remove("moving");
     lockActions(false);
@@ -265,6 +279,7 @@ const Track = (() => {
       pair.children[1].src = raceArt["d6-" + after.v];
     }
     paint(panel, after);
+    if (complete) finished?.();
   }
   // Traverse sector centres in order. Interpolate through a smooth curve
   // around each corner, taking the short rotation through the angle wrap.
@@ -324,9 +339,9 @@ const Track = (() => {
       };
     });
   }
-  function play(previous, moves, rolled) {
+  function play(previous, moves, rolled, finished) {
     const factor = speeds[speed];
-    if (!factor || document.hidden) return;
+    if (!factor || document.hidden) return finished?.();
     const layoutEl = root.querySelector(".raceLayout"),
       panel = layoutEl.querySelector(".trackPanel");
     const label = panel.querySelector(".moveCaption"),
@@ -335,16 +350,18 @@ const Track = (() => {
       keys = [...panel.querySelectorAll(".laneKey")];
     const sequence = timeline(previous, moves);
     const after = s;
-    flight = { layoutEl, panel, caption: label.textContent, pair, after };
+    flight = {
+      layoutEl,
+      panel,
+      caption: label.textContent,
+      pair,
+      after,
+      finished,
+    };
     layoutEl.classList.add("moving");
     lockActions(true);
     panel.querySelector(".trackBar select").disabled = true;
     paint(panel, previous);
-    if (
-      panel.getBoundingClientRect().bottom < 100 ||
-      panel.getBoundingClientRect().top < -panel.offsetHeight * 0.5
-    )
-      panel.scrollIntoView({ block: "start" });
     let start = performance.now(),
       index = rolled ? -1 : 0,
       face = -1;
@@ -436,5 +453,15 @@ const Track = (() => {
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
   });
-  return { paint, position, play, stop, panel, speedChange, layout, timeline };
+  return {
+    dice,
+    paint,
+    position,
+    play,
+    stop,
+    panel,
+    speedChange,
+    layout,
+    timeline,
+  };
 })();

@@ -23,6 +23,8 @@ function loadGame() {
       hist = data.h;
       setup = false;
       render();
+      if (s.phase === "score") scrollTo(0, 0);
+      else Layout.follow("turn");
     } catch {
       [s, hist, setup] = prev;
       render();

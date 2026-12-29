@@ -38,7 +38,7 @@ function practice() {
 }
 function controls() {
   let t =
-    "<section><div class=label>Round " +
+    '<section class="turnPanel"><div class="turnTitle"><div><div class=label>Round ' +
     s.round +
     (s.finish.length == 3 ? " · Final round" : "") +
     " · " +
@@ -49,8 +49,16 @@ function controls() {
     esc(p.name) +
     " · $" +
     p.cash +
-    "</h2>";
-  t += Market.shortcut();
+    "</h2></div>" +
+    (s.phase === "act"
+      ? Track.dice(s) + btn("Actions", Sheet.showActions, "gold actionMenu")
+      : btn(
+          s.nextHorse ? "Roll movement die" : "Roll dice",
+          () => step({ type: "roll" }),
+          "gold rollNow",
+        )) +
+    "</div>";
+  if (s.phase === "act") t += Market.shortcut();
   if (s.nextHorse)
     t +=
       '<p class="ruleNote">Numbers Game · Horse die fixed at #1 ' +
@@ -59,19 +67,16 @@ function controls() {
   if (s.phase == "roll")
     return (
       t +
-      btn(
-        s.nextHorse ? "Roll movement die" : "Roll dice",
-        () => step({ type: "roll" }),
-        "gold",
-      ) +
-      (s.round === 1 ? " " + btn("Practice setup", practice) : "") +
-      "<details><summary>Set dice manually</summary><div class=row>Horse <select id=horse" +
+      '<div class="rollTools">' +
+      Market.shortcut() +
+      (s.round === 1 ? btn("Practice setup", practice) : "") +
+      '</div><details><summary>Set dice manually</summary><div class="manualDice"><label>Horse <select id=horse' +
       (s.nextHorse ? " disabled" : "") +
       ">" +
       opts(s.nextHorse ? [1] : N, 1) +
-      "</select> Move <select id=dist>" +
+      "</select></label><label>Move <select id=dist>" +
       opts([1, 2, 3], 2) +
-      "</select>" +
+      "</select></label>" +
       btn("Apply", () =>
         step({ type: "roll", horse: +horse.value, distance: +dist.value }),
       ) +
@@ -89,7 +94,7 @@ function controls() {
       "</p>";
   if (!a)
     t +=
-      "<p><small>On #" +
+      '<p class="horseInfo"><small>On #' +
       n +
       " · Bet $" +
       p.b[n] +
@@ -138,7 +143,18 @@ function controls() {
   }
   if (LongShot.cardName(a)) {
     const j = +a[1];
-    t += btn(Market.face(j), () => inspect(j), "effectCard");
+    return (
+      t +
+      '<div class="effectLine">' +
+      btn(Market.face(j), () => inspect(j), "effectCard") +
+      "<h3>" +
+      esc(title) +
+      "</h3></div></section>"
+    );
   }
-  return t + "<h3>" + esc(title) + "</h3></section>";
+  return (
+    t +
+    (a || title !== "Choose an action" ? "<h3>" + esc(title) + "</h3>" : "") +
+    "</section>"
+  );
 }

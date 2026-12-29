@@ -1,0 +1,1242 @@
+/* Table layout. The board and player sheet retain their original aspect ratios. */
+:root {
+  --paper: #fffcf4;
+  --dock: calc(58px + env(safe-area-inset-bottom, 0px));
+}
+body {
+  background: #f2edde;
+  font-variant-numeric: tabular-nums;
+}
+header,
+main {
+  max-width: 1380px;
+  padding: 10px 16px;
+}
+header {
+  gap: 10px;
+}
+main {
+  padding-top: 2px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.brand img {
+  width: 63px;
+  height: auto;
+  filter: drop-shadow(0 2px 1px #32200226);
+}
+.brand h1 {
+  font-size: 32px;
+  line-height: 1;
+  margin: 0 0 3px;
+}
+.brand .label {
+  font-size: 10px;
+  letter-spacing: 1.15px;
+}
+#nav,
+#jump {
+  display: flex;
+  gap: 5px;
+}
+#nav {
+  justify-content: flex-end;
+}
+#nav button,
+#jump button {
+  font-size: 14px;
+  min-height: 41px;
+  padding: 7px 11px;
+}
+#jump:empty,
+#jump .jumpUndo {
+  display: none;
+}
+#jump {
+  padding: 3px;
+  background: #e6e1d1;
+  border: 1px solid #dbd3bc;
+  border-radius: 12px;
+}
+#jump button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  min-height: 36px;
+}
+#jump button:hover,
+#jump button:focus-visible {
+  background: var(--paper);
+}
+#jump svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#nav button {
+  background: #fffcf5;
+}
+#nav button:first-child:not(:disabled) {
+  border-color: #829e89;
+}
+button,
+select,
+input {
+  touch-action: manipulation;
+}
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid #1688b2;
+  outline-offset: 2px;
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+section {
+  box-shadow: 0 2px 3px #55320e06;
+}
+section,
+dialog,
+.brand,
+button,
+table {
+  min-width: 0;
+}
+dialog {
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+dialog form button {
+  margin-left: 5px;
+}
+dialog h2 {
+  line-height: 1.2;
+}
+dialog,
+.turnTitle h2,
+.marketFilters button,
+.standings,
+.raceNotes {
+  overflow-wrap: anywhere;
+}
+.turnTitle .dicePair {
+  display: none;
+}
+@media (max-width: 729px), (max-height: 520px) {
+  .turnTitle .dicePair {
+    display: flex;
+    flex: none;
+    margin-left: auto;
+    gap: 4px;
+    filter: drop-shadow(0 1px 1px #103f3436);
+  }
+  .moving .turnTitle .dicePair {
+    visibility: hidden;
+  }
+  .turnTitle .horseDie {
+    width: 36px;
+  }
+  .turnTitle .moveDie {
+    width: 28px;
+    border: none;
+    border-radius: 4px;
+  }
+}
+@media (max-width: 365px) {
+  .turnPanel .turnTitle {
+    gap: 5px;
+  }
+  .turnPanel .turnTitle .label {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .turnPanel .turnTitle button {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+  .turnTitle .horseDie {
+    width: 30px;
+  }
+  .turnTitle .moveDie {
+    width: 24px;
+  }
+}
+
+dialog button {
+  overflow-wrap: anywhere;
+}
+dialog th,
+dialog td {
+  overflow-wrap: anywhere;
+}
+dialog:has(#o1) table {
+  table-layout: fixed;
+}
+dialog:has(#o1) th:first-child {
+  width: 22%;
+}
+dialog:has(#o1) th:last-child {
+  width: 27%;
+}
+dialog:has(#o1) select {
+  width: 96%;
+}
+
+/* Race setup */
+.setupLayout {
+  display: grid;
+  grid-template-columns: minmax(316px, 30%) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.setupSide,
+.setupMarket {
+  min-width: 0;
+}
+.setupHands {
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  border: 0;
+}
+.setupHands:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: repeating-linear-gradient(
+    120deg,
+    #ffcb65 0 18px,
+    #e6a135 18px 22px
+  );
+}
+.setupHands .label {
+  color: #ffd27c;
+}
+.setupHands h2,
+.setupMarket h2,
+.marketHead h2,
+.standings h2 {
+  font:
+    italic 700 29px/1.1 Georgia,
+    serif;
+  letter-spacing: -0.7px;
+}
+.setupHands h2 {
+  margin-bottom: 16px;
+}
+.setupHands input {
+  background: white;
+  color: #113e33;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+.setupHands p,
+.setupMarket p {
+  font-size: 14px;
+  margin: 9px 0 14px;
+}
+.setupHands small {
+  display: block;
+  line-height: 1.45;
+  color: #d4e5da;
+  font-weight: 500;
+  margin-top: 8px;
+}
+.handCount,
+.setupNames,
+.setPresets {
+  display: grid;
+  gap: 6px;
+}
+.handCount {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.handCount button {
+  padding: 6px;
+  min-height: 44px;
+}
+.setupHand {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) minmax(107px, 39%);
+  align-items: center;
+  gap: 7px;
+}
+.setupHand .seatNumber {
+  min-width: 0;
+  width: 100%;
+  outline: 1px solid #fffcf45c;
+}
+.setupHand button {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 5px;
+  line-height: 1.2;
+  min-height: 46px;
+  font-size: 14px;
+}
+.setupHand img.deal {
+  width: auto;
+  height: 39px;
+}
+.seedRow,
+.startLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.seedRow {
+  margin-top: 16px;
+  border-top: 1px solid #ffffff36;
+  padding-top: 14px;
+  font-size: 14px;
+}
+.seedRow input {
+  width: 52%;
+}
+.startLine {
+  margin-top: 18px;
+  font-size: 13px;
+}
+.startLine button {
+  white-space: nowrap;
+  min-height: 46px;
+}
+.setupMarket {
+  padding: 18px;
+}
+.setPresets {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+.setPresets button {
+  font-size: 14px;
+  padding: 6px 2px;
+  min-height: 42px;
+}
+.shuffle {
+  background: #fce5b3;
+  border-color: #e4c890;
+}
+.setupMarket .cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px 10px;
+}
+.cards > div {
+  min-width: 0;
+}
+.cards button {
+  display: block;
+  line-height: 0;
+}
+.cards select {
+  background: #faf7ed;
+  font-size: 14px;
+  padding: 7px;
+  min-height: 40px;
+}
+.eventSetup {
+  container-type: inline-size;
+}
+@container (max-width:620px) {
+  .eventGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eventPick {
+    font-size: 13px;
+  }
+}
+.eventSetup summary {
+  padding-bottom: 2px;
+}
+.eventSetup h3 {
+  font-size: 17px;
+}
+.eventSetup .row button {
+  padding: 6px 9px;
+  font-size: 14px;
+}
+@media (min-width: 730px) and (max-width: 1140px) {
+  .setPresets {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .setPresets .shuffle {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 730px) and (max-width: 955px) {
+  .setupLayout {
+    grid-template-columns: minmax(283px, 38%) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .setupHands,
+  .setupMarket {
+    padding: 13px;
+  }
+  .setupHands {
+    padding-top: 17px;
+  }
+  .setupMarket .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .setPresets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .setPresets .shuffle {
+    grid-column: auto;
+  }
+  .setupHand button {
+    font-size: 13px;
+  }
+}
+
+/* The active choices precede the sheet. Secondary tools stay beneath it. */
+.raceLayout {
+  grid-template-columns: minmax(0, 1.35fr) minmax(350px, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.courseSide,
+.decisions,
+.trackArea,
+.turnTitle > div,
+.marketShortcuts,
+.turnPanel {
+  min-width: 0;
+}
+.turnPanel,
+.playerPanel {
+  padding: 10px 12px;
+}
+.turnPanel {
+  margin: 0;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: #fff9e9;
+}
+.turnTitle,
+.effectLine,
+.rollTools,
+.manualDice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.turnTitle h2 {
+  font-size: 21px;
+  line-height: 1.15;
+  margin: 3px 0 1px;
+}
+.turnTitle .label {
+  font-size: 10px;
+  letter-spacing: 1.1px;
+}
+.turnTitle button {
+  flex-shrink: 0;
+  max-width: 45%;
+  padding: 8px 14px;
+  min-height: 44px;
+}
+.rollTools {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.rollTools button,
+.marketShortcuts button {
+  font-size: 14px;
+  padding: 6px 10px;
+  min-height: 40px;
+}
+.rollTools .marketShortcuts {
+  margin: 0;
+}
+.turnPanel .marketShortcuts {
+  margin-bottom: 0;
+}
+.turnPanel p {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.turnPanel h3 {
+  margin: 7px 0 0;
+  line-height: 1.2;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.turnPanel details {
+  margin: 2px 0 0;
+}
+.turnPanel summary {
+  padding: 9px 0 2px;
+  font-size: 14px;
+}
+.manualDice {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.manualDice label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.manualDice select {
+  padding: 4px 8px;
+}
+.quickHorse {
+  text-align: left;
+  line-height: 1.15;
+}
+.effectLine {
+  margin-top: 9px;
+  justify-content: flex-start;
+}
+.effectLine .effectCard {
+  flex: 0 0 96px;
+  margin: 0;
+}
+.effectLine h3 {
+  font-size: 16px;
+  flex: 1;
+  margin: 0;
+}
+.playerPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.turnPanel + .playerPanel {
+  border-radius: 0 0 16px 16px;
+  padding-top: 9px;
+}
+.playerPanel .sheetFrame {
+  order: 1;
+  width: 100%;
+  align-self: center;
+}
+.playerPanel .sheetTip {
+  order: 2;
+  margin: 0;
+}
+.playerPanel .sheetTools {
+  order: 3;
+  margin: 0;
+}
+.playerPanel .seatRow {
+  order: 4;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.playerPanel .seatRow button {
+  line-height: 1.25;
+}
+.playerPanel .allActions {
+  order: 5;
+  margin: 0;
+}
+.playerPanel .dealLine {
+  order: 6;
+  margin: 0;
+}
+.playerPanel .moreChoices {
+  margin-top: 0;
+}
+.moreChoices button {
+  font-size: 14px;
+  min-height: 41px;
+  padding: 7px;
+  flex: 1 1 38%;
+}
+.sheetTools button {
+  min-height: 40px;
+}
+.sheetChoices button {
+  min-height: 46px;
+  flex: 1 1 44%;
+  font-size: 15px;
+}
+.choiceDialog .sheetChoices button {
+  flex-basis: 45%;
+  line-height: 1.25;
+}
+.choiceDialog {
+  width: min(560px, 96vw);
+}
+.choiceDialog h2 {
+  margin-top: 0;
+}
+.rollTools .marketShortcuts button {
+  min-height: 40px;
+}
+body[data-phase="act"] .sheetFrame.Auto,
+body[data-phase="roll"] .sheetFrame.Auto {
+  max-width: clamp(340px, calc((100svh - 274px) * 0.857), 550px);
+}
+.secondary .markArtwork {
+  margin-top: 0;
+  max-width: min(420px, 57vh);
+}
+.raceEvents {
+  margin-bottom: 10px;
+}
+.stableCards {
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+}
+.stableCards > div {
+  max-width: 260px;
+}
+.activeStable {
+  padding: 10px;
+}
+.activeStable .stableHead {
+  margin-bottom: 6px;
+}
+.marketFilters button {
+  min-width: 0;
+}
+.marketFilters .seatNumber {
+  flex: none;
+}
+.marketTile .ownerLine,
+.horseLedger td {
+  overflow-wrap: anywhere;
+}
+.marketGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.raceNotes summary,
+.standings summary {
+  overflow-wrap: anywhere;
+}
+.raceNotes th {
+  overflow-wrap: anywhere;
+}
+.log {
+  overflow-wrap: anywhere;
+}
+.scoreWrap td:first-child,
+.scoreWrap th:first-child {
+  text-align: left;
+}
+.scoreWrap td:last-child {
+  font-weight: bold;
+  background: #f8eaca;
+}
+.standings .scoreWrap {
+  margin-top: 14px;
+}
+.standings .tag {
+  vertical-align: middle;
+}
+@media (min-width: 730px) and (max-width: 1020px) {
+  header,
+  main {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+  .raceLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(335px, 1fr);
+    gap: 9px;
+  }
+  .courseSide {
+    display: block;
+  }
+  .trackBar {
+    gap: 6px;
+    padding: 7px 9px;
+  }
+  .trackBar strong {
+    font-size: 18px;
+  }
+  .trackPanel .raceStrip {
+    padding: 7px 6px 0;
+    gap: 3px;
+  }
+  .trackPanel .laneKey {
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.1;
+    font-size: 13px;
+    padding: 4px 0;
+  }
+  .trackPanel .laneKey .tag {
+    min-width: 23px;
+    height: 23px;
+    font-size: 14px;
+  }
+  .raceInfo {
+    padding: 9px 10px;
+    gap: 9px;
+  }
+  .moveCaption {
+    font-size: 13px;
+  }
+  .horseDie {
+    width: 48px;
+  }
+  .moveDie {
+    width: 37px;
+  }
+  .turnPanel,
+  .playerPanel {
+    padding: 9px;
+  }
+  .marketGrid {
+    gap: 8px;
+  }
+  .marketTile {
+    padding: 6px;
+  }
+  .stableCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .marketShortcuts button,
+  .rollTools button {
+    font-size: 13px;
+    padding: 5px 7px;
+  }
+  .quickHorse {
+    flex: 1;
+  }
+}
+@media (min-width: 730px) and (max-width: 960px) {
+  #jump button {
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+  #jump svg {
+    display: none;
+  }
+  header {
+    gap: 5px;
+  }
+  .brand img {
+    width: 45px;
+  }
+  .brand h1 {
+    font-size: 27px;
+  }
+  .brand .label {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+  #nav button {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+/* Keep shortcuts accessible when the market is below the fold. */
+@media (min-width: 730px) and (min-height: 650px) {
+  body:not([data-phase="setup"]) header {
+    position: sticky;
+    top: 0;
+    background: #f2edde;
+    z-index: 20;
+  }
+  html:has(body:not([data-phase="setup"])) {
+    scroll-padding-top: 72px;
+  }
+}
+/* Handheld layout. Leave space for the bottom shortcuts and device inset. */
+@media (max-width: 729px) {
+  body {
+    padding-bottom: var(--dock);
+  }
+  html {
+    scroll-padding-bottom: var(--dock);
+  }
+  body:not([data-phase="setup"]) #nav button:first-child {
+    display: none;
+  }
+  header,
+  main {
+    padding: 7px;
+  }
+  main {
+    padding-top: 2px;
+  }
+  header {
+    gap: 4px;
+  }
+  .brand {
+    gap: 4px;
+  }
+  .brand img {
+    width: 40px;
+  }
+  .brand h1 {
+    font-size: 25px;
+    letter-spacing: -1.6px;
+  }
+  .brand .label {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+  }
+  body:not([data-phase="setup"]) .brand .label span {
+    display: none;
+  }
+  #nav {
+    gap: 4px;
+  }
+  #nav button {
+    font-size: 13px;
+    padding: 6px 8px;
+    min-height: 40px;
+  }
+  #jump,
+  .startLine {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    margin: 0;
+    background: #103f34;
+    color: #fffaf0;
+    border: 0;
+    border-top: 1px solid #769481;
+    border-radius: 0;
+    box-shadow: 0 -4px 14px #00271e1f;
+  }
+  #jump {
+    padding: 3px 4px calc(3px + env(safe-area-inset-bottom, 0px));
+    gap: 2px;
+  }
+  #jump button,
+  #jump .jumpUndo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: 1;
+    padding: 3px 0;
+    font-weight: 650;
+    font-size: 12px;
+    min-height: 51px;
+    line-height: 1.15;
+    color: inherit;
+  }
+  #jump button:hover,
+  #jump button:focus-visible {
+    background: #23594d;
+    color: white;
+  }
+  #jump svg {
+    width: 21px;
+    height: 21px;
+    color: #ffdf91;
+  }
+  #jump button:nth-child(2) {
+    color: #163d34;
+    background: #ffca66;
+  }
+  #jump button:nth-child(2) svg {
+    color: #163d34;
+  }
+  .startLine {
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .startLine button {
+    padding: 8px 18px;
+  }
+  .setupLayout {
+    display: block;
+  }
+  .setupHands,
+  .setupMarket {
+    padding: 14px;
+  }
+  .setupHands {
+    padding-top: 17px;
+  }
+  .setupHands h2,
+  .setupMarket h2 {
+    font-size: 25px;
+  }
+  .setupHands small {
+    font-size: 13px;
+  }
+  .handCount button {
+    font-size: 15px;
+  }
+  .setupHand button {
+    font-size: 13px;
+  }
+  .setPresets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .setupMarket .cards,
+  .marketGrid,
+  .stableCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .setupMarket .cards select {
+    margin-top: 5px;
+  }
+  .turnPanel,
+  .playerPanel {
+    padding: 9px;
+  }
+  .trackPanel {
+    margin-bottom: 8px;
+  }
+  .raceEvents {
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+  .raceEvents .eventTile {
+    flex-direction: row;
+    text-align: left;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .raceEvents .eventFace {
+    width: 30%;
+    max-width: 70px;
+  }
+  .raceEvents .eventTile small {
+    font-size: 11px;
+  }
+  .turnTitle h2 {
+    font-size: 19px;
+  }
+  .marketShortcuts button,
+  .rollTools button {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+  .marketShortcuts .quickHorse {
+    flex: 1;
+  }
+  .turnPanel .marketShortcuts {
+    gap: 5px;
+  }
+  .rollTools {
+    gap: 5px;
+  }
+  .seatRow button {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .sheetTools button {
+    min-height: 42px;
+  }
+  .marketFilters button {
+    overflow-wrap: anywhere;
+  }
+  .horseLedger {
+    table-layout: fixed;
+  }
+  .horseLedger th:first-child {
+    width: 35%;
+  }
+  .horseDialog .horseNav {
+    margin-bottom: 8px;
+  }
+  .horseDialog .horseNav button {
+    flex-shrink: 0;
+  }
+  .horseNav > div {
+    min-width: 0;
+  }
+  .horseDialog form {
+    float: none;
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    height: 0;
+    margin: 0;
+  }
+  .horseDialog form button {
+    flex: none;
+    min-height: 39px;
+    margin: 0;
+    background: #fffcf4;
+  }
+  .horseDialog .horseNav {
+    padding-right: 57px;
+    min-height: 40px;
+  }
+  .horseDialog .horseNav h2 {
+    font-size: 16px;
+  }
+  .horseDialog::backdrop {
+    background: #052a21bf;
+  }
+  .turnPanel .ruleNote {
+    line-height: 1.35;
+  }
+  .moreChoices button {
+    font-size: 13px;
+  }
+  .playerPanel .secondary .markRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dealLine small {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .manualDice {
+    gap: 6px;
+  }
+  .manualDice select {
+    padding: 2px 6px;
+  }
+  .turnPanel .manualDice button {
+    padding: 5px;
+  }
+}
+@media (min-width: 545px) and (max-width: 729px) {
+  .setupMarket .cards,
+  .marketGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .setPresets {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .shuffle {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 390px) {
+  body:not([data-phase="setup"]) .brand img {
+    display: none;
+  }
+  #nav button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .brand h1 {
+    font-size: 23px;
+  }
+  .sheetTools button {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .sheetTools {
+    gap: 3px;
+  }
+  .sheetChoices button {
+    font-size: 14px;
+    padding: 7px;
+  }
+  .marketShortcuts button {
+    padding: 4px 6px;
+  }
+  .quickHorse .tag {
+    min-width: 24px;
+    height: 24px;
+  }
+  .setupHand {
+    grid-template-columns: 19px minmax(0, 1fr) 102px;
+    gap: 5px;
+  }
+  .setupHand button {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .setupHands,
+  .setupMarket {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .eventSetup .row button {
+    padding: 5px 7px;
+    font-size: 13px;
+  }
+  .eventSetup h3 {
+    font-size: 15px;
+  }
+  .choiceDialog .sheetChoices button {
+    flex-basis: 100%;
+  }
+  .marketFilters button {
+    padding-inline: 3px;
+  }
+  .raceEvents .eventTile {
+    font-size: 12px;
+  }
+  .sheetTip {
+    font-size: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .standings .scoreWrap table,
+  .standings .scoreWrap tbody {
+    display: block;
+  }
+  .scoreWrap tr:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .scoreWrap tr:not(:first-child) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    gap: 3px;
+    padding: 8px;
+    background: #f3ecdb;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+  .scoreWrap td {
+    padding: 3px 0;
+    font-size: 14px;
+    border: 0;
+  }
+  .scoreWrap td:first-child {
+    grid-column: 1/5;
+    font-weight: bold;
+  }
+  .scoreWrap td:last-child {
+    grid-row: 1;
+    grid-column: 5;
+    font-size: 16px;
+    text-align: right;
+    background: none;
+  }
+  .scoreWrap td:last-child:before {
+    content: "$";
+  }
+  .scoreWrap td[data-part]:before {
+    content: attr(data-part);
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: bold;
+    font-size: 10px;
+    color: #567062;
+  }
+  .standings h2 {
+    font-size: 23px;
+  }
+  .standings td,
+  .standings th {
+    overflow-wrap: anywhere;
+  }
+  .standings summary {
+    font-size: 14px;
+  }
+  .raceNotes table {
+    table-layout: fixed;
+  }
+}
+.zoomBar {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 8px;
+  min-height: 44px;
+}
+.zoomBar h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.zoomBar button {
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 6px 10px;
+}
+.sheetDialog .zoomBar {
+  clear: both;
+}
+.sheetDialog .largePaper {
+  overscroll-behavior: contain;
+}
+.sheetDialog.fitSheet .largePaper .sheetFrame {
+  min-width: 0;
+}
+.sheetDialog.fitSheet .largePaper {
+  width: min(100%, 108dvh, 950px);
+  margin: auto;
+}
+.sheetDialog.fitSheet .zoomBar small {
+  display: none;
+}
+.trackDialog.fitBoard .panTrack .surface {
+  min-width: 0;
+}
+.trackDialog.fitBoard .panTrack {
+  max-height: none;
+  width: min(100%, calc((94dvh - 166px) * 1.658));
+  margin: auto;
+}
+.trackDialog .zoomBar h2 {
+  line-height: 1.1;
+}
+@media (min-width: 926px) and (min-height: 581px) {
+  .trackDialog .zoomBar button {
+    display: none;
+  }
+  .trackDialog .panTrack {
+    max-height: none;
+    width: min(100%, calc((94dvh - 160px) * 1.658));
+    margin: auto;
+  }
+}
+@media (max-height: 480px) {
+  .trackDialog.fitBoard .panTrack {
+    width: min(100%, calc((94dvh - 82px) * 1.658));
+  }
+  .trackDialog .zoomBar {
+    margin: 0 0 5px;
+  }
+  .trackDialog .panTrack {
+    max-height: calc(94dvh - 80px);
+  }
+  .sheetDialog .largePaper {
+    max-height: 70dvh;
+  }
+  .horseDialog {
+    max-height: 96dvh;
+  }
+  .horseDialog > .cardFace {
+    max-width: 345px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 390px) {
+  .trackDialog .zoomBar h2 {
+    font-size: 16px;
+  }
+  .trackDialog .zoomBar {
+    gap: 3px;
+  }
+  .trackDialog .zoomBar button {
+    font-size: 13px;
+    padding: 4px;
+  }
+}
+@media (pointer: coarse) {
+  input,
+  select,
+  .trackBar select,
+  .cards select,
+  .manualDice select {
+    font-size: 16px;
+  }
+}

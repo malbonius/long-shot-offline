@@ -124,7 +124,7 @@ function results() {
           ["1st", "2nd", "3rd"][top.rank] +
           ").";
   return (
-    "<section><div class=label>Final standings</div><h2>" +
+    '<section class="standings"><div class=label>Final standings</div><h2>' +
     map(
       rows.filter((z) => z.total == top.total && z.rank == top.rank),
       (z) => esc(z.y.name) + " ",
@@ -139,7 +139,14 @@ function results() {
       (z) =>
         "<tr><td>" +
         esc(z.y.name) +
-        map(z.parts, (v) => "<td>" + v) +
+        map(
+          z.parts,
+          (v, idx) =>
+            '<td data-part="' +
+            ["Purse", "Bets", "Sets", "Cash", "Cards"][idx] +
+            '">' +
+            v,
+        ) +
         "<td><b>" +
         z.total +
         "</b></tr>",

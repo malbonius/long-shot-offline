@@ -76,6 +76,7 @@ const Sheet = (() => {
         map(list, action) +
         "</div>",
     );
+    modal.scrollTop = 0;
   }
 
   // Positions in half-resolution scan coordinates. Scaling the same canvas
@@ -248,6 +249,17 @@ const Sheet = (() => {
       "</small></div>"
     );
   }
+  function showActions() {
+    const { fields } = targets(view);
+    const options = [...view.choices];
+    if (view.title !== "Use a wild to act" && fields.has("wild"))
+      options.push(...fields.get("wild"));
+    if (view.canCancel)
+      options.push({ label: "Cancel action", command: { type: "cancel" } });
+    pick(view.title, options, true);
+    modal.className = "choiceDialog";
+    modal.scrollTop = 0;
+  }
   function openSheet(y) {
     const active = y === p && s.phase === "act";
     show(
@@ -261,7 +273,17 @@ const Sheet = (() => {
         !["mark", "B4", "erase"].includes(s.q[0]?.[0])
           ? "Tap a highlighted space."
           : "View only.") +
-        ' Scroll across to see the full sheet.</p><div class="largePaper">' +
+        '</p><div class="zoomBar">' +
+        btn("Fit sheet", () => {
+          const fit = modal.classList.toggle("fitSheet");
+          modal.querySelector(".zoomBar button").textContent = fit
+            ? "Zoom in"
+            : "Fit sheet";
+          const paper = modal.querySelector(".largePaper");
+          paper.scrollLeft = 0;
+          paper.scrollTop = 0;
+        }) +
+        '<small>Swipe to move around the enlarged sheet.</small></div><div class="largePaper">' +
         paper(y, active ? targets(view).fields : new Map(), "Full") +
         "</div>" +
         detail(y) +
@@ -370,5 +392,5 @@ const Sheet = (() => {
         "</div></details>";
     return html + detail(current) + "</section>";
   }
-  return { panel, targets };
+  return { panel, targets, showActions };
 })();
