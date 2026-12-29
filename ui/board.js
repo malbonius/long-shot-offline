@@ -1,5 +1,6 @@
 "use strict";
 function picture(j) {
+  if ((setup ? market[j - 1] : s.m[j]) === "R") return BarnCard.render(j);
   return (
     '<img alt="Horse ' +
     j +

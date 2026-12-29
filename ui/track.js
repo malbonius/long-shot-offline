@@ -146,6 +146,12 @@ const Track = (() => {
     paint(modal, s);
   }
   function dice(state) {
+    if (state.phase === "roll" && state.nextHorse)
+      return (
+        '<div class="dicePair"><img class="horseDie" src="' +
+        raceArt["d8-1"] +
+        '" alt="Horse die fixed at 1"><img hidden style="display:none" alt=""></div>'
+      );
     if (!state.die) return "";
     return (
       '<div class="dicePair"><img class="horseDie" src="' +
@@ -175,13 +181,19 @@ const Track = (() => {
       '<div class="raceInfo">' +
       dice(state) +
       '<div><div class="label">' +
-      (state.die
-        ? state.phase === "roll"
-          ? "Last roll"
-          : "Dice roll"
-        : "Ready to race") +
+      (state.phase === "roll" && state.nextHorse
+        ? "Numbers Game · horse fixed"
+        : state.die
+          ? state.phase === "roll"
+            ? "Last roll"
+            : "Dice roll"
+          : "Ready to race") +
       '</div><div class="moveCaption" aria-live="polite">' +
-      esc(state.summary || "Tap a horse to see its card.") +
+      esc(
+        state.phase === "roll" && state.nextHorse
+          ? "Only the movement die will roll."
+          : state.summary || "Tap a horse to see its card.",
+      ) +
       "</div></div></div></section>"
     );
   }
@@ -229,7 +241,10 @@ const Track = (() => {
     panel.querySelector(".moveCaption").textContent = caption;
     if (pair) {
       pair.style.transform = "";
-      pair.children[0].src = raceArt["d8-" + after.die];
+      pair.children[0].src =
+        raceArt[
+          "d8-" + ((after.phase === "roll" && after.nextHorse) || after.die)
+        ];
       pair.children[1].src = raceArt["d6-" + after.v];
     }
     paint(panel, after);
@@ -320,25 +335,32 @@ const Track = (() => {
       let time = Math.max(0, (now - start) / factor);
       if (index === -1) {
         if (time < 410) {
-          label.textContent = "Rolling…";
+          label.textContent = after.fixedHorse
+            ? "Horse #1 fixed · rolling movement…"
+            : "Rolling…";
           const v = Math.floor(time / 65);
           if (v !== face) {
             face = v;
-            pair.children[0].src =
-              raceArt["d8-" + (((v * 3 + after.die) % 8) + 1)];
+            if (!after.fixedHorse)
+              pair.children[0].src =
+                raceArt["d8-" + (((v * 3 + after.die) % 8) + 1)];
             pair.children[1].src = raceArt["d6-" + (((v + after.v) % 3) + 1)];
           }
-          pair.style.transform =
-            "translateY(" +
-            -6 * Math.sin((Math.PI * time) / 410) +
-            "px) rotate(" +
-            12 * Math.sin(time / 28) +
-            "deg)";
+          if (!after.fixedHorse)
+            pair.style.transform =
+              "translateY(" +
+              -6 * Math.sin((Math.PI * time) / 410) +
+              "px) rotate(" +
+              12 * Math.sin(time / 28) +
+              "deg)";
           frame = requestAnimationFrame(tick);
           return;
         }
         pair.style.transform = "";
-        pair.children[0].src = raceArt["d8-" + after.die];
+        pair.children[0].src =
+          raceArt[
+            "d8-" + ((after.phase === "roll" && after.nextHorse) || after.die)
+          ];
         pair.children[1].src = raceArt["d6-" + after.v];
         start = now;
         time = 0;

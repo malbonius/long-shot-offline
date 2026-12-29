@@ -50,13 +50,24 @@ function controls() {
     " · $" +
     p.cash +
     "</h2>";
+  if (s.nextHorse)
+    t +=
+      '<p class="ruleNote">Numbers Game · Horse die fixed at #1 ' +
+      (s.phase === "roll" ? "this" : "next") +
+      " round.</p>";
   if (s.phase == "roll")
     return (
       t +
-      btn("Roll dice", () => step({ type: "roll" }), "gold") +
+      btn(
+        s.nextHorse ? "Roll movement die" : "Roll dice",
+        () => step({ type: "roll" }),
+        "gold",
+      ) +
       (s.round === 1 ? " " + btn("Practice setup", practice) : "") +
-      "<details><summary>Set dice manually</summary><div class=row>Horse <select id=horse>" +
-      opts(N, 1) +
+      "<details><summary>Set dice manually</summary><div class=row>Horse <select id=horse" +
+      (s.nextHorse ? " disabled" : "") +
+      ">" +
+      opts(s.nextHorse ? [1] : N, 1) +
       "</select> Move <select id=dist>" +
       opts([1, 2, 3], 2) +
       "</select>" +
@@ -101,6 +112,16 @@ function controls() {
   if (a === "bonus" && s.q.filter((v) => v[0] === "bonus").length > 1)
     t +=
       '<p class="ruleNote">Two bonuses remaining. Resolve the first before choosing the second.</p>';
+  if (!a || a === "R2" || a === "buy" || a === "bonus") {
+    const ctx = LongShot.context(s);
+    if (ctx.toll())
+      t +=
+        '<p class="ruleNote">Tollbooth Tina · Buying a second horse costs an extra $2 payable to ' +
+        esc(owner(5).name) +
+        ".</p>";
+  }
+  if (a && /^R[1-8]$/.test(a))
+    t += btn(picture(+a[1]), () => inspect(+a[1]), "effectCard");
   if (a && art[a] && (a !== "B4" || s.q[0][1] !== 4))
     t += btn(
       '<img src="' + art[a] + '" alt="View ability ' + a + '">',
