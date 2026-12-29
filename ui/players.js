@@ -155,6 +155,7 @@ function results() {
     s.finish.map(tag).join(" ") +
     "</p>" +
     map(rows, payTable) +
+    (s.solo ? SoloUI.summary() : "") +
     "<hr>" +
     btn(
       "Replay same deal & seed",

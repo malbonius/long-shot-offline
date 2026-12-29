@@ -1,7 +1,7 @@
 "use strict";
 // One context per decision. Nothing here is shared between concurrent races.
 LongShot.context = function (s, onMovement) {
-  const i = (s.round - 1 + s.t) % s.players.length,
+  const i = s.solo ? s.t % 2 : (s.round - 1 + s.t) % s.players.length,
     p = s.players[i],
     n = s.num;
   function ev(z) {
@@ -14,7 +14,7 @@ LongShot.context = function (s, onMovement) {
     return id(k) == "T2" ? 4 : 12 - 2 * Math.ceil(k / 2);
   }
   function has(a) {
-    return id(+a[1]) == a && s.own[a[1]] == i;
+    return !(s.solo && i === 1) && id(+a[1]) == a && s.own[a[1]] == i;
   }
   function owner(k) {
     return s.players[s.own[k]];

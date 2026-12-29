@@ -42,9 +42,11 @@ function controls() {
     s.round +
     (s.finish.length == 3 ? " · Final round" : "") +
     " · " +
-    (s.phase == "roll"
-      ? "First player"
-      : "Action " + (s.t + 1) + " of " + s.players.length) +
+    (s.solo
+      ? "Solo · Your turn"
+      : s.phase == "roll"
+        ? "First player"
+        : "Action " + (s.t + 1) + " of " + s.players.length) +
     "</div><h2>" +
     esc(p.name) +
     " · $" +
@@ -77,10 +79,24 @@ function controls() {
       "</select></label><label>Move <select id=dist>" +
       opts([1, 2, 3], 2) +
       "</select></label>" +
+      (s.solo
+        ? '<label>Roland’s extra die, if needed <select id="soloDie">' +
+          opts([0, ...N], 0, (v) => v || "Auto") +
+          "</select></label>"
+        : "") +
       btn("Apply", () =>
-        step({ type: "roll", horse: +horse.value, distance: +dist.value }),
+        step({
+          type: "roll",
+          horse: +horse.value,
+          distance: +dist.value,
+          extra: s.solo
+            ? +document.getElementById("soloDie").value || undefined
+            : undefined,
+        }),
       ) +
-      "</div></details></section>"
+      "</div></details>" +
+      (s.solo ? SoloUI.summary() : "") +
+      "</section>"
     );
 
   const { title } = view,

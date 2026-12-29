@@ -23,6 +23,7 @@ function loadGame() {
       hist = data.h;
       setup = false;
       render();
+      if (s.solo || solo) sync();
       if (s.phase === "score") scrollTo(0, 0);
       else Layout.follow("turn");
     } catch {

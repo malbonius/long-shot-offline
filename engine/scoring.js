@@ -1,13 +1,15 @@
 "use strict";
 LongShot.scores = function ({ s, owner, id, ev, live }) {
+  // Only cards owned by a human supply abilities, including table-wide effects.
+  const source = (j) => (s.solo && s.own[j] === 1 ? undefined : owner(j));
   function score(y) {
     let owns = (j) => owner(j) == y,
-      hasCard = (a) => owns(+a[1]) && id(+a[1]) == a,
+      hasCard = (a) => source(+a[1]) === y && id(+a[1]) == a,
       own = N.filter(owns),
       sets = y.j.filter((j) => y.h.includes(j)).length,
       rank = s.finish.findIndex(owns),
       cards = [],
-      boosted = s.finish.includes(8) && owner(8) && id(8) === "T8",
+      boosted = s.finish.includes(8) && source(8) && id(8) === "T8",
       purse = sum(
         s.finish.map((j, z) =>
           owns(j) ? [35, 25, 15][z] + (boosted ? 10 : 0) : 0,
@@ -50,7 +52,7 @@ LongShot.scores = function ({ s, owner, id, ev, live }) {
         sets,
         live,
         id,
-        owner,
+        owner: source,
       });
     let parts = [
       purse,

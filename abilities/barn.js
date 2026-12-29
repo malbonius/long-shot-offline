@@ -4,7 +4,11 @@ LongShot.barn = function (ctx) {
   const { s, i, p, owner, id, q } = ctx;
   const count = () => N.filter((j) => s.own[j] === i).length;
   function toll() {
-    return id(5) === "R5" && owner(5) && owner(5) !== p && count() === 1
+    return !(s.solo && s.own[5] === 1) &&
+      id(5) === "R5" &&
+      owner(5) &&
+      owner(5) !== p &&
+      count() === 1
       ? 2
       : 0;
   }

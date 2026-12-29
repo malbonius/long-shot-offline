@@ -3,11 +3,13 @@ let active = [],
   mud = 5,
   luck = [1, 2, 3, 4];
 function sync() {
+  solo = !!s.solo;
   active = [...s.events];
   mud = s.mud;
   luck = [...s.luck];
   market = s.m.slice(1);
   names = [0, 1, 2, 3].map((j) => s.players[j]?.name || "Player " + (j + 1));
+  if (solo) names[1] = "Player 2";
   count = s.players.length;
   deals = s.players.map((y) => y.d).concat([0, 0]);
   seed = s.seed;
@@ -69,13 +71,16 @@ function renderSetup() {
       (j + 1) +
       '">' +
       (j + 1) +
-      '</span><input maxlength="16" aria-label="Player ' +
-      (j + 1) +
-      '" value="' +
-      esc(names[j]) +
-      '" oninput="names[' +
-      j +
-      ']=this.value">' +
+      "</span>" +
+      (solo && j === 1
+        ? '<strong class="soloName">Roland Wright</strong>'
+        : '<input maxlength="16" aria-label="Player ' +
+          (j + 1) +
+          '" value="' +
+          esc(names[j]) +
+          '" oninput="names[' +
+          j +
+          ']=this.value">') +
       btn(
         deals[j] ? dealImage(deals[j]) + "Card " + deals[j] : "Random deal",
         () => selectDeal(j),
@@ -83,14 +88,15 @@ function renderSetup() {
       ) +
       "</div>",
   );
-  const handCount = map([2, 3, 4], (j) =>
+  const handCount = map([1, 2, 3, 4], (j) =>
     btn(
-      j + " hands",
+      j === 1 ? "Solo" : j + " hands",
       () => {
-        count = j;
+        solo = j === 1;
+        count = solo ? 2 : j;
         render();
       },
-      j === count ? "gold" : "",
+      (solo ? j === 1 : j === count) ? "gold" : "",
     ),
   );
   const presets = map(
@@ -124,15 +130,23 @@ function renderSetup() {
   const status =
     active.length === 1
       ? "Pick one more event"
-      : count + " hands · " + (active.length ? "2 events" : "No events");
+      : (solo ? "Solo" : count + " hands") +
+        " · " +
+        (active.length ? "2 events" : "No events");
   root.innerHTML =
     '<div class="setupLayout"><div class="setupSide">' +
     '<section class="dark setupHands"><div class="label">Golden Fields</div><h2>Set up a race</h2><div class="handCount">' +
     handCount +
-    "</div><p>You control every hand. Player 1 rolls first.</p>" +
+    "</div>" +
+    (solo
+      ? "<p>You go first each round. Roland starts with $20 and his two bets. He follows his sheet automatically.</p>"
+      : "<p>You control every hand. Player 1 rolls first.</p>") +
     '<div class="setupNames">' +
     players +
     "</div>" +
+    (solo
+      ? btn("View Roland’s sheet", () => SoloUI.open(true), "previewSolo")
+      : "") +
     '<label class="seedRow">Dice seed <input type="number" min="1" value="' +
     seed +
     '" onchange="seed=+this.value"></label>' +

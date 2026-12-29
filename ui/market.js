@@ -382,6 +382,9 @@ const Market = (() => {
         '<div class="liveMoves">Secondary movement · ' +
         (s.marks[j].map((h) => "#" + h).join(", ") || "None") +
         "</div>" +
+        (s.solo && s.own[j] === 1
+          ? '<p class="ruleNote">Roland owns this horse. Its ability is inactive.</p>'
+          : "") +
         (canPlay ? actions(j) : "") +
         holdings(j);
     }

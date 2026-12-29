@@ -54,8 +54,10 @@ LongShot.rounds = function ({ s, log, move, moveGroup, applyRaceEvents }) {
     turn();
   }
   function end() {
-    if (++s.t < s.players.length) turn();
-    else if (s.finish.length === 3) {
+    if (++s.t < s.players.length) {
+      if (s.solo) s.phase = "roland";
+      else turn();
+    } else if (s.finish.length === 3) {
       delete s.nextHorse;
       s.phase = "score";
     } else {

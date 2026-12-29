@@ -80,7 +80,7 @@ LongShot.storage = (() => {
     if (
       !integer(z.round, 1) ||
       !Number.isFinite(z.seed) ||
-      !["roll", "act", "score"].includes(z.phase) ||
+      !["roll", "act", "score", "roland"].includes(z.phase) ||
       !integer(z.t, 0, size - 1 + (z.phase === "score" ? 1 : 0))
     )
       return false;
@@ -115,11 +115,13 @@ LongShot.storage = (() => {
         !list(z.practice.pos, 0, 15, 9))
     )
       return false;
+    if (!LongShot.solo.valid(z)) return false;
     if (z.pending) {
       const { before, logLength } = z.pending;
       if (
         !before ||
         before.pending ||
+        before.solo !== z.solo ||
         before.phase !== "act" ||
         before.round !== z.round ||
         before.t !== z.t ||

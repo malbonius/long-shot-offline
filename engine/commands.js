@@ -28,7 +28,15 @@ LongShot.transition = function (previous, command, onMovement) {
   const s = JSON.parse(JSON.stringify(previous));
   const ctx = LongShot.context(s, onMovement);
   const { type } = command;
-  if (type === "roll" && s.phase === "roll") {
+  if (type === "roland" && s.solo && s.phase === "roland") {
+    if (
+      command.extra !== undefined &&
+      (!LongShot.solo.needsRoll(s.die, s.v) || !N.includes(command.extra))
+    )
+      throw Error("Invalid extra horse die");
+    LongShot.solo.resolve(ctx, command.extra ?? s.soloExtra);
+    delete s.soloExtra;
+  } else if (type === "roll" && s.phase === "roll") {
     const { horse, distance } = command;
     if (
       (horse !== undefined || distance !== undefined) &&
@@ -38,6 +46,11 @@ LongShot.transition = function (previous, command, onMovement) {
     if (s.nextHorse && horse !== undefined && horse !== s.nextHorse)
       throw Error("Numbers Game fixes the horse die at #1");
     ctx.roll(horse, distance);
+    if (command.extra !== undefined) {
+      if (!s.solo || !N.includes(command.extra))
+        throw Error("Invalid extra horse die");
+      if (LongShot.solo.needsRoll(s.die, s.v)) s.soloExtra = command.extra;
+    }
   } else if (type === "practice" && s.phase === "roll" && s.round === 1) {
     const { own, pos } = command;
     if (

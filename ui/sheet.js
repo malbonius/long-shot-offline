@@ -286,6 +286,7 @@ const Sheet = (() => {
     modal.scrollTop = 0;
   }
   function openSheet(y) {
+    if (s.solo && y === s.players[1]) return SoloUI.open();
     const active = y === p && s.phase === "act";
     show(
       "<h2>" +
@@ -351,7 +352,7 @@ const Sheet = (() => {
   }
   function panel(changedFrom = null) {
     const scoring = s.phase === "score",
-      current = scoring ? view.standings[0].y : p;
+      current = scoring && !s.solo ? view.standings[0].y : p;
     const { fields, other } = targets(view);
     const sharedTurn = s.phase === "act" && ev(3) && s.q[0]?.[0] === "bonus";
     const layout = scoring && mode === "Auto" ? "Full" : mode;

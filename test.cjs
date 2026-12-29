@@ -172,6 +172,16 @@ require("./tests/events.cjs")({
 });
 const pairs = [];
 for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) pairs.push([a, b]);
+require("./tests/solo.cjs")({
+  assert,
+  LS,
+  start,
+  cache,
+  fs,
+  base: __dirname,
+  pairs,
+  markets,
+});
 const covered = new Set();
 let rand = 991,
   nextInt = (m) =>

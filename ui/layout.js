@@ -90,7 +90,7 @@ const Layout = (() => {
     if (narrow.matches) {
       // A new roller needs the course and the roll control. A decision needs
       // the active sheet. Leave space above the fixed phone shortcuts.
-      if (which === "track" || s.phase === "roll") {
+      if (which === "track" || (s.phase === "roll" && !s.solo)) {
         const roll = decisions.querySelector(".rollNow");
         if (
           which !== "track" &&

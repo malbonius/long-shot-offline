@@ -250,8 +250,8 @@ function eventSetup() {
         map(
           idx(names.slice(0, count)),
           (j) =>
-            "<label>P" +
-            (j + 1) +
+            "<label>" +
+            (solo && j === 1 ? "Roland" : "P" + (j + 1)) +
             ' lucky number <select onchange="luck[' +
             j +
             ']=+this.value">' +

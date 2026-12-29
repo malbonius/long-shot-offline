@@ -9,6 +9,7 @@ let s,
   callbacks = [],
   setup = true,
   count = 2,
+  solo = false,
   market = N.map(() => "A"),
   seed = Math.floor(Math.random() * 999999),
   deals = [0, 0, 0, 0],
@@ -22,6 +23,7 @@ function begin(practiceState) {
       deals,
       market,
       count,
+      solo,
       names,
       mud,
       luck,
@@ -59,7 +61,15 @@ function step(command) {
   }
   present(previous, command, moves);
 }
+// One undo step reverts the human decision and Roland’s automatic response.
+function resolveOpponent(moves) {
+  if (s?.phase !== "roland") return;
+  s = LongShot.transition(s, { type: "roland" }, (event) =>
+    moves?.push({ ...event, event: "Roland" }),
+  );
+}
 function present(previous, command, moves) {
+  resolveOpponent(moves);
   const continuing =
     previous.phase === "act" &&
     s.phase === "act" &&
@@ -91,6 +101,7 @@ try {
     const session = LongShot.storage.decode(localStorage.LSoffline);
     s = session.s;
     hist = session.h;
+    if (s.solo) sync();
     setup = false;
   }
 } catch {
@@ -105,6 +116,7 @@ function undo() {
 function render(changedFrom = null) {
   TurnReview.cancel();
   Track.stop(false);
+  if (!setup) resolveOpponent();
   callbacks = [];
   nav.innerHTML =
     (setup
@@ -147,18 +159,18 @@ function render(changedFrom = null) {
     "</div></div>" +
     Market.panel() +
     '<section class="raceNotes">' +
-    map(
-      s.players,
-      (y) =>
-        "<details><summary>" +
-        esc(y.name) +
-        " · $" +
-        y.cash +
-        " · " +
-        y.w +
-        " wilds</summary>" +
-        sheet(y) +
-        "</details>",
+    map(s.players, (y) =>
+      s.solo && y === s.players[1]
+        ? SoloUI.notes()
+        : "<details><summary>" +
+          esc(y.name) +
+          " · $" +
+          y.cash +
+          " · " +
+          y.w +
+          " wilds</summary>" +
+          sheet(y) +
+          "</details>",
     ) +
     '<details class="raceLog"><summary>Race log · seed ' +
     s.seed +

@@ -1,0 +1,220 @@
+.handCount {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.handCount button {
+  font-size: clamp(12px, 1.3vw, 15px);
+  line-height: 1.15;
+  padding: 5px 2px;
+}
+.soloName {
+  line-height: 1.15;
+  font-size: 15px;
+}
+.previewSolo {
+  margin-top: 8px;
+  width: 100%;
+  font-size: 14px;
+}
+.soloSummary {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid #b5c5b7;
+  border-radius: 12px;
+  background: #edf3e6;
+}
+.turnPanel .soloSummary {
+  margin: 8px 0 0;
+}
+.soloDialog .zoomBar button {
+  flex-shrink: 0;
+}
+.standings .soloSummary,
+.raceNotes .soloSummary {
+  margin-top: 10px;
+}
+.soloHead,
+.soloAction,
+.extraRoll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.soloHead {
+  justify-content: space-between;
+}
+.soloHead h3 {
+  margin: 0;
+  font: 700 17px/1.2 system-ui;
+}
+.soloHead .seatNumber {
+  vertical-align: 1px;
+}
+.viewRoland {
+  padding: 5px 9px;
+  font-size: 14px;
+  min-height: 40px;
+  flex-shrink: 0;
+}
+.soloSummary p,
+.soloLookup {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.soloSummary summary {
+  padding: 3px 0;
+  font-size: 13px;
+}
+.soloAction {
+  margin-top: 7px;
+  line-height: 1.22;
+}
+.soloAction .horseDie {
+  width: 37px;
+}
+.soloAction .moveDie {
+  width: 29px;
+  border: 0;
+  border-radius: 5px;
+}
+.soloAction .dicePair {
+  gap: 4px;
+  filter: drop-shadow(0 1px 1px #132a2530);
+}
+.soloAction small {
+  font-size: 12px;
+  color: #496452;
+}
+.soloAction strong {
+  display: block;
+  font-size: 15px;
+  margin-top: 3px;
+}
+.extraRoll {
+  flex-direction: column;
+  gap: 0;
+  border-left: 1px solid #899884;
+  padding-left: 7px;
+}
+.extraRoll .horseDie {
+  width: 32px;
+}
+.soloSummary .soloWhy {
+  font-size: 13px;
+}
+.soloDialog {
+  width: min(1040px, 97vw);
+  max-width: 97vw;
+}
+.soloDialog h2 {
+  margin-bottom: 14px;
+  font-size: 21px;
+}
+.soloDialog .zoomBar {
+  clear: both;
+  margin: 8px 0;
+}
+.soloDialog .dealSummary {
+  margin: 10px 0;
+  font-size: 14px;
+}
+.soloDialog .dealSummary p {
+  margin: 4px 0;
+}
+.soloPan {
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 8px;
+  max-height: 68dvh;
+}
+.soloPaper {
+  width: 100%;
+  position: relative;
+  container-type: inline-size;
+}
+.soloDialog .soloScan {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.zoomSolo .soloPaper {
+  width: max(1150px, 130%);
+}
+.soloInk {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  font:
+    italic 900 3cqw/1 Georgia,
+    serif;
+  color: #15265b;
+}
+.soloReturn,
+.soloTotal {
+  font-size: 2.25cqw;
+}
+.chosenCell,
+.attemptedCell,
+.soloRate,
+.soloOwner {
+  border: 0.35cqw solid #ffd25a;
+  box-shadow: 0 0 0 0.11cqw #41270c;
+  border-radius: 0.5cqw;
+  background: #ffd25a1c;
+}
+.soloRate,
+.soloOwner {
+  border-radius: 50%;
+}
+.soloOwner {
+  background: #ffcf40;
+  border-color: #153459;
+}
+.attemptedCell {
+  border-style: dashed;
+  border-color: white;
+  background: transparent;
+}
+[data-theme="dark"] .soloSummary {
+  background: var(--raised);
+  border-color: var(--line);
+}
+[data-theme="dark"] .soloAction small {
+  color: var(--sub);
+}
+@media (max-width: 420px) {
+  .soloSummary {
+    padding: 8px;
+  }
+  .soloHead h3 {
+    font-size: 15px;
+  }
+  .viewRoland {
+    font-size: 13px;
+    padding: 4px 6px;
+  }
+  .soloAction strong {
+    font-size: 14px;
+  }
+  .soloDialog {
+    padding: 9px;
+  }
+  .soloDialog h2 {
+    font-size: 18px;
+  }
+  .soloDialog .zoomBar small {
+    font-size: 11px;
+  }
+  .soloAction .horseDie {
+    width: 30px;
+  }
+  .soloAction .moveDie {
+    width: 24px;
+  }
+  .soloAction {
+    gap: 6px;
+  }
+}

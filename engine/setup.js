@@ -4,11 +4,16 @@ LongShot.createRace = function ({
   deals = [0, 0, 0, 0],
   market = N.map(() => "A"),
   count = 2,
+  solo = false,
   names = N.map((k) => "Player " + k),
   mud = 5,
   luck = [1, 2, 3, 4],
   seed = 1,
 } = {}) {
+  if (solo) {
+    count = 2;
+    names = [names[0], "Roland Wright"];
+  }
   if (
     ![2, 3, 4].includes(count) ||
     market.length !== 8 ||
@@ -58,7 +63,9 @@ LongShot.createRace = function ({
   });
   if (new Set(used).size < count)
     throw Error("Choose different starting cards.");
+  if (solo) Object.assign(players[1], { cash: 20, c: [], w: 0 });
   return {
+    ...(solo ? { solo: true } : {}),
     events: [...active],
     used: [],
     mud,

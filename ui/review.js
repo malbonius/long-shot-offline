@@ -123,11 +123,13 @@ const TurnReview = (() => {
       .querySelector(".turnPanel")
       .getBoundingClientRect().height;
     const next =
-      s.phase === "score"
-        ? "Show scores"
-        : s.phase === "roll"
-          ? "Next round"
-          : "Next player";
+      s.phase === "roland"
+        ? "Roland’s turn"
+        : s.phase === "score"
+          ? "Show scores"
+          : s.phase === "roll"
+            ? "Next round"
+            : "Next player";
     const cash =
       old.cash === y.cash ? "$" + y.cash : "$" + old.cash + " → $" + y.cash;
     const entry = (current = { finish, timer: null });
