@@ -21,6 +21,15 @@ module.exports = ({ assert, read, vm, cache, start, roll, LS, base, fs }) => {
     return Sheet.panel();
   }
   function step(command){s=LS.transition(s,command);}
+  function quickAction(label){
+    Sheet.showActions();
+    const text=modal.innerHTML.split(">"+label+"</button>")[0];
+    if(text===modal.innerHTML) throw Error("Missing action "+label);
+    const index=Number(text.match(/callbacks\\[(\\d+)\\]\\(\\)"$/)[1]);
+    callbacks[index]();
+    if(modal.open) throw Error("Action menu still open");
+    return s;
+  }
   function openOther(){callbacks[1]();return modal.innerHTML}
   function tap(html,id){
     const button=html.split('data-key="'+id+'"')[1];
@@ -43,6 +52,22 @@ module.exports = ({ assert, read, vm, cache, start, roll, LS, base, fs }) => {
       assert.equal(state.players[0].h.length, 0);
     }
   }
+  // The compact menu must commit the same commands as the scanned sheet.
+  const rolled = roll(start(), 2);
+  scope.draw(rolled);
+  const wild = scope.quickAction("Wild #3");
+  assert.equal(LS.context(wild).n, 3);
+  assert.equal(wild.players[0].w, rolled.players[0].w - 1);
+  scope.draw(wild);
+  const helmet = scope.quickAction("Helmet #3");
+  assert.equal(helmet.players[0].h[0], 3);
+  scope.draw(rolled);
+  const pending = scope.quickAction("Jersey #2");
+  scope.draw(pending);
+  assert.deepEqual(
+    scope.quickAction("Cancel action"),
+    LS.transition(pending, { type: "cancel" }),
+  );
   let state = start();
   state.players[0].c = [1, 2, 3, 4, 8, 12];
   state = roll(state, 8);
@@ -63,6 +88,6 @@ module.exports = ({ assert, read, vm, cache, start, roll, LS, base, fs }) => {
   state = LS.transition(state, { type: "cancel" });
   assert(scope.draw(state).includes('data-key="jersey2"'));
   console.log(
-    "Player sheets, seat inspection, double bonuses, marks and cancellation passed",
+    "Player sheets, Actions menu, seat inspection, double bonuses, marks and cancellation passed",
   );
 };
