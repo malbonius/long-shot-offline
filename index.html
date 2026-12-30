@@ -24,11 +24,12 @@
     <div class="brand">
       <img src="assets/horse1.webp" alt="">
       <div><h1>Long Shot</h1>
-      <div class="label"><span>The Dice Game · </span>v0.9.4</div></div>
+      <div class="label"><span>The Dice Game · </span>v0.9.5</div></div>
     </div>
     <nav id="jump" aria-label="Race navigation"></nav>
     <div id="nav" class="row"></div>
   </header>
+  <div id="saveNotice" role="status" hidden></div>
   <main id="root"></main>
   <dialog id="modal"></dialog>
   <script>
@@ -78,22 +79,6 @@
   <script src="ui/review.js"></script>
   <script src="ui/solo.js"></script>
   <script src="game.js"></script>
-  <footer style="text-align: center; padding: 12px" id="offline">
-    Local files
-  </footer>
-  <script>
-    if (location.protocol != "file:" && "serviceWorker" in navigator) {
-      offline.textContent = "Saving for offline use…";
-      let controlled = !!navigator.serviceWorker.controller;
-      navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (controlled) offline.textContent = "Update ready · reload to apply";
-        controlled = true;
-      });
-      navigator.serviceWorker
-        .register("./sw.js", { updateViaCache: "none" })
-        .then(() => navigator.serviceWorker.ready)
-        .then(() => (offline.textContent = "Ready offline"))
-        .catch(() => (offline.textContent = "Offline cache unavailable"));
-    }
-  </script>
+  <footer id="offline" role="status">Local files</footer>
+  <script src="ui/offline.js"></script>
 </html>

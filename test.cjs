@@ -33,6 +33,7 @@ const LS = vm.runInNewContext(engineFiles.map(read).join("\n;") + ";LongShot");
 const { view, createRace, transition, context, storage } = LS;
 assert(cache.includes('"' + LS.version + '"'));
 const start = (opts = {}) => createRace({ deals: [1, 2, 3, 4], ...opts });
+require("./tests/autosave.cjs")({ assert, start, storage });
 require("./tests/track.cjs")({
   assert,
   LS,

@@ -96,12 +96,25 @@ function present(previous, command, moves) {
     Track.play(previous, moves, rolled, Layout.afterMovement());
   } else Layout.follow("turn");
 }
+function saveNoticeText(text) {
+  const notice = document.getElementById("saveNotice");
+  notice.textContent = text;
+  notice.hidden = !text;
+}
 function save() {
   try {
-    localStorage.LSoffline = LongShot.storage.encode(s, hist);
+    const reduced = LongShot.storage.autosave(localStorage, s, hist);
     saved = true;
+    saveNoticeText(
+      reduced
+        ? "Race saved. Storage is low, so fewer undo steps will be available after reloading."
+        : "",
+    );
   } catch {
     saved = false;
+    saveNoticeText(
+      "This turn could not be saved. Use Export before leaving or reloading.",
+    );
   }
 }
 try {
@@ -109,7 +122,7 @@ try {
     const session = LongShot.storage.decode(localStorage.LSoffline);
     s = session.s;
     hist = session.h;
-    if (s.solo) sync();
+    sync();
     setup = false;
   }
 } catch {
@@ -147,8 +160,11 @@ function render(changedFrom = null) {
   Layout.header();
   if (setup) {
     if (!saved)
-      nav.innerHTML +=
-        "<small>Autosave unavailable. Load an export or start a new race.</small>";
+      saveNoticeText(
+        s
+          ? "Resume and export your unsaved race before leaving."
+          : "Autosave unavailable. Load an export or start a new race.",
+      );
     return renderSetup();
   }
   view = LongShot.view(s);
@@ -191,7 +207,6 @@ function render(changedFrom = null) {
       .insertAdjacentHTML("afterend", TurnReview.settings());
   Track.paint(root, s);
   save();
-  if (!saved) nav.innerHTML += "<small>Use Export to save</small>";
 }
 render();
 if (!setup && s.phase === "act") Layout.follow("turn");

@@ -1,5 +1,6 @@
 const prefix = "long-shot-" + self.registration.scope + "-",
-  cacheName = prefix + "0.9.4";
+  version = "0.9.5",
+  cacheName = prefix + version;
 const files = [
   "./",
   ...Array.from({ length: 8 }, (_, j) => "deals/" + (j + 1) + ".webp"),
@@ -57,6 +58,7 @@ const files = [
   "ui/style.css",
   "ui/layout.css",
   "ui/layout.js",
+  "ui/offline.js",
   "ui/display.css",
   "ui/review.css",
   "ui/review.js",
@@ -69,18 +71,38 @@ const files = [
     Array.from({ length: 8 }, (_, j) => "cards/" + a + (j + 1) + ".webp"),
   ),
 ];
+function requiredFiles() {
+  return files.map(
+    (f) =>
+      new Request(new URL(f, self.registration.scope), { cache: "reload" }),
+  );
+}
+// Check the actual cache on launch. Repair only absent entries, never
+// discard a working installation or touch race data on a failed download.
+self.addEventListener("message", (e) => {
+  const port = e.ports[0];
+  if (!port || e.data?.type !== "offline-check") return;
+  e.waitUntil(
+    (async () => {
+      try {
+        const cache = await caches.open(cacheName);
+        const urls = new Set((await cache.keys()).map((req) => req.url));
+        const missing = requiredFiles().filter((req) => !urls.has(req.url));
+        if (missing.length && e.data.repair && e.data.version === version) {
+          await cache.addAll(missing);
+          port.postMessage({ version, missing: 0 });
+        } else port.postMessage({ version, missing: missing.length });
+      } catch {
+        port.postMessage({ version, error: true });
+      }
+    })(),
+  );
+});
 self.addEventListener("install", (e) =>
   e.waitUntil(
     (async () => {
-      let c = await caches.open(cacheName);
-      await c.addAll(
-        files.map(
-          (f) =>
-            new Request(new URL(f, self.registration.scope), {
-              cache: "reload",
-            }),
-        ),
-      );
+      const c = await caches.open(cacheName);
+      await c.addAll(requiredFiles());
       await self.skipWaiting();
     })(),
   ),

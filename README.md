@@ -1,23 +1,23 @@
-# Long Shot – The Dice Game · 0.9.4
+# Long Shot – The Dice Game · 0.9.5
 
 Play offline against Roland Wright in Solo mode or control two to four hands yourself. The original component scans belong to their respective rights holders. Keep the artwork private unless you have permission to publish it. A private repository does not by itself guarantee a private Pages site.
 
-## Updating from 0.9.3
+## Updating from 0.9.4
 
-Export your current race as a backup. Extract the update ZIP into your v0.9.3 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
+Export your current race as a backup. Extract the update ZIP into your v0.9.4 repository root. Merge folders, replace matching files and leave everything else in place. The update contains only changed and new files. No build or save conversion is needed. The storage key and save format (3) are unchanged.
 
-### Changes in 0.9.4
+### Changes in 0.9.5
 
-- The third horse across the line fixes the podium. Complete the remaining movement and outstanding turns using the current dice, then score. The track, turn panel, review and log make the final round explicit. The engine rejects attempts to start a new round from a full podium, including inconsistent imported saves.
-- Movement from the very last action now plays before the view returns to the scores. The existing speed, mobile pause and manual track options still apply. If Narrow Track fills the podium during an action, any scheduled Numbers Game die is cleared.
-- Mint Condition now offers a paid $1 or $2 bet limited by available cash. Product Placement still awards its free $2 bet. Already resolved actions in older saves keep their results.
-- Roland’s extra die selects a target. It can pay Lucky Number, including in the final round. It never starts another race roll. See [Solo rulings](SOLO.md) and [the final-round checks](RULES.md).
-- Added targeted endgame tests and a reproducible 3,000-race release check.
+- Enlarging the board or a player sheet shows the whole scan first. Use **Zoom in** on smaller screens to inspect the board or make a precise selection on the sheet. The controls stay visible as you pan. Card navigation and Close remain within reach on long horse details.
+- Setup restores names, hand count, market and events from a loaded race. A returning hand whose starting card has been taken switches to a random deal. Roland’s starting card now identifies him by name.
+- The hosted app checks the offline files on opening. If installation fails or files are missing, reconnect and choose **Retry** at the bottom of the page. A failed upgrade leaves the previous cache in place. Wait for **Update ready** before reloading an existing installation.
+- When browser storage runs low, autosave retries with fewer undo steps. The race and log are kept in full. An onscreen notice tells you if history was shortened or if you need to export. Loading invalid JSON leaves the current view alone.
 
 ### Previous releases
 
 | Version | Main changes |
 | --- | --- |
+| 0.9.4 | Locked the podium after third place, blocked further race rolls and showed final movement before scoring. Corrected Mint Condition and Roland’s Lucky Number interaction. Added [final-round checks](RULES.md) and 3,000 simulated races. |
 | 0.9.3 | Added Solo against Roland Wright, the scanned solo sheet, all chart actions, target dice, turn reports and automatic scoring. |
 | 0.9.2 | Added turn reviews with highlighted sheet changes, manual or timed handover, pause and undo on every screen size. |
 | 0.9.1 | Added Slow horse movement, a configurable mobile track pause, dark mode and both offline player aids. Grouped the horse sets into Base and Expansions. |
@@ -53,19 +53,19 @@ The browser loads ordinary scripts in index.html order so that file URLs work. K
 
 ## Roadmap
 
-Version 0.9.5 will cover interface, device layout and offline reliability checks. Version 1.0.0 follows playtesting and final release checks.
+Version 1.0.0 follows playtesting and final release checks. On your usual devices, try opening a saved race in aeroplane mode, zooming a player sheet in both orientations and finishing a race against Roland. Check that the remaining turns after third place use the existing race dice.
 
 ## GitHub Desktop
 
-1. Open the existing v0.9.3 repository and choose Show in Explorer.
+1. Open the existing v0.9.4 repository and choose Show in Explorer.
 2. Copy the contents of the update directly into the folder containing index.html. Merge directories and replace matching files. Leave your .git folder intact.
 3. Review the files in GitHub Desktop, commit and push. No build process or runtime dependencies are needed.
 4. To play locally, open index.html in a browser. For an installable version on your devices, serve the repository root over HTTPS on a host you control. If using GitHub Pages with appropriate visibility and permissions, select the deployment branch and /(root). The site uses relative paths.
-5. On each device, open the hosted address online once and reload when prompted. Check for v0.9.4 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
+5. On each device, open the hosted address online once and reload when prompted. Check for v0.9.5 at the top and “Ready offline” at the bottom. In Brave on Android use the browser menu to install or add to the home screen. Check that the race opens in aeroplane mode. The local file version does not install a service worker.
 
 ## Updates and saves
 
-Export before replacing files. For releases, change the versions in sw.js, data/game.js and index.html. Add any new assets to the cache list. Push the updated files, open online, then reload after the update notice. A local file copy needs replacing manually. The cache and autosave are separate. Browser storage can be cleared or unavailable, particularly with local files. Export and Load transfer JSON saves between devices. Starting another race replaces the current autosave. The last 80 undo steps are included in saves. No account, external requests or cloud sync are used during play.
+Export before replacing files. For releases, change the versions in sw.js, data/game.js and index.html. Add any new assets to the cache list. Push the updated files, open online, then reload after the update notice. A local file copy needs replacing manually. The cache and autosave are separate. Browser storage can be cleared or unavailable, particularly with local files. Export and Load transfer JSON saves between devices. Starting another race replaces the current autosave. Exports include up to 80 undo steps. Under storage pressure, autosave keeps the newest steps that fit its reduced history limit. If the race itself cannot be saved, export before leaving. The previous autosave may be out of date. No account, external requests or cloud sync are used during play.
 
 ## Playing
 
@@ -91,7 +91,7 @@ The second-horse toll is compulsory when the buyer goes from owning one horse to
 
 ## Checks
 
-Run `node test.cjs` with modern Node.js. The test uses built-in modules, checks all 64 card views, purchases, ownership, artwork, player sheet targets, Actions menu, track layout and movement order, runs 64 individual power checks, mixed markets, 20 core rules scenarios, 12 Barn scenarios, 20 Track Event scenarios and earlier regression checks, then simulates 450 multi-hand races and 84 solo races. The solo checks cover all 24 cells, all three defaults, ties, powers, the No Bet line, scoring, saves, wilds and all 28 Track Event pairs. They check termination, save validity, score totals and the allocation of each card effect to the purse or Cards column. Tests verify the implemented rulings. Some combinations require interpretation.
+Run `node test.cjs` with modern Node.js. This includes checks for restricted storage and export preservation. The test uses built-in modules, checks all 64 card views, purchases, ownership, artwork, player sheet targets, Actions menu, track layout and movement order, runs 64 individual power checks, mixed markets, 20 core rules scenarios, 12 Barn scenarios, 20 Track Event scenarios and earlier regression checks, then simulates 450 multi-hand races and 84 solo races. The solo checks cover all 24 cells, all three defaults, ties, powers, the No Bet line, scoring, saves, wilds and all 28 Track Event pairs. They check termination, save validity, score totals and the allocation of each card effect to the purse or Cards column. Tests verify the implemented rulings. Some combinations require interpretation.
 
 
 Run `node tests/races.cjs` for the separate release check. It plays 2,000 multi-hand races and 1,000 solo races using the same engine as the browser. Each mode covers all 28 event pairs, no events, every full set and mixed markets. It checks the number of turns, save validity, final dice and finishing order, and recalculates purse, bet and set totals. It also checks that itemised card values add up. Run `node tests/races.cjs 123` to reproduce race 123. Race numbers range from 0 to 2999. Both commands use only built-in Node.js modules.
