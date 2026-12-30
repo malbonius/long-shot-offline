@@ -159,5 +159,25 @@ LongShot.storage = (() => {
     LongShot.view(data.s);
     return { s: data.s, h: data.h.slice(-80) };
   }
-  return { valid, encode, decode };
+  function autosave(store, state, history) {
+    // A failed setItem leaves the old save intact. Retry with only the newest
+    // snapshots, without changing the race, live history or exported JSON.
+    let recent = history.slice(-80);
+    while (true) {
+      try {
+        store.setItem("LSoffline", encode(state, recent));
+        return recent.length < Math.min(80, history.length);
+      } catch (error) {
+        if (
+          !recent.length ||
+          !["QuotaExceededError", "NS_ERROR_DOM_QUOTA_REACHED"].includes(
+            error.name,
+          )
+        )
+          throw error;
+        recent = recent.slice(Math.ceil(recent.length / 2));
+      }
+    }
+  }
+  return { valid, encode, decode, autosave };
 })();
