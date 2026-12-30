@@ -15,15 +15,22 @@ function loadGame() {
   el.type = "file";
   el.accept = ".json";
   el.onchange = async () => {
-    let prev = [s, hist, setup];
+    if (!el.files.length) return;
+    let data;
+    try {
+      data = LongShot.storage.decode(await el.files[0].text());
+    } catch {
+      alert("Invalid or incompatible save. Your race has been preserved.");
+      return;
+    }
+    const prev = [s, hist, setup];
 
     try {
-      const data = LongShot.storage.decode(await el.files[0].text());
       s = data.s;
       hist = data.h;
       setup = false;
       render();
-      if (s.solo || solo) sync();
+      sync();
       if (s.phase === "score") scrollTo(0, 0);
       else Layout.follow("turn");
     } catch {

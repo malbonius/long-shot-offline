@@ -289,33 +289,32 @@ const Sheet = (() => {
     if (s.solo && y === s.players[1]) return SoloUI.open();
     const active = y === p && s.phase === "act";
     show(
-      "<h2>" +
+      '<div class="zoomBar"><div><h2>' +
         esc(y.name) +
         " · $" +
         y.cash +
-        "</h2><p>" +
+        "</h2><small>" +
         (active &&
         targets(view).fields.size &&
         !["mark", "B4", "erase"].includes(s.q[0]?.[0])
           ? "Tap a highlighted space."
           : "View only.") +
-        '</p><div class="zoomBar">' +
-        btn("Fit sheet", () => {
+        "</small></div>" +
+        btn("Zoom in", () => {
           const fit = modal.classList.toggle("fitSheet");
           modal.querySelector(".zoomBar button").textContent = fit
             ? "Zoom in"
             : "Fit sheet";
           const paper = modal.querySelector(".largePaper");
-          paper.scrollLeft = 0;
-          paper.scrollTop = 0;
+          modal.scrollTop = paper.scrollLeft = paper.scrollTop = 0;
         }) +
-        '<small>Swipe to move around the enlarged sheet.</small></div><div class="largePaper">' +
+        '</div><div class="largePaper">' +
         paper(y, active ? targets(view).fields : new Map(), "Full") +
         "</div>" +
         detail(y) +
         Market.owned(y, !active),
     );
-    modal.className = "sheetDialog";
+    modal.className = "sheetDialog fitSheet";
     modal.scrollTop = 0;
   }
   function secondary(fields) {

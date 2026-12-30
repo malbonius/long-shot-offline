@@ -139,7 +139,7 @@ const Track = (() => {
   function expand() {
     show(
       '<div class="zoomBar"><h2>Golden Fields</h2>' +
-        btn("Fit board", () => {
+        btn("Zoom in", () => {
           const fit = modal.classList.toggle("fitBoard");
           modal.querySelector(".zoomBar button").textContent = fit
             ? "Zoom in"
@@ -154,7 +154,7 @@ const Track = (() => {
         "</div>" +
         strip(s),
     );
-    modal.className = "trackDialog";
+    modal.className = "trackDialog fitBoard";
     modal.scrollTop = 0;
     const viewport = modal.querySelector(".panTrack");
     viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;

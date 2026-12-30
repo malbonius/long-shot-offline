@@ -777,7 +777,7 @@ body[data-phase="roll"] .sheetFrame.Auto {
   }
 }
 /* Keep shortcuts accessible when the market is below the fold. */
-@media (min-width: 730px) and (min-height: 650px) {
+@media (min-width: 730px) and (min-height: 360px) {
   body:not([data-phase="setup"]) header {
     position: sticky;
     top: 0;
@@ -1185,8 +1185,8 @@ body[data-phase="roll"] .sheetFrame.Auto {
   min-height: 40px;
   padding: 6px 10px;
 }
-.sheetDialog .zoomBar {
-  clear: both;
+.zoomBar button {
+  flex-shrink: 0;
 }
 .sheetDialog .largePaper {
   overscroll-behavior: contain;
@@ -1195,12 +1195,9 @@ body[data-phase="roll"] .sheetFrame.Auto {
   min-width: 0;
 }
 .sheetDialog.fitSheet .largePaper {
-  width: min(100%, 108dvh, 950px);
   margin: auto;
 }
-.sheetDialog.fitSheet .zoomBar small {
-  display: none;
-}
+
 .trackDialog.fitBoard .panTrack .surface {
   min-width: 0;
 }
@@ -1232,9 +1229,7 @@ body[data-phase="roll"] .sheetFrame.Auto {
   .trackDialog .panTrack {
     max-height: calc(94dvh - 80px);
   }
-  .sheetDialog .largePaper {
-    max-height: 70dvh;
-  }
+
   .horseDialog {
     max-height: 96dvh;
   }
@@ -1262,5 +1257,86 @@ body[data-phase="roll"] .sheetFrame.Auto {
   .cards select,
   .manualDice select {
     font-size: 16px;
+  }
+}
+
+#offline,
+#saveNotice {
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+#saveNotice {
+  background: #ffdf97;
+  color: #382007;
+  font-weight: 700;
+}
+#offline button {
+  margin-left: 6px;
+}
+/* Keep controls outside the pans. Both fitted views start at the full scan. */
+:is(.sheetDialog, .horseDialog, .trackDialog) form {
+  position: sticky;
+  top: 0;
+  float: none;
+  height: 0;
+  z-index: 15;
+  margin: 0;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+:is(.sheetDialog, .horseDialog, .trackDialog) form button {
+  pointer-events: auto;
+  min-height: 40px;
+  font-size: 13px;
+  padding-inline: 8px;
+  margin: 0;
+}
+:is(.sheetDialog, .trackDialog) .zoomBar,
+.horseDialog .horseNav {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  padding-right: 60px;
+  min-height: 42px;
+  background: var(--panel, #fffcf4);
+  box-shadow:
+    0 -16px var(--panel, #fffcf4),
+    0 4px var(--panel, #fffcf4);
+}
+.sheetDialog .zoomBar {
+  justify-content: space-between;
+}
+.sheetDialog .zoomBar h2 {
+  font-size: 17px;
+}
+.sheetDialog .zoomBar small {
+  display: block;
+}
+.sheetDialog.fitSheet .largePaper {
+  width: min(100%, max(250px, calc((94dvh - 110px) * 1.67)));
+  max-height: none;
+  overscroll-behavior: auto;
+}
+.sheetDialog:not(.fitSheet) .largePaper {
+  max-height: max(160px, calc(94dvh - 110px));
+}
+.sheetDialog:not(.fitSheet) .sheetFrame {
+  min-width: max(1000px, 135%);
+}
+@media (max-width: 480px), (max-height: 480px) {
+  dialog.sheetDialog {
+    padding: 7px;
+  }
+  .sheetDialog .zoomBar {
+    gap: 5px;
+  }
+  .sheetDialog .zoomBar h2 {
+    font-size: 15px;
+  }
+  .sheetDialog .zoomBar button {
+    padding: 5px;
+    font-size: 13px;
   }
 }

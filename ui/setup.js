@@ -44,14 +44,22 @@ function selectDeal(player) {
   };
   show(
     "<h2>Starting card</h2><p>" +
-      esc(names[player] || "Player " + (player + 1)) +
+      esc(
+        solo && player === 1
+          ? "Roland Wright"
+          : names[player] || "Player " + (player + 1),
+      ) +
       '</p><div class="deals">' +
       map(N, (d) => {
         const taken = other(d);
         return btn(
           dealImage(d) +
             "<span>" +
-            (taken < 0 ? "Card " + d : "Player " + (taken + 1)) +
+            (taken < 0
+              ? "Card " + d
+              : solo && taken === 1
+                ? "Roland"
+                : "Player " + (taken + 1)) +
             "</span>",
           () => select(d),
           deals[player] === d ? "on" : "",
@@ -93,7 +101,11 @@ function renderSetup() {
       j === 1 ? "Solo" : j + " hands",
       () => {
         solo = j === 1;
+        const previous = count;
         count = solo ? 2 : j;
+        // A hidden seat's card may have been taken by a remaining player.
+        for (let k = previous; k < count; k++)
+          if (deals[k] && deals.indexOf(deals[k]) < k) deals[k] = 0;
         render();
       },
       (solo ? j === 1 : j === count) ? "gold" : "",
